@@ -297,10 +297,7 @@ img.layer, .layer img { height: auto; max-width: none; }
   .item .shot:hover .full { transform: scale(1.04); }
 }
 .item .shot .full { transition: transform 240ms steps(3); }
-.item .shot .px { clip-path: inset(0 0 var(--done, 0%) 0); }
-.item .shot .line { position: absolute; left: 0; right: 0; height: var(--b); bottom: var(--done, 0%); background: var(--sc-accent); }
-.item .shot .line::after { content: ""; position: absolute; bottom: 100%; left: var(--head, 50%); width: 14px; height: 10px; translate: -50% 0; background: var(--sc-ink-soft); box-shadow: 0 0 0 3px var(--tinta); }
-.item .shot.is-done .line, .item .shot.is-done .px { display: none; }
+.item .shot .px { display: none; }
 .nfotos {
   position: absolute; right: 6px; bottom: 6px; z-index: 2; display: inline-flex; align-items: center; gap: 4px;
   padding: 2px 6px; font: 700 13px/1.2 var(--sc-font-text); color: var(--sc-accent-ink); background: var(--papel);

@@ -113,32 +113,6 @@
     requestAnimationFrame(tick);
   })();
 
-  // ------------------------------------------- photos print in as they appear
-  var shots = Array.prototype.slice.call(document.querySelectorAll('.item .shot'));
-  shots.forEach(function (s, i) {
-    s._rows = 32; s._head = (i * 37) % 100; s._k = -1;
-    if (reduce) s.classList.add('is-done');
-  });
-  var printing = false;
-  function queuePrint() { if (!printing && !reduce) { printing = true; requestAnimationFrame(printStep); } }
-  function printStep() {
-    var vh = innerHeight, busy = false;
-    shots.forEach(function (s) {
-      if (s.classList.contains('is-done') || s.closest('[hidden]')) return;
-      var r = s.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > vh || r.right < 0 || r.left > innerWidth) { if (s._k >= 0) busy = true; return; }
-      if (s._k < 0) s._k = 0;
-      s._k = Math.min(1, s._k + 0.045);
-      var done = Math.floor(s._k * s._rows) / s._rows;
-      s.style.setProperty('--done', (done * 100).toFixed(2) + '%');
-      s._head = (s._head + 29) % 100;
-      s.style.setProperty('--head', (8 + s._head * 0.84).toFixed(1) + '%');
-      if (s._k >= 1) s.classList.add('is-done'); else busy = true;
-    });
-    if (busy) requestAnimationFrame(printStep); else printing = false;
-  }
-  addEventListener('scroll', queuePrint, { passive: true });
-
   // ---------------------------------------------------------------- shelves
   // Every shelf is on the page; the scroll walks you past them and the menu
   // follows with an RPG cursor. Tabs are plain links, so it works without JS.

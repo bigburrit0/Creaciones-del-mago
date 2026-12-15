@@ -33,7 +33,7 @@ def item_html(shelf, it):
     return (f'<article class="item" data-id="{iid}" data-name="{e(name)}" data-line="{e(msg)}"{" data-mine" if mine else ""}{gal}>'
             f'<button class="shot" type="button" aria-label="{label}">'
             f'<img class="full" src="assets/p/{iid}.webp" width="600" height="600" alt="{e(name)} impreso en 3D" loading="lazy" decoding="async">'
-            f'<img class="px pix" src="assets/p/{iid}-px.png" width="32" height="32" alt="" loading="lazy"><i class="line" aria-hidden="true"></i>{tag}</button>'
+            f'<img class="px pix" src="assets/p/{iid}-px.png" width="32" height="32" alt="" loading="lazy">{tag}</button>'
             f'<i class="plank" aria-hidden="true"></i>'
             f'<h4>{e(name)}</h4><p>{fact}</p>'
             f'<button class="pick" type="button" aria-pressed="false"><span>Lo quiero</span></button></article>')

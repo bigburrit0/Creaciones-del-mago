@@ -15,3 +15,5 @@ Guías (blog): `guias/` en la raíz se genera con `python3 -I fuente/tools/guias
 Extras en la raíz del sitio (`robots.txt` se edita a mano; `sitemap.xml` y la sección «Guías» de `llms.txt` los regenera `guias.py`): `robots.txt`, `sitemap.xml`, `llms.txt`. Si cambian los datos (tamaño, materiales, zona, teléfono), actualizarlos junto con `FAQ` en `tools/build.py`. El usuario de Instagram está en `IG_URL` e `IG_HANDLE` (arriba de `tools/build.py`).
 
 Taller de lámparas (`/lampara/`): el creador de lámparas en 3D. La fuente está en `fuente/lampara/` (Vite + Three.js + manifold-3d) y lo armado se escribe en `lampara/` de la raíz, que es lo que sirve GitHub Pages. Ver `fuente/lampara/LEEME.md`. La URL ya está en `sitemap.xml` (la agrega `guias.py`) y en la sección «Páginas» de `llms.txt`.
+
+Sala del taller de lámparas en la home (`#lamparas`, entre el catálogo y «A medida»): el texto está en `src/index.tpl.html`, los estilos en `src/page.css` («el taller de lámparas») y el dibujo en pixel art sale de `tools/lampscene.py` (cuatro pantallas que se prenden de a una; se cambian ahí). La pestaña «Lámparas» del encabezado está en la home y en `tools/guias.py`.

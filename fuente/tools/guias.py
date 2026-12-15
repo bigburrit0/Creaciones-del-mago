@@ -222,7 +222,8 @@ def shell(*, title, description, canonical, og_image, body, jsonld, theme=""):
 <body class="{theme}">
 <header class="top">
   <a class="top__mark" href="/"><img class="pix" src="/assets/px/glifo-linea.png" width="52" height="56" alt=""><span>Creaciones del Mago</span></a>
-  <a class="top__link" href="/guias/">{icon_svg("libro")}<span>Guías</span></a>
+  <a class="top__link top__link--lamp" href="/lampara/" aria-label="Taller de lámparas: diseñá la tuya">{icon_svg("lampara")}<span>Lámparas</span></a>
+  <a class="top__link top__link--next" href="/guias/">{icon_svg("libro")}<span>Guías</span></a>
   <a class="btn btn--sm" href="{e(wa("Hola, vi las guías y te quiero consultar algo."))}">{WA_ICON}<span>Escribime</span></a>
 </header>
 {body}

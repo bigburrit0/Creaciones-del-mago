@@ -40,6 +40,7 @@
     <a href="#a-medida">A medida</a>
     <a href="#preguntas">Cómo pedir</a>
   </nav>
+  <a class="guias-btn lamp-btn" href="lampara/" aria-label="Taller de lámparas: diseñá la tuya">{{I_LAMP}}<span>Lámparas</span></a>
   <a class="guias-btn" href="guias/" aria-label="Guías para regalar y pedir">{{I_BOOK}}<span>Guías</span></a>
   <a class="bag" href="#pedido" aria-label="Tu pedido, vacío">{{BAG_ICON}}<span>Pedido</span><b>0</b></a>
   <a class="btn" href="{{WA_GENERAL}}" aria-label="Escribime por WhatsApp">{{WA_ICON}}<span>Escribime</span></a>
@@ -90,6 +91,39 @@
     </div>
   </section>
 
+  <!-- 2b · EL TALLER DE LÁMPARAS: its own room, like the shop. A pixel shelf with four shades lighting up. -->
+  <section id="lamparas" class="lab edge" data-sc-act="flow" aria-labelledby="h-lab">
+    <div class="sc-wrap lab__grid">
+      <div class="lab__scene" data-sc-in>
+        <figure class="lab__screen">
+          <!--LAB_SCENE-->
+          <figcaption class="lab__cap" aria-hidden="true"><!--LAB_CAPS--></figcaption>
+        </figure>
+      </div>
+      <div class="lab__copy" data-sc-in>
+        <p class="label">Taller de lámparas</p>
+        <h2 id="h-lab">Diseñá tu lámpara. Yo la imprimo.</h2>
+        <p class="lead">Elegís la forma, el relieve y la luz. La ves prendida en la pantalla, girás para mirarla y te aviso antes si algo no se puede imprimir.</p>
+        <ul class="lab__stats" aria-label="Qué podés elegir">
+          <li><b>8</b><span>siluetas</span></li>
+          <li><b>7</b><span>relieves</span></li>
+          <li><b>4</b><span>luces</span></li>
+          <li><b>6</b><span>modelos para arrancar</span></li>
+        </ul>
+        <ol class="lab__steps">
+          <li><i>1</i>Elegí la luz y la silueta.</li>
+          <li><i>2</i>Mirala prendida y ajustá el relieve.</li>
+          <li><i>3</i>Mandámela por WhatsApp.</li>
+        </ol>
+        <div class="lab__cta">
+          <a class="btn" href="lampara/">{{I_LAMP}}<span>Diseñá tu lámpara</span></a>
+          <a class="lab__more" href="guias/lamparas-impresas-en-3d/">Cómo funciona</a>
+        </div>
+        <p class="lab__note">Imprimo la pantalla y la base. El portalámparas, el cable y la lámpara LED van aparte. Te paso precio y fecha antes de empezar, sin compromiso.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- 3 · CONFIANZA: made to order, on paper. Real photos off the printer. -->
   <section id="a-medida" class="custom edge" data-sc-act="flow">
     <div class="sc-wrap custom__grid">
@@ -110,7 +144,6 @@
           <p><b>Pedidos:</b> WhatsApp {{PHONE}} o Instagram <a href="{{IG_URL}}" rel="me noopener" target="_blank">{{IG_HANDLE}}</a>.</p>
         </div>
         <a class="btn" href="{{WA_CUSTOM}}">{{WA_ICON}}<span>Contame tu idea por WhatsApp</span></a>
-        <p class="custom__tool">¿Buscás una lámpara? <a href="/lampara/">Diseñala en el taller de lámparas</a>: elegís la forma, el relieve y la luz, y me la mandás.</p>
       </div>
       <div class="jobs">
         <figure class="job"><div class="frame" data-sc-reveal="up" data-sc-reveal-at="0.06 0.28"><img src="assets/p/job-sunny.webp" width="720" height="900" alt="El barco Thousand Sunny de One Piece arriba de la impresora 3D" loading="lazy"></div><figcaption><b>Recién terminado</b> El Thousand Sunny, todavía arriba de la impresora.</figcaption></figure>

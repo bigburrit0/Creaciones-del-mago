@@ -5,6 +5,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 from catalog import SHELVES, FOTOS, icon_svg
+from lampscene import scene_svg, captions
 
 WA = "https://wa.me/59892104419?text="
 from urllib.parse import quote
@@ -166,6 +167,7 @@ def jsonld():
 TEMPLATE = read('src/index.tpl.html')
 out = (TEMPLATE
        .replace('<!--SHOP-->', shop_html())
+       .replace('<!--LAB_SCENE-->', scene_svg()).replace('<!--LAB_CAPS-->', captions())
        .replace('<!--FAQ-->', faq_html())
        .replace('<!--JSONLD-->', jsonld())
        .replace('{{IG_URL}}', e(IG_URL)).replace('{{IG_HANDLE}}', e(IG_HANDLE))
@@ -181,7 +183,7 @@ out = (TEMPLATE
        .replace('{{BAG_ICON}}', BAG_ICON)
        .replace('{{I_CHAT}}', icon_svg('chat')).replace('{{I_COIN}}', icon_svg('coin'))
        .replace('{{I_PRINTER}}', icon_svg('printer')).replace('{{I_BOX}}', icon_svg('box'))
-       .replace('{{I_BOOK}}', icon_svg('libro'))
+       .replace('{{I_BOOK}}', icon_svg('libro')).replace('{{I_LAMP}}', icon_svg('lampara'))
        .replace('{{I_LEFT}}', icon_svg('left')).replace('{{I_RIGHT}}', icon_svg('right'))
        .replace('{{N_ITEMS}}', str(sum(len(s["items"]) for s in SHELVES))))
 assert '{{' not in out, out[out.index('{{'):out.index('{{') + 40]

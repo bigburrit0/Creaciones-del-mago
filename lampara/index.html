@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es-UY">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Diseñá tu lámpara impresa en 3D | Creaciones del Mago</title>
+<meta name="description" content="Armá tu lámpara en 3D: forma, relieve, medidas, color y luz. Ves cómo queda prendida, cuánto pesa y si se puede imprimir. La imprimo en Montevideo y te paso precio y fecha por WhatsApp.">
+<link rel="canonical" href="https://creacionesdelmago.com/lampara/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#1F1A3D">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_UY">
+<meta property="og:site_name" content="Creaciones del Mago">
+<meta property="og:url" content="https://creacionesdelmago.com/lampara/">
+<meta property="og:title" content="Diseñá tu lámpara impresa en 3D | Creaciones del Mago">
+<meta property="og:description" content="Elegí la forma, el relieve y la luz, y mirala prendida antes de pedirla. La imprimo en Montevideo.">
+<meta property="og:image" content="https://creacionesdelmago.com/assets/px/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/px/favicon.png">
+<link rel="apple-touch-icon" href="/assets/px/apple-touch-icon.png">
+<link rel="preload" href="/fonts/MagoPixel-Bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/fonts/Inter-Regular.woff" as="font" type="font/woff" crossorigin>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Diseñá tu lámpara",
+  "url": "https://creacionesdelmago.com/lampara/",
+  "applicationCategory": "DesignApplication",
+  "operatingSystem": "Cualquiera con navegador",
+  "inLanguage": "es-UY",
+  "description": "Creador de lámparas impresas en 3D: silueta, relieve, medidas, material y luz, con control de impresión para una Bambu Lab A1 y kits eléctricos que se consiguen en Uruguay.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "UYU", "description": "Diseñar es gratis. El precio de la impresión se pasa por WhatsApp antes de empezar." },
+  "provider": { "@type": "LocalBusiness", "name": "Creaciones del Mago", "url": "https://creacionesdelmago.com/", "telephone": "+598 92 104 419", "address": { "@type": "PostalAddress", "addressLocality": "Montevideo", "addressCountry": "UY" } }
+}
+</script>
+  <script type="module" crossorigin src="/lampara/assets/index-Bz_nurxE.js"></script>
+  <link rel="modulepreload" crossorigin href="/lampara/assets/rolldown-runtime-Dl_DZoUm.js">
+  <link rel="modulepreload" crossorigin href="/lampara/assets/manifold-BVkt0P9x.js">
+  <link rel="modulepreload" crossorigin href="/lampara/assets/three-BQJ3aMJi.js">
+  <link rel="stylesheet" crossorigin href="/lampara/assets/index-C9qp8akN.css">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <a class="top__mark" href="/"><img class="pix" src="/assets/px/glifo-linea.png" width="52" height="56" alt=""><span>Creaciones del Mago</span></a>
+    <p class="top__title"><b>Taller de lámparas</b><span>Diseñá la tuya. Yo la imprimo.</span></p>
+    <a class="top__link" href="/guias/lamparas-impresas-en-3d/">Guía de lámparas</a>
+  </header>
+
+  <main class="studio">
+    <section class="viewport" aria-label="Vista 3D">
+      <div class="stage" data-stage></div>
+
+      <div class="toolbar" role="toolbar" aria-label="Vistas">
+        <button type="button" class="tool" data-view="xray" aria-pressed="false" title="Pantalla transparente: mirá el encastre y la zona de calor">Rayos X</button>
+        <button type="button" class="tool" data-view="overhang" aria-pressed="false" title="Pinta los ángulos tumbados: rojo necesita soporte">Voladizos</button>
+        <button type="button" class="tool" data-view="night" aria-pressed="false" title="Apagá el estudio y mirala prendida">Noche</button>
+        <button type="button" class="tool" data-view="bed" aria-pressed="false" title="Las piezas sobre la cama de la impresora">Cama A1</button>
+        <button type="button" class="tool" data-view="dims" aria-pressed="true" title="Medidas en milímetros">Cotas</button>
+        <button type="button" class="tool" data-view="spin" aria-pressed="false" title="Que gire sola">Girar</button>
+      </div>
+      <div class="cams" role="group" aria-label="Cámara">
+        <button type="button" class="tool tool--sm" data-cam="perspectiva">3D</button>
+        <button type="button" class="tool tool--sm" data-cam="frente">Frente</button>
+        <button type="button" class="tool tool--sm" data-cam="arriba">Arriba</button>
+      </div>
+
+      <div class="hud" data-hud>
+        <button type="button" class="hud__toggle" data-hud-toggle aria-expanded="false">
+          <span class="hud__status" data-hud-status></span>
+          <span class="hud__nums">
+            <span><b data-h="grams">0</b> g</span>
+            <span><b data-h="cm3">0</b> cm³</span>
+            <span><b data-h="meters">0</b> m</span>
+          </span>
+        </button>
+        <div class="hud__body" data-hud-body hidden>
+          <p class="hud__title">Chequeo de impresión</p>
+          <ul class="checks" data-checks></ul>
+          <dl class="telemetry" data-telemetry></dl>
+        </div>
+      </div>
+
+      <div class="legend" data-legend hidden>
+        <span style="--c:#3FA37A">hasta 40°</span><span style="--c:#F2C230">48°</span><span style="--c:#F2A93B">56°</span><span style="--c:#E5484D">más de 62°</span>
+      </div>
+
+      <div class="loader" data-loader><span class="loader__bar"><i></i></span><p>Prendiendo el taller…</p></div>
+      <div class="toasts" aria-live="polite" data-toasts></div>
+      <noscript><p class="nojs">El creador necesita JavaScript. Mientras tanto, escribime por WhatsApp al 092 104 419 y la diseñamos juntos.</p></noscript>
+    </section>
+
+    <aside class="panel" aria-label="Controles de la lámpara" data-panel></aside>
+  </main>
+</div>
+</body>
+</html>

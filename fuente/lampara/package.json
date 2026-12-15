@@ -1,0 +1,20 @@
+{
+  "name": "taller-de-lamparas",
+  "version": "1.0.0",
+  "description": "Creador paramétrico de lámparas impresas en 3D de Creaciones del Mago",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "node test/geometry.test.mjs",
+    "preview": "python3 -m http.server 8080 --directory ../.."
+  },
+  "dependencies": {
+    "manifold-3d": "^4.0.0",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.3"
+  },
+  "type": "module",
+  "private": true
+}

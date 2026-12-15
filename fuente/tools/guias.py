@@ -336,7 +336,7 @@ def index_page(guides):
 
 # ---------------------------------------------------------------- sitemap + llms.txt
 def write_sitemap(guides, today):
-    urls = [(SITE, today, "monthly", "1.0"), (SITE + "guias/", today, "weekly", "0.8")]
+    urls = [(SITE, today, "monthly", "1.0"), (SITE + "lampara/", today, "monthly", "0.8"), (SITE + "guias/", today, "weekly", "0.8")]
     urls += [(f"{SITE}guias/{g['slug']}/", g["actualizada"], "monthly", "0.7") for g in guides]
     xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for loc, mod, freq, pri in urls:

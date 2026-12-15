@@ -394,6 +394,8 @@ img.layer, .layer img { height: auto; max-width: none; }
 .custom h2 { font-size: var(--t-h2); line-height: 1.2; text-wrap: balance; margin-top: 12px; }
 .custom .lead { margin-top: 20px; max-width: 42ch; color: var(--papel-suave); }
 .custom .btn { margin-top: 32px; }
+.custom__tool { margin-top: 20px; max-width: 42ch; color: var(--papel-suave); }
+.custom__tool a { color: var(--papel-tinta); font-weight: 700; text-underline-offset: 3px; }
 .specs { margin-top: 32px; display: grid; gap: 6px; }
 .specs p { color: var(--papel-tinta); font-size: var(--t-small); }
 .specs b { color: var(--oro-texto); }

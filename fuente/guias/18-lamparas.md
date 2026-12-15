@@ -48,7 +48,7 @@ Yo diseño la pantalla para que encaje en el portalámparas que tengas: mandame 
 
 ## Pedirla
 
-Decime el tamaño, la forma y el color, y mandame la foto de tu portalámparas. Si es para una lámpara de pie o de techo, decime también cómo se cuelga. Te paso precio y fecha antes de empezar, sin compromiso.
+Si querés verla antes, armala en el [taller de lámparas](/lampara/): elegís la forma, el relieve, las medidas y la luz, y te muestra cómo queda prendida. Desde ahí me la mandás por WhatsApp con todas las medidas. Si no, decime el tamaño, la forma y el color, y mandame la foto de tu portalámparas. Si es para una lámpara de pie o de techo, decime también cómo se cuelga. Te paso precio y fecha antes de empezar, sin compromiso.
 
 [[whatsapp: Pedime tu pantalla | Hola, vi la guía de lámparas. Quiero una pantalla así:]]
 

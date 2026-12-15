@@ -17,6 +17,7 @@ Datos para citar:
 ## Páginas
 
 - [Inicio, catálogo y pedido](https://creacionesdelmago.com/): catálogo en nueve estantes, piezas a medida, cómo pedir y preguntas frecuentes.
+- [Taller de lámparas](https://creacionesdelmago.com/lampara/): creador de lámparas en 3D en el navegador. Elegís silueta, relieve, medidas, base o colgante, material, color y la luz de adentro (portalámparas E27 o E14 de 220 V, disco LED USB o vela LED). Revisa que se pueda imprimir en la A1, calcula peso y tiempo, y arma el pedido por WhatsApp.
 
 ## Guías
 

@@ -1,0 +1,138 @@
+{
+  "faq": [
+    {
+      "question": "¿Dónde puedo imprimir una pieza en 3D en Montevideo?",
+      "answer": "Conmigo. Soy Creaciones del Mago: diseño e imprimo piezas en 3D en Montevideo. Escribime por WhatsApp con una foto, un archivo o las medidas y te paso precio y fecha."
+    },
+    {
+      "question": "¿Cuánto sale?",
+      "answer": "Precios súper accesibles. Cada precio sale del peso y del tiempo de impresión de tu pieza, y te lo paso por WhatsApp antes de empezar. Si no te cierra, no pasa nada."
+    },
+    {
+      "question": "¿Cuánto demora?",
+      "answer": "Todos los pedidos tienen un mínimo de 48 horas de preparación. La fecha exacta te la paso junto con el precio."
+    },
+    {
+      "question": "¿Qué tamaño máximo puedo imprimir?",
+      "answer": "Hasta 25 cm por lado en una sola pieza. Si es más grande, la hago en partes."
+    },
+    {
+      "question": "¿En qué materiales imprimís?",
+      "answer": "En PLA para piezas de interior y en PETG para exterior o para algo que tenga que aguantar. Hasta cuatro colores en la misma pieza."
+    },
+    {
+      "question": "¿Puedo elegir el color?",
+      "answer": "Sí. Tengo una gran variedad de colores y efectos especiales. Preguntame qué hay disponible."
+    },
+    {
+      "question": "¿Puedo mandar mi propio archivo?",
+      "answer": "Sí: STL, 3MF u OBJ, o el link del modelo en MakerWorld o Printables. Si no tenés archivo, lo diseño."
+    },
+    {
+      "question": "¿Hacés piezas a medida?",
+      "answer": "Sí. Mandame una foto, un dibujo o el link de un modelo, con las medidas. Si se puede imprimir, te digo cuánto sale y para cuándo. Si no se puede, te aviso antes de empezar."
+    },
+    {
+      "question": "¿Qué pasa si mi pieza no se puede imprimir?",
+      "answer": "Te lo digo antes de empezar y, si hay otra forma de resolverlo, te la propongo. Prefiero avisarte a imprimir algo que no te sirve."
+    },
+    {
+      "question": "¿Hacés envíos?",
+      "answer": "Sí. Sin costo en La Unión, La Blanqueada y parte de Buceo. Al resto del país también mando: el costo del envío te lo paso con el precio."
+    },
+    {
+      "question": "¿Cómo hago un pedido?",
+      "answer": "Por WhatsApp al 092 104 419. Tocá «Lo quiero» en lo que te guste y el mensaje se arma solo, o contame tu idea con una foto."
+    },
+    {
+      "question": "¿Tenés Instagram?",
+      "answer": "Sí, @creacionesdelmago. Ahí podés ver más de mi trabajo."
+    }
+  ],
+  "guides": [
+    {
+      "title": "Qué mandar para pedir una pieza en 3D",
+      "url": "https://creacionesdelmago.com/guias/que-mandar-para-pedir-una-pieza-en-3d/"
+    },
+    {
+      "title": "Lámparas impresas en 3D: la pantalla que hace la luz",
+      "url": "https://creacionesdelmago.com/guias/lamparas-impresas-en-3d/"
+    },
+    {
+      "title": "Ajedrez personalizado en Uruguay: qué podés elegir",
+      "url": "https://creacionesdelmago.com/guias/ajedrez-personalizado-uruguay/"
+    },
+    {
+      "title": "Exhibidores para autitos 1:64: cuál elegir",
+      "url": "https://creacionesdelmago.com/guias/exhibidores-para-autitos-1-64/"
+    },
+    {
+      "title": "PLA o PETG: cuál elegir para tu pieza",
+      "url": "https://creacionesdelmago.com/guias/pla-o-petg-cual-elegir/"
+    },
+    {
+      "title": "Repuestos de electrodomésticos que ya no se consiguen",
+      "url": "https://creacionesdelmago.com/guias/repuestos-de-electrodomesticos-impresos-en-3d/"
+    },
+    {
+      "title": "Regalos para el amigo invisible, impresos en 3D",
+      "url": "https://creacionesdelmago.com/guias/regalos-para-amigo-invisible-impresos-en-3d/"
+    },
+    {
+      "title": "Litofanías: la foto que aparece cuando prendés la luz",
+      "url": "https://creacionesdelmago.com/guias/litofanias-impresas-en-3d/"
+    },
+    {
+      "title": "Macetas autorregables impresas en 3D: cómo funcionan",
+      "url": "https://creacionesdelmago.com/guias/macetas-autorregables-impresas-en-3d/"
+    },
+    {
+      "title": "Avión RC impreso en 3D: guía para empezar",
+      "url": "https://creacionesdelmago.com/guias/avion-rc-impreso-en-3d/"
+    }
+  ],
+  "families": [
+    {
+      "id": "ajedrez",
+      "title": "Ajedrez y dominó",
+      "heading": "Ajedrez personalizado y dominó impresos en 3D",
+      "intro": "Imprimo ajedreces en Montevideo y podés elegir el modelo y los colores de cada bando, sumar el tablero por separado o consultar por una pieza suelta.",
+      "guide": "https://creacionesdelmago.com/guias/ajedrez-personalizado-uruguay/"
+    },
+    {
+      "id": "autos",
+      "title": "Autos y exhibidores",
+      "heading": "Autos a escala y exhibidores para autitos impresos en 3D",
+      "intro": "Elegí un auto para armar o un exhibidor para tus Hot Wheels y Matchbox 1:64, con modelos de pared, módulos apilables y un estante 1:32.",
+      "guide": "https://creacionesdelmago.com/guias/exhibidores-para-autitos-1-64/"
+    },
+    {
+      "id": "clickers",
+      "title": "Clickers y llaveros",
+      "heading": "Clickers y llaveros impresos en 3D para regalar",
+      "intro": "Pedime un clicker que haga clic al apretarlo o un llavero para regalar, con formas como el vasito de café, la banana o la calavera con argolla.",
+      "guide": "https://creacionesdelmago.com/guias/regalos-para-amigo-invisible-impresos-en-3d/"
+    },
+    {
+      "id": "figuras",
+      "title": "Figuras y cultura pop",
+      "heading": "Figuras de anime y videojuegos impresas en 3D",
+      "intro": "Imprimo figuras articuladas, barcos de One Piece y modelos de Minecraft, Star Wars y Pokémon, con fotos del taller en las fichas de las piezas que ya hice.",
+      "guide": ""
+    },
+    {
+      "id": "casa",
+      "title": "Casa y jardín",
+      "heading": "Macetas, comederos y organizadores impresos en 3D",
+      "intro": "Elegí una pieza para la casa, el balcón o la huerta y contame dónde va para que te recomiende PLA para interior o PETG si le da el sol.",
+      "guide": "https://creacionesdelmago.com/guias/macetas-autorregables-impresas-en-3d/"
+    },
+    {
+      "id": "deportes",
+      "title": "Deportes y hobbies",
+      "heading": "Maquetas de estadios, piezas para aviones RC y fingerboard impresas en 3D",
+      "intro": "Podés pedirme los estadios de Nacional y Peñarol en miniatura, piezas para armar aviones a radiocontrol o accesorios para fingerboard.",
+      "guide": "https://creacionesdelmago.com/guias/avion-rc-impreso-en-3d/"
+    }
+  ]
+}

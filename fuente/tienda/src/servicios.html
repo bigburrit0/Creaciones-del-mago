@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es-UY">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<title>Diseño y fabricación de piezas 3D a medida | Creaciones del Mago</title>
+<meta name="description" content="Pedí una pieza o un repuesto a medida en Montevideo con una foto, medidas o tu archivo 3D. Cotización por WhatsApp y envíos en Uruguay.">
+<link rel="canonical" href="https://creacionesdelmago.com/services/">
+<link rel="icon" href="../assets/px/favicon.png">
+<link rel="stylesheet" href="../tienda.css">
+</head>
+<body>
+<header class="bar"><div class="wrap topline">
+  <a href="../index.html" class="brand"><img src="../assets/px/glifo-oro.png" width="36" height="40" alt="">Creaciones del Mago</a>
+  <a href="../catalogo/index.html">Catálogo</a>
+</div></header>
+<main class="wrap quote">
+  <section>
+    <h1>Tu pieza a medida</h1>
+    <p>Diseño e imprimo en 3D en Montevideo. Si te falta una pieza, mandame una foto de dónde va y una medida de referencia. Si ya tenés un diseño, puedo trabajar a partir de un STL, 3MF u OBJ.</p>
+    <dl>
+      <div><dt>Material</dt><dd>PLA para interior o PETG para exterior. Hasta cuatro colores en la misma pieza.</dd></div>
+      <div><dt>Medidas</dt><dd>Hasta 25 cm por lado. Si es más grande, puedo hacerla por partes.</dd></div>
+      <div><dt>Entrega</dt><dd>Desde 48 horas de preparación. Envíos a todo Uruguay.</dd></div>
+    </dl>
+    <a class="text-link" href="../guias/que-mandar-para-pedir-una-pieza-en-3d/index.html">Qué mandar para pedir una pieza {{EXTERNAL}}</a>
+  </section>
+  <section>
+    <h2>Pedime precio y fecha</h2>
+    <form id="idea" hidden>
+      <label>¿Qué querés imprimir?<textarea maxlength="350" rows="3" name="pieza" placeholder="Por ejemplo, una perilla para un cajón"></textarea></label>
+      <label>¿Dónde la vas a usar?<input name="uso" maxlength="100" placeholder="En el interior de casa, al aire libre…"></label>
+      <label>Medidas aproximadas<input name="tamano" maxlength="100" placeholder="Por ejemplo, 4 cm de diámetro"></label>
+      <label>¿Cuántas necesitás?<input type="number" name="cantidad" min="1" max="999" step="1" value="1" required></label>
+    </form>
+    <p>Completá lo que sepas. En WhatsApp podés revisar el mensaje y adjuntar una foto o un archivo antes de enviarlo.</p>
+    <a id="contacto" class="btn primary" href="{{CUSTOM}}" target="_blank" rel="noopener">{{CHAT}}Continuar en WhatsApp</a>
+  </section>
+</main>
+<script>
+  const idea = document.querySelector("#idea");
+  const link = document.querySelector("#contacto");
+  idea.hidden = false;
+  function prepare() {
+    const data = new FormData(idea);
+    const lines = ["Hola, quiero cotizar una impresión 3D a medida."];
+    for (const [id,label] of [["pieza","Pieza"],["uso","Uso"],["tamano","Medidas"],["cantidad","Cantidad"]]) {
+      const value = data.get(id).trim();
+      if (value) lines.push(label + " · " + value);
+    }
+    lines.push("¿Me pasás precio y fecha?");
+    link.href = "https://wa.me/59892104419?text=" + encodeURIComponent(lines.join("\n"));
+  }
+  idea.addEventListener("input",prepare);
+  idea.addEventListener("submit",e=>e.preventDefault());
+  link.addEventListener("click",e=>{
+    if (!idea.reportValidity()) e.preventDefault();
+    else prepare();
+  });
+  prepare();
+</script>
+</body>
+</html>

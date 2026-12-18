@@ -1,20 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://creacionesdelmago.com/</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://creacionesdelmago.com/lampara/</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
+  <url><loc>https://creacionesdelmago.com/</loc></url>
+  <url><loc>https://creacionesdelmago.com/lampara/</loc></url>
   <url>
     <loc>https://creacionesdelmago.com/guias/</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -222,4 +212,40 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://creacionesdelmago.com/guias/llaveros-con-nombre-para-mochilas/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://creacionesdelmago.com/guias/organizador-de-cajon-a-medida/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://creacionesdelmago.com/guias/floreros-impresos-en-3d/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url><loc>https://creacionesdelmago.com/services/</loc></url>
+  <url><loc>https://creacionesdelmago.com/catalogo/</loc></url>
+  <url><loc>https://creacionesdelmago.com/catalogo/ajedrez/</loc></url>
+  <url><loc>https://creacionesdelmago.com/catalogo/autos/</loc></url>
+  <url><loc>https://creacionesdelmago.com/catalogo/clickers/</loc></url>
+  <url><loc>https://creacionesdelmago.com/catalogo/figuras/</loc></url>
+  <url><loc>https://creacionesdelmago.com/catalogo/casa/</loc></url>
+  <url><loc>https://creacionesdelmago.com/catalogo/deportes/</loc></url>
+  <url><loc>https://creacionesdelmago.com/talleres/garaje/</loc></url>
+  <url><loc>https://creacionesdelmago.com/talleres/litofania/</loc></url>
+  <url><loc>https://creacionesdelmago.com/talleres/llavero/</loc></url>
+  <url><loc>https://creacionesdelmago.com/talleres/florero/</loc></url>
+  <url><loc>https://creacionesdelmago.com/talleres/ajedrez/</loc></url>
+  <url><loc>https://creacionesdelmago.com/talleres/podio/</loc></url>
+  <url><loc>https://creacionesdelmago.com/talleres/maceta/</loc></url>
+  <url><loc>https://creacionesdelmago.com/talleres/pasacables/</loc></url>
+  <url><loc>https://creacionesdelmago.com/talleres/cajon/</loc></url>
+  <url><loc>https://creacionesdelmago.com/talleres/rambla/</loc></url>
 </urlset>

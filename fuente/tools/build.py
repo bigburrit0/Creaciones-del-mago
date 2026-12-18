@@ -187,7 +187,7 @@ out = (TEMPLATE
        .replace('{{I_LEFT}}', icon_svg('left')).replace('{{I_RIGHT}}', icon_svg('right'))
        .replace('{{N_ITEMS}}', str(sum(len(s["items"]) for s in SHELVES))))
 assert '{{' not in out, out[out.index('{{'):out.index('{{') + 40]
-# writes next to assets/: the build folder if it has its own copy, otherwise the repo root
-DEST = ROOT if os.path.isdir(os.path.join(ROOT, 'assets')) else os.path.dirname(ROOT)
-open(os.path.join(DEST, 'index.html'), 'w', encoding='utf-8').write(out)
-print('index.html', len(out), 'bytes,', sum(len(s["items"]) for s in SHELVES), 'items')
+# La plantilla histórica sigue aportando escenas, estantes, iconos y textos.
+sys.path.insert(0,os.path.join(ROOT,'tienda','scripts'))
+import generar
+generar.generate(out)

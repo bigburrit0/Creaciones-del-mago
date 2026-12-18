@@ -1,0 +1,84 @@
+[
+  {
+    "id": "luna",
+    "name": "Luna en espiral",
+    "url": "https://creacionesdelmago.com/lampara/#d=eyJ2IjoxLCJidWxiIjoiZzQ1IiwicHJvZmlsZSI6WzAuNTUsMC44NiwxLDAuOTQwMDAwMDAwMDAwMDAwMSwwLjc2LDAuNTIsMC4zNF0sInJlbGllZiI6ImVzcGlyYWwiLCJyZWxpZWZDb3VudCI6MjgsInJlbGllZkRlcHRoIjoyLjYsInJlbGllZlR1cm5zIjowLjYwMDAwMDAwMDAwMDAwMDEsImhlaWdodCI6MjAwLCJ3YWxsIjoidmFzbyIsImJhc2VIZWlnaHQiOjM0LCJiYXNlRGlhbWV0ZXIiOjE1MH0",
+    "details": "De mesa, con relieve en espiral y luz cálida.",
+    "configuration": {
+      "preset": "luna",
+      "silhouette": "Gota",
+      "relief": "Espiral",
+      "material": "PLA mate",
+      "mount": "Mesa",
+      "shade": {
+        "heightMm": 200,
+        "diameterMm": 170,
+        "color": "#F2F0EA"
+      },
+      "base": {
+        "shape": "Templo",
+        "heightMm": 34,
+        "diameterMm": 150,
+        "color": "#26252B"
+      },
+      "light": {
+        "kit": "Portalámparas E27",
+        "bulb": "G45 LED bolita",
+        "temperatureK": 2700
+      }
+    }
+  },
+  {
+    "id": "colmena",
+    "name": "Colmena",
+    "url": "https://creacionesdelmago.com/lampara/#d=eyJ2IjoxLCJidWxiIjoiZzQ1IiwibW91bnQiOiJjb2xnYW50ZSIsInNpbGhvdWV0dGUiOiJjYW1wYW5hIiwicHJvZmlsZSI6WzEsMC45LDAuNzQsMC42MiwwLjU1LDAuNTEsMC40OV0sInJlbGllZiI6InBhbmFsIiwicmVsaWVmQ291bnQiOjIyLCJyZWxpZWZEZXB0aCI6Mi4yLCJoZWlnaHQiOjE3MCwiZGlhbWV0ZXIiOjIyMCwibWF0ZXJpYWwiOiJwbGEtdHJhbnMiLCJzaGFkZUNvbG9yIjoiI0UzOUIzQiJ9",
+    "details": "Colgante con relieve en panal y pantalla ámbar translúcida.",
+    "configuration": {
+      "preset": "panal",
+      "silhouette": "Campana",
+      "relief": "Panal",
+      "material": "PLA translúcido",
+      "mount": "Colgante",
+      "shade": {
+        "heightMm": 170,
+        "diameterMm": 220,
+        "color": "#E39B3B"
+      },
+      "base": null,
+      "light": {
+        "kit": "Portalámparas E27",
+        "bulb": "G45 LED bolita",
+        "temperatureK": 2700
+      }
+    }
+  },
+  {
+    "id": "ola",
+    "name": "Ola de mesa de luz",
+    "url": "https://creacionesdelmago.com/lampara/#d=eyJ2IjoxLCJraXQiOiJwdWNrIiwiYnVsYiI6InB1Y2siLCJzaWxob3VldHRlIjoiY2lsaW5kcm8iLCJwcm9maWxlIjpbMSwxLDEsMSwxLDEsMV0sInNtb290aCI6ZmFsc2UsInJlbGllZiI6Im9uZGFzIiwicmVsaWVmQ291bnQiOjE4LCJyZWxpZWZEZXB0aCI6Mi40MDAwMDAwMDAwMDAwMDA0LCJoZWlnaHQiOjE1MCwiZGlhbWV0ZXIiOjEyMCwid2FsbCI6InZhc28iLCJiYXNlU3R5bGUiOiJkaXNjbyIsImJhc2VIZWlnaHQiOjI0LCJiYXNlRGlhbWV0ZXIiOjEzMiwibWF0ZXJpYWwiOiJwZXRnLXRyYW5zIiwic2hhZGVDb2xvciI6IiM0Rjg0RDYiLCJiYXNlQ29sb3IiOiIjRjJGMEVBIiwibGlnaHRUZW1wIjo0MDAwfQ",
+    "details": "De mesa, con pantalla azul ondulada y luz neutra.",
+    "configuration": {
+      "preset": "ola",
+      "silhouette": "Cilindro",
+      "relief": "Ondas",
+      "material": "PETG translúcido",
+      "mount": "Mesa",
+      "shade": {
+        "heightMm": 150,
+        "diameterMm": 120,
+        "color": "#4F84D6"
+      },
+      "base": {
+        "shape": "Disco",
+        "heightMm": 24,
+        "diameterMm": 132,
+        "color": "#F2F0EA"
+      },
+      "light": {
+        "kit": "Disco LED USB",
+        "bulb": "Disco LED USB 5 V",
+        "temperatureK": 4000
+      }
+    }
+  }
+]

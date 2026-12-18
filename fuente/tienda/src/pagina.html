@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es-UY">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#170e2e">
+<meta name="robots" content="index,follow,max-image-preview:large">
+{{META}}
+<link rel="icon" href="{{ROOT}}assets/px/favicon.png">
+
+<link rel="stylesheet" href="{{ROOT}}tienda.css">
+<link rel="stylesheet" href="{{ROOT}}patrimonio.css">
+<link rel="stylesheet" href="{{ROOT}}estudio.css">
+<script src="{{ROOT}}buscador.js" defer></script>
+<script src="{{ROOT}}tienda.js" defer></script>
+</head>
+<body data-root="{{ROOT}}" data-family="{{FAMILY}}">
+<a class="skip" href="#catalogo">Ir al catálogo</a>
+<header class="bar">
+  <div class="wrap topline">
+    <a href="{{ROOT}}index.html" class="brand"><img src="{{ROOT}}assets/px/glifo-oro.png" width="36" height="40" alt="">Creaciones del Mago</a>
+    <nav aria-label="Principal" id="nav">
+      <a href="{{HOME}}#talleres" class="to-tools">Talleres</a>
+      <a href="#catalogo">Catálogo</a>
+      <a href="{{HOME}}#lamparas">Lámparas</a>
+      <a href="#a-medida">A medida</a>
+      <a href="#preguntas">Cómo pedir</a>
+      {{BOOK}}
+    </nav>
+    <div class="tools">
+      <button class="order js-only" aria-haspopup="dialog">{{BAG}}<span>Mi pedido</span><b>0</b></button>
+      <button class="burger js-only" aria-label="Menú" aria-controls="nav" aria-expanded="false">{{MENU}}</button>
+    </div>
+  </div>
+</header>
+<main>
+{{HERO}}
+{{TALLERES}}
+<section id="catalogo" class="catalog">
+  <div class="wrap">
+    {{CRUMBS}}
+    <div class="catalog-title">
+      {{HEADING}}
+      <div class="search-tools js-only">
+        <label class="search">{{SEARCH}}<input type="search" aria-label="Buscar en el catálogo" placeholder="Buscá piezas o escalas" maxlength="90" autocomplete="off"></label>
+        <button id="lucky" title="Descubrir una pieza al azar">{{DICE}}<span>Sorprendeme</span></button>
+      </div>
+    </div>
+    {{INTRO}}
+    <nav id="categorias" class="filters" aria-label="Filtrar por categoría">{{FILTERS}}</nav>
+    <div class="shelves">{{SHELVES}}</div>
+    <div class="results js-only">
+      <span role="status" aria-live="polite" id="status"></span>
+      <button id="reset" class="text-link" hidden>Limpiar filtros</button>
+    </div>
+    <div id="found-tool" hidden><a class="btn dark"></a></div>
+    <div id="lamp-result" hidden>
+      <img width="90" height="90" src="{{ROOT}}luna-on.png" alt="">
+      <div><h3>Lámparas impresas en 3D</h3>
+      <p>Elegí la forma, el relieve y la luz. Imprimo la pantalla y la base. El cable, el portalámparas y la lámpara LED van aparte.</p>
+      <a href="{{HOME}}#lamparas">Probar los modelos {{RIGHT}}</a></div>
+    </div>
+    <div id="chess-shortcut" hidden><button class="text-link" data-chess="">Armá tu ajedrez a medida {{RIGHT}}</button></div>
+    <div class="products">{{PRODUCTS}}</div>
+    <div class="empty" hidden>
+      <p>¿Tenés una foto o una idea? También diseño piezas a medida.</p>
+      <a class="btn dark" href="{{ROOT}}services/index.html">Pedir una pieza a medida {{RIGHT}}</a>
+    </div>
+    <div class="more">
+      <button id="next" class="btn outline js-only" hidden></button>
+      {{CATALOG_LINK}}
+    </div>
+    <div class="family-more">{{GUIDE}}</div>
+    <nav class="related" aria-label="Ver la colección seleccionada" hidden></nav>
+  </div>
+</section>
+{{RESTORED}}
+</main>
+<footer><div class="wrap">
+  <a class="brand" href="{{ROOT}}index.html"><img src="{{ROOT}}assets/px/glifo-oro.png" width="32" height="35" alt="">Creaciones del Mago</a>
+  <span>© 2026 · Montevideo, Uruguay</span><a href="#guias">Guías</a><a href="#mostrador">Contacto</a><a href="https://www.instagram.com/creacionesdelmago/" target="_blank" rel="noopener">Instagram {{EXTERNAL}}</a>
+  <a href="{{CUSTOM}}" target="_blank" rel="noopener">092 104 419 {{CHAT}}</a>
+</div></footer>
+<dialog id="quick" aria-labelledby="quick-name">
+  <button class="close" aria-label="Cerrar ficha" autofocus>{{CLOSE}}</button>
+  <div class="quick-view">
+    <div class="album">
+      <div class="display">
+        <img id="full" width="600" height="600" alt="">
+        <button class="prev" aria-label="Foto anterior">{{LEFT}}</button>
+        <button class="after" aria-label="Foto siguiente">{{RIGHT}}</button>
+        <span id="photo-count"></span>
+      </div>
+      <p id="caption" aria-live="polite"></p>
+    </div>
+    <div class="product-info">
+      <small id="section-name"></small>
+      <h2 id="quick-name"></h2>
+      <p id="description"></p>
+      <a id="design-link" hidden class="text-link">Personalizar en el taller →</a>
+      <p id="photo-type"></p>
+      <button id="build" class="text-link" data-chess="">Elegí colores y tablero {{RIGHT}}</button>
+      <button id="add" class="btn dark"></button>
+      <button class="check-order text-link">Ver mi pedido</button>
+      <div class="browse"><button id="previous-product">{{LEFT}}Anterior</button><button id="next-product">Siguiente{{RIGHT}}</button></div>
+    </div>
+  </div>
+</dialog>
+<dialog id="pedido" aria-labelledby="bag-title">
+  <button class="close" aria-label="Cerrar pedido" autofocus>{{CLOSE}}</button>
+  <h2 id="bag-title">Mi pedido</h2>
+  <div id="rows"></div>
+  <div class="order-info">
+    <label>¿Querés aclarar algo?<textarea rows="2" maxlength="420" placeholder="Color, tamaño, fecha o zona de entrega"></textarea></label>
+    <p>Te confirmo el precio y la fecha por WhatsApp.</p>
+    <a class="btn primary" id="whatsapp" href="{{CUSTOM}}" target="_blank" rel="noopener">{{CHAT}}Continuar en WhatsApp</a>
+  </div>
+  <button class="continue text-link">Seguir explorando</button>
+  <div role="status" id="change"></div>
+</dialog>
+<dialog id="chess" aria-labelledby="chess-head">
+  <button class="close" aria-label="Cerrar configurador">{{CLOSE}}</button>
+  <h2 id="chess-head">Armá tu ajedrez</h2>
+  <a class="text-link" href="{{ROOT}}talleres/ajedrez/index.html">Probar tamaños en el tablero →</a>
+  <form>
+    <label>Juego<select name="juego">{{CHESS}}</select></label>
+    <div class="colors">
+      <label>Primer bando<select name="uno">{{COLORS}}</select></label>
+      <label>Segundo bando<select name="dos">{{COLORS}}</select></label>
+    </div>
+    <label>Tablero<select name="tablero"><option>Con tablero</option><option>Solo las piezas</option></select></label>
+    <a id="chess-wa" class="btn primary" href="{{CUSTOM}}" target="_blank" rel="noopener">{{CHAT}}Consultar este ajedrez</a>
+  </form>
+</dialog>
+<div class="notice" role="status"></div>
+<script type="application/json" id="data">{{DATA}}</script>
+</body>
+</html>

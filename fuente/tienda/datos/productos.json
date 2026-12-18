@@ -1,0 +1,1598 @@
+[
+  {
+    "id": "medieval",
+    "name": "Ajedrez medieval",
+    "desc": "Caballeros a caballo y torres de castillo. Más de 10 horas de impresora.",
+    "family": "ajedrez",
+    "tags": "Ajedrez y dominó",
+    "line": "Ajedrez medieval",
+    "group": "ajedrez",
+    "mine": true,
+    "gallery": [
+      [
+        "assets/p/medieval.webp",
+        "Gris contra negro, en el tablero rompecabezas de borde dorado"
+      ],
+      [
+        "assets/p/medieval-2.webp",
+        "El bando gris"
+      ],
+      [
+        "assets/p/medieval-3.webp",
+        "El bando negro"
+      ],
+      [
+        "assets/p/medieval-4.webp",
+        "El rey: corona, armadura y espada"
+      ],
+      [
+        "assets/p/medieval-5.webp",
+        "El caballo: un caballero con armadura"
+      ],
+      [
+        "assets/p/medieval-6.webp",
+        "La dama, con corona y capa"
+      ],
+      [
+        "assets/p/medieval-7.webp",
+        "El alfil: un obispo con mitra y báculo"
+      ],
+      [
+        "assets/p/medieval-8.webp",
+        "El peón: soldado con espada y escudo"
+      ],
+      [
+        "assets/p/medieval-9.webp",
+        "Ya vendido: negro contra dorado (fondo retocado)"
+      ],
+      [
+        "assets/p/medieval-10.webp",
+        "Ya vendido: gris contra blanco"
+      ],
+      [
+        "assets/p/medieval-11.webp",
+        "Ya vendido: plateado contra negro"
+      ],
+      [
+        "assets/p/medieval-d.webp",
+        "Dorado contra gris, en un tablero de madera (fondo retocado)"
+      ]
+    ]
+  },
+  {
+    "id": "vikingos",
+    "name": "Ajedrez vikingo",
+    "desc": "Reyes con espada y reinas con escudo.",
+    "family": "ajedrez",
+    "tags": "Ajedrez y dominó",
+    "line": "Ajedrez vikingo",
+    "group": "ajedrez",
+    "mine": true,
+    "gallery": [
+      [
+        "assets/p/vikingos.webp",
+        "Dorado contra gris, en el tablero rompecabezas (fondo retocado)"
+      ],
+      [
+        "assets/p/vikingos-2.webp",
+        "Blanco contra negro"
+      ],
+      [
+        "assets/p/vikingos-d.webp",
+        "Foto del diseñador (fondo retocado)"
+      ]
+    ]
+  },
+  {
+    "id": "perros-gatos",
+    "name": "Perros contra gatos",
+    "desc": "Los gatos de un lado, los perros del otro. Vos elegís bando.",
+    "family": "ajedrez",
+    "tags": "Ajedrez y dominó",
+    "line": "Perros contra gatos",
+    "group": "ajedrez",
+    "mine": true,
+    "gallery": [
+      [
+        "assets/p/perros-gatos.webp",
+        "Los perros, en amarillo"
+      ],
+      [
+        "assets/p/perros-gatos-2.webp",
+        "Los gatos, en gris"
+      ],
+      [
+        "assets/p/perros-gatos-3.webp",
+        "Los perros de cerca"
+      ],
+      [
+        "assets/p/perros-gatos-4.webp",
+        "Los gatos, con su torre"
+      ],
+      [
+        "assets/p/perros-gatos-d.webp",
+        "Foto del diseñador (fondo retocado)"
+      ]
+    ]
+  },
+  {
+    "id": "minimal",
+    "name": "Ajedrez minimalista",
+    "desc": "Piezas lisas, sin adornos. Sirve para jugar todos los días.",
+    "family": "ajedrez",
+    "tags": "Ajedrez y dominó",
+    "line": "Ajedrez minimalista",
+    "group": "ajedrez",
+    "mine": true,
+    "gallery": [
+      [
+        "assets/p/minimal.webp",
+        "Negro contra blanco (fondo retocado)"
+      ],
+      [
+        "assets/p/minimal-2.webp",
+        "Visto de arriba"
+      ],
+      [
+        "assets/p/minimal-3.webp",
+        "Desde el lado blanco"
+      ],
+      [
+        "assets/p/minimal-d.webp",
+        "Foto del diseñador (fondo retocado)"
+      ]
+    ]
+  },
+  {
+    "id": "mc-ajedrez",
+    "name": "Ajedrez de Minecraft",
+    "desc": "Trae tablero y caja para guardar todo.",
+    "family": "ajedrez",
+    "tags": "Ajedrez y dominó",
+    "line": "Ajedrez de Minecraft",
+    "group": "ajedrez",
+    "mine": true,
+    "gallery": [
+      [
+        "assets/p/mc-ajedrez.webp",
+        "Las piezas y las casillas del tablero"
+      ],
+      [
+        "assets/p/mc-ajedrez-2.webp",
+        "Con su caja"
+      ],
+      [
+        "assets/p/mc-ajedrez-3.webp",
+        "Todo junto, visto de arriba"
+      ],
+      [
+        "assets/p/mc-ajedrez-d.webp",
+        "Foto del diseñador"
+      ]
+    ]
+  },
+  {
+    "id": "tablero",
+    "name": "Tablero rompecabezas",
+    "desc": "Tamaño reglamentario. Se arma por partes y no trae piezas.",
+    "family": "ajedrez",
+    "tags": "Ajedrez y dominó",
+    "line": "Tablero rompecabezas",
+    "group": "ajedrez",
+    "mine": true,
+    "gallery": [
+      [
+        "assets/p/tablero.webp",
+        "Con el ajedrez vikingo arriba (las piezas van aparte)"
+      ],
+      [
+        "assets/p/tablero-d.webp",
+        "Foto del diseñador (fondo retocado)"
+      ]
+    ]
+  },
+  {
+    "id": "pieza",
+    "name": "Pieza suelta",
+    "desc": "Un caballo dragón, o la que le falte a tu juego. Mandame una foto.",
+    "family": "ajedrez",
+    "tags": "Ajedrez y dominó",
+    "line": "Pieza suelta de ajedrez (te mando una foto)",
+    "group": "ajedrez",
+    "mine": true,
+    "gallery": [
+      [
+        "assets/p/pieza.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "medieval-p",
+    "name": "Ajedrez medieval detallado",
+    "desc": "Otra versión del medieval, con más detalle en cada pieza.",
+    "family": "ajedrez",
+    "tags": "Ajedrez y dominó",
+    "line": "Ajedrez medieval detallado",
+    "group": "ajedrez",
+    "mine": false,
+    "gallery": [
+      [
+        "assets/p/medieval-p.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "grecia",
+    "name": "Ajedrez de la antigua Grecia",
+    "desc": "Minotauro contra Hércules. Este sí trae tablero: 52 × 50 cm.",
+    "family": "ajedrez",
+    "tags": "Ajedrez y dominó",
+    "line": "Ajedrez de la antigua Grecia",
+    "group": "ajedrez",
+    "mine": false,
+    "gallery": [
+      [
+        "assets/p/grecia.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "escultorico",
+    "name": "Ajedrez escultórico",
+    "desc": "Rey de 8 cm. Tiene lugar para imanes.",
+    "family": "ajedrez",
+    "tags": "Ajedrez y dominó",
+    "line": "Ajedrez escultórico",
+    "group": "ajedrez",
+    "mine": false,
+    "gallery": [
+      [
+        "assets/p/escultorico.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "plegable",
+    "name": "Ajedrez de viaje",
+    "desc": "Se pliega en un tubo de 24 cm con las piezas adentro.",
+    "family": "ajedrez",
+    "tags": "Ajedrez y dominó",
+    "line": "Ajedrez de viaje",
+    "group": "ajedrez",
+    "mine": false,
+    "gallery": [
+      [
+        "assets/p/plegable.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "hp",
+    "name": "Ajedrez de Harry Potter",
+    "desc": "Con Harry, Hermione, Ron y el Sombrero Seleccionador.",
+    "family": "ajedrez",
+    "tags": "Ajedrez y dominó",
+    "line": "Ajedrez de Harry Potter",
+    "group": "ajedrez",
+    "mine": false,
+    "gallery": [
+      [
+        "assets/p/hp.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "sw-caja",
+    "name": "Ajedrez de Star Wars con caja",
+    "desc": "Piezas de unos 5 cm y una caja para llevarlas.",
+    "family": "ajedrez",
+    "tags": "Ajedrez y dominó",
+    "line": "Ajedrez de Star Wars con caja",
+    "group": "ajedrez",
+    "mine": false,
+    "gallery": [
+      [
+        "assets/p/sw-caja.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "sw-piezas",
+    "name": "Ajedrez de Star Wars",
+    "desc": "Con X-Wings, AT-ST y tauntauns. Son piezas delicadas.",
+    "family": "ajedrez",
+    "tags": "Ajedrez y dominó",
+    "line": "Ajedrez de Star Wars",
+    "group": "ajedrez",
+    "mine": false,
+    "gallery": [
+      [
+        "assets/p/sw-piezas.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "domino",
+    "name": "Dominó",
+    "desc": "Las 28 fichas, con su caja.",
+    "family": "ajedrez",
+    "tags": "Ajedrez y dominó",
+    "line": "Dominó",
+    "group": "ajedrez",
+    "mine": false,
+    "gallery": [
+      [
+        "assets/p/domino.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "contador",
+    "name": "Contador de vidas para Magic",
+    "desc": "Dos ruedas del 0 al 9 para llevar la cuenta en la partida.",
+    "family": "clickers",
+    "tags": "Clickers y llaveros",
+    "line": "Contador de vidas para Magic",
+    "group": "clickers",
+    "mine": true,
+    "gallery": [
+      [
+        "assets/p/contador.webp",
+        "De frente (fondo retocado)"
+      ],
+      [
+        "assets/p/contador-2.webp",
+        "En la mano, para ver el tamaño"
+      ],
+      [
+        "assets/p/contador-3.webp",
+        "De costado"
+      ],
+      [
+        "assets/p/contador-4.webp",
+        "La tapa"
+      ]
+    ]
+  },
+  {
+    "id": "cafe",
+    "name": "Vasito de café",
+    "desc": "Tapa negra y faja marrón, como el de la cafetería.",
+    "family": "clickers",
+    "tags": "Clickers y llaveros",
+    "line": "Clicker: Vasito de café",
+    "group": "clickers",
+    "mine": true,
+    "gallery": [
+      [
+        "assets/p/cafe.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "banana",
+    "name": "Banana",
+    "desc": "Media pelada. Esta no se pone negra.",
+    "family": "clickers",
+    "tags": "Clickers y llaveros",
+    "line": "Clicker: Banana",
+    "group": "clickers",
+    "mine": true,
+    "gallery": [
+      [
+        "assets/p/banana.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "suculenta",
+    "name": "Suculenta",
+    "desc": "En su macetita. No hay que regarla.",
+    "family": "clickers",
+    "tags": "Clickers y llaveros",
+    "line": "Clicker: Suculenta",
+    "group": "clickers",
+    "mine": true,
+    "gallery": [
+      [
+        "assets/p/suculenta.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "calavera",
+    "name": "Calavera con cerebro",
+    "desc": "Trae argolla para colgarla de las llaves.",
+    "family": "clickers",
+    "tags": "Clickers y llaveros",
+    "line": "Clicker: Calavera con cerebro",
+    "group": "clickers",
+    "mine": true,
+    "gallery": [
+      [
+        "assets/p/calavera.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "hamster",
+    "name": "Hámster en el huevo",
+    "desc": "Se asoma por la cáscara.",
+    "family": "clickers",
+    "tags": "Clickers y llaveros",
+    "line": "Clicker: Hámster en el huevo",
+    "group": "clickers",
+    "mine": true,
+    "gallery": [
+      [
+        "assets/p/hamster.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "rana",
+    "name": "Ranita en flor",
+    "desc": "Verde, sentada en una flor rosada.",
+    "family": "clickers",
+    "tags": "Clickers y llaveros",
+    "line": "Clicker: Ranita en flor",
+    "group": "clickers",
+    "mine": true,
+    "gallery": [
+      [
+        "assets/p/rana.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "osito",
+    "name": "Osito en canasta",
+    "desc": "Marrón, en su canasta trenzada.",
+    "family": "clickers",
+    "tags": "Clickers y llaveros",
+    "line": "Clicker: Osito en canasta",
+    "group": "clickers",
+    "mine": true,
+    "gallery": [
+      [
+        "assets/p/osito.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "lata",
+    "name": "Latita",
+    "desc": "Una lata de refresco, en rojo.",
+    "family": "clickers",
+    "tags": "Clickers y llaveros",
+    "line": "Clicker: Latita",
+    "group": "clickers",
+    "mine": true,
+    "gallery": [
+      [
+        "assets/p/lata.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "ovni",
+    "name": "Platillo volador",
+    "desc": "Con un marcianito verde adentro.",
+    "family": "clickers",
+    "tags": "Clickers y llaveros",
+    "line": "Clicker: Platillo volador",
+    "group": "clickers",
+    "mine": true,
+    "gallery": [
+      [
+        "assets/p/ovni.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "aceitera",
+    "name": "WD-40",
+    "desc": "La lata de siempre, en chiquito.",
+    "family": "clickers",
+    "tags": "Clickers y llaveros",
+    "line": "Clicker: WD-40",
+    "group": "clickers",
+    "mine": true,
+    "gallery": [
+      [
+        "assets/p/aceitera.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "hongo",
+    "name": "Hongo",
+    "desc": "Marrón y con cara de contento.",
+    "family": "clickers",
+    "tags": "Clickers y llaveros",
+    "line": "Clicker: Hongo",
+    "group": "clickers",
+    "mine": true,
+    "gallery": [
+      [
+        "assets/p/hongo.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "f40",
+    "name": "Ferrari F40",
+    "desc": "Escala 1:19. Se arma por partes, con faros y frenos.",
+    "family": "autos",
+    "tags": "Autos a escala",
+    "line": "Ferrari F40",
+    "group": "autos",
+    "mine": false,
+    "gallery": [
+      [
+        "assets/p/f40.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "gallardo",
+    "name": "Lamborghini Gallardo",
+    "desc": "Escala 1:19. Girás el volante y doblan las ruedas.",
+    "family": "autos",
+    "tags": "Autos a escala",
+    "line": "Lamborghini Gallardo",
+    "group": "autos",
+    "mine": false,
+    "gallery": [
+      [
+        "assets/p/gallardo.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "mclaren",
+    "name": "McLaren 675LT",
+    "desc": "Escala 1:19. También dobla con el volante.",
+    "family": "autos",
+    "tags": "Autos a escala",
+    "line": "McLaren 675LT",
+    "group": "autos",
+    "mine": false,
+    "gallery": [
+      [
+        "assets/p/mclaren.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "spyder",
+    "name": "Porsche 718 Spyder",
+    "desc": "Descapotable, y dobla con el volante.",
+    "family": "autos",
+    "tags": "Autos a escala",
+    "line": "Porsche 718 Spyder",
+    "group": "autos",
+    "mine": false,
+    "gallery": [
+      [
+        "assets/p/spyder.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "amg",
+    "name": "Mercedes-AMG GT",
+    "desc": "Mide 23 cm y encastra sin pegamento.",
+    "family": "autos",
+    "tags": "Autos a escala",
+    "line": "Mercedes-AMG GT",
+    "group": "autos",
+    "mine": false,
+    "gallery": [
+      [
+        "assets/p/amg.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "gt40",
+    "name": "Ford GT40 de 1969",
+    "desc": "Escala 1:32. Se ven el piloto y el motor.",
+    "family": "autos",
+    "tags": "Autos a escala",
+    "line": "Ford GT40 de 1969",
+    "group": "autos",
+    "mine": false,
+    "gallery": [
+      [
+        "assets/p/gt40.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "mustang",
+    "name": "Shelby Mustang GT500",
+    "desc": "El del 67, con franjas de carrera.",
+    "family": "autos",
+    "tags": "Autos a escala",
+    "line": "Shelby Mustang GT500",
+    "group": "autos",
+    "mine": false,
+    "gallery": [
+      [
+        "assets/p/mustang.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "cobra",
+    "name": "Shelby Cobra",
+    "desc": "El del 65, descapotable.",
+    "family": "autos",
+    "tags": "Autos a escala",
+    "line": "Shelby Cobra",
+    "group": "autos",
+    "mine": false,
+    "gallery": [
+      [
+        "assets/p/cobra.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "fiat",
+    "name": "Fiat 500 de 1965",
+    "desc": "Escala 1:20. Adentro tiene asientos y volante.",
+    "family": "autos",
+    "tags": "Autos a escala",
+    "line": "Fiat 500 de 1965",
+    "group": "autos",
+    "mine": false,
+    "gallery": [
+      [
+        "assets/p/fiat.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "escarabajo",
+    "name": "Escarabajo 1300",
+    "desc": "Tiene partes que se sacan.",
+    "family": "autos",
+    "tags": "Autos a escala",
+    "line": "Escarabajo 1300",
+    "group": "autos",
+    "mine": false,
+    "gallery": [
+      [
+        "assets/p/escarabajo.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "kombi",
+    "name": "Kombi T1",
+    "desc": "Con la tabla de surf en el techo.",
+    "family": "autos",
+    "tags": "Autos a escala",
+    "line": "Kombi T1",
+    "group": "autos",
+    "mine": false,
+    "gallery": [
+      [
+        "assets/p/kombi.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "jeep",
+    "name": "Willys Jeep",
+    "desc": "Las ruedas giran. Es todo impreso, no lleva nada comprado.",
+    "family": "autos",
+    "tags": "Autos a escala",
+    "line": "Willys Jeep",
+    "group": "autos",
+    "mine": false,
+    "gallery": [
+      [
+        "assets/p/jeep.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "garaje",
+    "name": "Garaje de pared",
+    "desc": "Entran 6 autitos. Se cuelga y se puede apilar.",
+    "family": "autos",
+    "tags": "Exhibidores para autitos",
+    "line": "Exhibidor: Garaje de pared",
+    "group": "exhibidores",
+    "mine": false,
+    "gallery": [
+      [
+        "assets/p/garaje.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "panal",
+    "name": "Panal de pared",
+    "desc": "Celdas que se enganchan. Si crece la colección, le sumás más.",
+    "family": "autos",
+    "tags": "Exhibidores para autitos",
+    "line": "Exhibidor: Panal de pared",
+    "group": "exhibidores",
+    "mine": false,
+    "gallery": [
+      [
+        "assets/p/panal.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "rack-hex",
+    "name": "Estante panal",
+    "desc": "Dos columnas de celdas, para la pared.",
+    "family": "autos",
+    "tags": "Exhibidores para autitos",
+    "line": "Exhibidor: Estante panal",
+    "group": "exhibidores",
+    "mine": false,
+    "gallery": [
+      [
+        "assets/p/rack-hex.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "tres-en-uno",
+    "name": "Exhibidor 3 en 1",
+    "desc": "Tres módulos de pared en una pieza, con fondo.",
+    "family": "autos",
+    "tags": "Exhibidores para autitos",
+    "line": "Exhibidor: Exhibidor 3 en 1",
+    "group": "exhibidores",
+    "mine": false,
+    "gallery": [
+      [
+        "assets/p/tres-en-uno.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "modular",
+    "name": "Estante apilable",
+    "desc": "Cuando te quedás sin lugar, le agregás un piso.",
+    "family": "autos",
+    "tags": "Exhibidores para autitos",
+    "line": "Exhibidor: Estante apilable",
+    "group": "exhibidores",
+    "mine": false,
+    "gallery": [
+      [
+        "assets/p/modular.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "ascensor",
+    "name": "Ascensor de exhibición",
+    "desc": "Copia del ascensor de autos del museo de Audi. No sube: es para mirar.",
+    "family": "autos",
+    "tags": "Exhibidores para autitos",
+    "line": "Exhibidor: Ascensor de exhibición",
+    "group": "exhibidores",
+    "mine": true,
+    "gallery": [
+      [
+        "assets/p/ascensor.webp",
+        "Dos torres, en negro (fondo retocado)"
+      ],
+      [
+        "assets/p/ascensor-d.webp",
+        "Foto del diseñador"
+      ]
+    ]
+  },
+  {
+    "id": "kaido",
+    "name": "Torre Kaido House y Mini GT",
+    "desc": "Muestra el auto al lado de su caja.",
+    "family": "autos",
+    "tags": "Exhibidores para autitos",
+    "line": "Exhibidor: Torre Kaido House y Mini GT",
+    "group": "exhibidores",
+    "mine": false,
+    "gallery": [
+      [
+        "assets/p/kaido.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "infinito",
+    "name": "Módulo infinito",
+    "desc": "Los módulos se encastran de costado y la fila sigue.",
+    "family": "autos",
+    "tags": "Exhibidores para autitos",
+    "line": "Exhibidor: Módulo infinito",
+    "group": "exhibidores",
+    "mine": false,
+    "gallery": [
+      [
+        "assets/p/infinito.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "podio",
+    "name": "Podio",
+    "desc": "Para un solo auto: el preferido.",
+    "family": "autos",
+    "tags": "Exhibidores para autitos",
+    "line": "Exhibidor: Podio",
+    "group": "exhibidores",
+    "mine": false,
+    "gallery": [
+      [
+        "assets/p/podio.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "torre",
+    "name": "Torre de pared",
+    "desc": "Estantes finitos, un auto en cada uno.",
+    "family": "autos",
+    "tags": "Exhibidores para autitos",
+    "line": "Exhibidor: Torre de pared",
+    "group": "exhibidores",
+    "mine": false,
+    "gallery": [
+      [
+        "assets/p/torre.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "rack-132",
+    "name": "Estante 1:32",
+    "desc": "Para autos más grandes, de escala 1:32.",
+    "family": "autos",
+    "tags": "Exhibidores para autitos",
+    "line": "Exhibidor: Estante 1:32",
+    "group": "exhibidores",
+    "mine": false,
+    "gallery": [
+      [
+        "assets/p/rack-132.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "sunny",
+    "name": "Thousand Sunny",
+    "desc": "El barco de Luffy. Lo imprimí por partes y lo armé yo.",
+    "family": "figuras",
+    "tags": "One Piece y figuras",
+    "line": "Thousand Sunny",
+    "group": "onepiece",
+    "mine": true,
+    "gallery": [
+      [
+        "assets/p/sunny.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "merry",
+    "name": "Going Merry",
+    "desc": "Cerca de 200 piezas, armadas una por una.",
+    "family": "figuras",
+    "tags": "One Piece y figuras",
+    "line": "Going Merry",
+    "group": "onepiece",
+    "mine": true,
+    "gallery": [
+      [
+        "assets/p/merry.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "striker",
+    "name": "Striker de Ace",
+    "desc": "El bote de Ace, sobre una base de olas.",
+    "family": "figuras",
+    "tags": "One Piece y figuras",
+    "line": "Striker de Ace",
+    "group": "onepiece",
+    "mine": true,
+    "gallery": [
+      [
+        "assets/p/striker.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "tiburon",
+    "name": "Submarino tiburón",
+    "desc": "El submarino del Sunny, con dientes y todo.",
+    "family": "figuras",
+    "tags": "One Piece y figuras",
+    "line": "Submarino tiburón",
+    "group": "onepiece",
+    "mine": true,
+    "gallery": [
+      [
+        "assets/p/tiburon.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "fruta",
+    "name": "Frutas del diablo",
+    "desc": "Gomu Gomu, Mera Mera, Ito Ito y otras, con su soporte.",
+    "family": "figuras",
+    "tags": "One Piece y figuras",
+    "line": "Frutas del diablo",
+    "group": "onepiece",
+    "mine": true,
+    "gallery": [
+      [
+        "assets/p/fruta.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "articulados",
+    "name": "Figuras articuladas",
+    "desc": "Vienen con sus espadas.",
+    "family": "figuras",
+    "tags": "One Piece y figuras",
+    "line": "Figuras articuladas",
+    "group": "onepiece",
+    "mine": true,
+    "gallery": [
+      [
+        "assets/p/articulados.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "kitty",
+    "name": "Hello Kitty robot",
+    "desc": "Hello Kitty con armadura de robot.",
+    "family": "figuras",
+    "tags": "One Piece y figuras",
+    "line": "Hello Kitty robot",
+    "group": "onepiece",
+    "mine": true,
+    "gallery": [
+      [
+        "assets/p/kitty.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "mascara",
+    "name": "Máscara de cosplay",
+    "desc": "Plateada, para ponértela con el disfraz.",
+    "family": "figuras",
+    "tags": "One Piece y figuras",
+    "line": "Máscara de cosplay",
+    "group": "onepiece",
+    "mine": true,
+    "gallery": [
+      [
+        "assets/p/mascara.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "tnt",
+    "name": "Bloque de TNT",
+    "desc": "Con la mecha arriba.",
+    "family": "figuras",
+    "tags": "Minecraft, Star Wars y Pokémon",
+    "line": "Bloque de TNT",
+    "group": "gamer",
+    "mine": false,
+    "gallery": [
+      [
+        "assets/p/tnt.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "dragon",
+    "name": "Dragón del End",
+    "desc": "28 cm. Mueve las alas, las patas y la cola.",
+    "family": "figuras",
+    "tags": "Minecraft, Star Wars y Pokémon",
+    "line": "Dragón del End",
+    "group": "gamer",
+    "mine": false,
+    "gallery": [
+      [
+        "assets/p/dragon.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "diorama-mc",
+    "name": "Diorama de Minecraft",
+    "desc": "Girás la manija y andan las vagonetas y el bote.",
+    "family": "figuras",
+    "tags": "Minecraft, Star Wars y Pokémon",
+    "line": "Diorama de Minecraft",
+    "group": "gamer",
+    "mine": false,
+    "gallery": [
+      [
+        "assets/p/diorama-mc.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "bonsai",
+    "name": "Bonsái de bloques",
+    "desc": "Un arbolito de Minecraft en su maceta.",
+    "family": "figuras",
+    "tags": "Minecraft, Star Wars y Pokémon",
+    "line": "Bonsái de bloques",
+    "group": "gamer",
+    "mine": false,
+    "gallery": [
+      [
+        "assets/p/bonsai.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "torta",
+    "name": "Torta de Minecraft",
+    "desc": "Es una caja: la torta es la tapa.",
+    "family": "figuras",
+    "tags": "Minecraft, Star Wars y Pokémon",
+    "line": "Torta de Minecraft",
+    "group": "gamer",
+    "mine": false,
+    "gallery": [
+      [
+        "assets/p/torta.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "creeper",
+    "name": "Alcancía Creeper",
+    "desc": "Ranura arriba. La tapa se saca para vaciarla.",
+    "family": "figuras",
+    "tags": "Minecraft, Star Wars y Pokémon",
+    "line": "Alcancía Creeper",
+    "group": "gamer",
+    "mine": false,
+    "gallery": [
+      [
+        "assets/p/creeper.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "r2",
+    "name": "R2-D2",
+    "desc": "Cúpula azul y plateada, para la repisa.",
+    "family": "figuras",
+    "tags": "Minecraft, Star Wars y Pokémon",
+    "line": "R2-D2",
+    "group": "gamer",
+    "mine": false,
+    "gallery": [
+      [
+        "assets/p/r2.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "tie",
+    "name": "Caza TIE de Vader",
+    "desc": "La nave de Darth Vader, sobre su base.",
+    "family": "figuras",
+    "tags": "Minecraft, Star Wars y Pokémon",
+    "line": "Caza TIE de Vader",
+    "group": "gamer",
+    "mine": false,
+    "gallery": [
+      [
+        "assets/p/tie.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "estrella",
+    "name": "Estrella de la Muerte",
+    "desc": "A medio construir, como en El retorno del Jedi.",
+    "family": "figuras",
+    "tags": "Minecraft, Star Wars y Pokémon",
+    "line": "Estrella de la Muerte",
+    "group": "gamer",
+    "mine": false,
+    "gallery": [
+      [
+        "assets/p/estrella.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "hoth",
+    "name": "Diorama de Hoth",
+    "desc": "Los AT-AT avanzando en la nieve.",
+    "family": "figuras",
+    "tags": "Minecraft, Star Wars y Pokémon",
+    "line": "Diorama de Hoth",
+    "group": "gamer",
+    "mine": false,
+    "gallery": [
+      [
+        "assets/p/hoth.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "pokebox",
+    "name": "Caja para cartas Pokémon",
+    "desc": "Guarda un mazo y parece una Game Boy.",
+    "family": "figuras",
+    "tags": "Minecraft, Star Wars y Pokémon",
+    "line": "Caja para cartas Pokémon",
+    "group": "gamer",
+    "mine": false,
+    "gallery": [
+      [
+        "assets/p/pokebox.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "sprigatito",
+    "name": "Sprigatito",
+    "desc": "El gatito verde de Pokémon, recién salido de la impresora.",
+    "family": "figuras",
+    "tags": "Minecraft, Star Wars y Pokémon",
+    "line": "Sprigatito",
+    "group": "gamer",
+    "mine": true,
+    "gallery": [
+      [
+        "assets/p/sprigatito.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "penarol",
+    "name": "Estadio de Peñarol",
+    "desc": "El Campeón del Siglo, con las tribunas y el nombre.",
+    "family": "deportes",
+    "tags": "Fútbol, aviones RC y fingerboard",
+    "line": "Estadio de Peñarol",
+    "group": "hobbies",
+    "mine": true,
+    "gallery": [
+      [
+        "assets/p/penarol.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "nacional",
+    "name": "Estadio de Nacional",
+    "desc": "El Gran Parque Central, con el nombre del club.",
+    "family": "deportes",
+    "tags": "Fútbol, aviones RC y fingerboard",
+    "line": "Estadio de Nacional",
+    "group": "hobbies",
+    "mine": true,
+    "gallery": [
+      [
+        "assets/p/nacional.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "ala",
+    "name": "Ala volante RC",
+    "desc": "Un avión a radiocontrol sin cola. Se imprime en partes.",
+    "family": "deportes",
+    "tags": "Fútbol, aviones RC y fingerboard",
+    "line": "Ala volante RC",
+    "group": "hobbies",
+    "mine": false,
+    "gallery": [
+      [
+        "assets/p/ala.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "cub",
+    "name": "Avión RC de ala alta",
+    "desc": "Para volar en el campito.",
+    "family": "deportes",
+    "tags": "Fútbol, aviones RC y fingerboard",
+    "line": "Avión RC de ala alta",
+    "group": "hobbies",
+    "mine": false,
+    "gallery": [
+      [
+        "assets/p/cub.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "rampa",
+    "name": "Rampa de fingerboard",
+    "desc": "Para hacer trucos con dos dedos arriba de la mesa.",
+    "family": "deportes",
+    "tags": "Fútbol, aviones RC y fingerboard",
+    "line": "Rampa de fingerboard",
+    "group": "hobbies",
+    "mine": false,
+    "gallery": [
+      [
+        "assets/p/rampa.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "baranda",
+    "name": "Baranda de fingerboard",
+    "desc": "Para grindear con el skate de dedo.",
+    "family": "deportes",
+    "tags": "Fútbol, aviones RC y fingerboard",
+    "line": "Baranda de fingerboard",
+    "group": "hobbies",
+    "mine": false,
+    "gallery": [
+      [
+        "assets/p/baranda.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "hoja",
+    "name": "Comedero hoja",
+    "desc": "Tiene forma de hoja y se cuelga de una rama.",
+    "family": "casa",
+    "tags": "Pájaros y jardín",
+    "line": "Comedero hoja",
+    "group": "jardin",
+    "mine": false,
+    "gallery": [
+      [
+        "assets/p/hoja.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "redondo",
+    "name": "Comedero redondo",
+    "desc": "Abierto y con techito. Se cuelga o se apoya.",
+    "family": "casa",
+    "tags": "Pájaros y jardín",
+    "line": "Comedero redondo",
+    "group": "jardin",
+    "mine": false,
+    "gallery": [
+      [
+        "assets/p/redondo.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "elfico",
+    "name": "Comedero élfico",
+    "desc": "La bandeja de las semillas sale para lavarla.",
+    "family": "casa",
+    "tags": "Pájaros y jardín",
+    "line": "Comedero élfico",
+    "group": "jardin",
+    "mine": true,
+    "gallery": [
+      [
+        "assets/p/elfico.webp",
+        "En dorado (fondo retocado)"
+      ],
+      [
+        "assets/p/elfico-d.webp",
+        "Foto del diseñador"
+      ]
+    ]
+  },
+  {
+    "id": "casita",
+    "name": "Comedero casita",
+    "desc": "Comen varios pájaros a la vez.",
+    "family": "casa",
+    "tags": "Pájaros y jardín",
+    "line": "Comedero casita",
+    "group": "jardin",
+    "mine": true,
+    "gallery": [
+      [
+        "assets/p/casita.webp",
+        "Lila, con el techo rosa (fondo retocado)"
+      ],
+      [
+        "assets/p/casita-d.webp",
+        "Foto del diseñador"
+      ]
+    ]
+  },
+  {
+    "id": "driftwood",
+    "name": "Pajarera rústica",
+    "desc": "Parece madera de playa. Se abre por atrás para limpiarla.",
+    "family": "casa",
+    "tags": "Pájaros y jardín",
+    "line": "Pajarera rústica",
+    "group": "jardin",
+    "mine": false,
+    "gallery": [
+      [
+        "assets/p/driftwood.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "gota",
+    "name": "Pajarera gota",
+    "desc": "Lisa, para colgar de una rama.",
+    "family": "casa",
+    "tags": "Pájaros y jardín",
+    "line": "Pajarera gota",
+    "group": "jardin",
+    "mine": false,
+    "gallery": [
+      [
+        "assets/p/gota.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "espiral",
+    "name": "Pajarera espiral",
+    "desc": "Para pájaros chicos.",
+    "family": "casa",
+    "tags": "Pájaros y jardín",
+    "line": "Pajarera espiral",
+    "group": "jardin",
+    "mine": false,
+    "gallery": [
+      [
+        "assets/p/espiral.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "abejas",
+    "name": "Bebedero de abejas",
+    "desc": "Se enrosca en una botella. Las abejas toman sin ahogarse.",
+    "family": "casa",
+    "tags": "Pájaros y jardín",
+    "line": "Bebedero de abejas",
+    "group": "jardin",
+    "mine": false,
+    "gallery": [
+      [
+        "assets/p/abejas.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "maceta",
+    "name": "Maceta capitoné",
+    "desc": "Parece de tela acolchada. Es para macetas de 9 cm.",
+    "family": "casa",
+    "tags": "Pájaros y jardín",
+    "line": "Maceta capitoné",
+    "group": "jardin",
+    "mine": false,
+    "gallery": [
+      [
+        "assets/p/maceta.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "cosechador",
+    "name": "Cosechador de frutas",
+    "desc": "Va en la punta de un palo y corta la fruta de arriba. La hoja de cutter no viene.",
+    "family": "casa",
+    "tags": "Pájaros y jardín",
+    "line": "Cosechador de frutas",
+    "group": "jardin",
+    "mine": false,
+    "gallery": [
+      [
+        "assets/p/cosechador.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "repisa",
+    "name": "Repisa derretida",
+    "desc": "Un estante de pared que parece que gotea.",
+    "family": "casa",
+    "tags": "Casa",
+    "line": "Repisa derretida",
+    "group": "casa",
+    "mine": true,
+    "gallery": [
+      [
+        "assets/p/repisa.webp",
+        "En rojo (fondo retocado)"
+      ],
+      [
+        "assets/p/repisa-d.webp",
+        "Foto del diseñador"
+      ]
+    ]
+  },
+  {
+    "id": "bowl",
+    "name": "Bowl derretido",
+    "desc": "Para dejar las llaves cuando llegás.",
+    "family": "casa",
+    "tags": "Casa",
+    "line": "Bowl derretido",
+    "group": "casa",
+    "mine": false,
+    "gallery": [
+      [
+        "assets/p/bowl.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "cassette",
+    "name": "Cassette gigante",
+    "desc": "24 × 15 cm. Se le puede poner una luz adentro (la luz no viene).",
+    "family": "casa",
+    "tags": "Casa",
+    "line": "Cassette gigante",
+    "group": "casa",
+    "mine": false,
+    "gallery": [
+      [
+        "assets/p/cassette.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "mesa-luz",
+    "name": "Organizador de mesa de luz",
+    "desc": "Sostiene el libro abierto y tiene cajones.",
+    "family": "casa",
+    "tags": "Casa",
+    "line": "Organizador de mesa de luz",
+    "group": "casa",
+    "mine": false,
+    "gallery": [
+      [
+        "assets/p/mesa-luz.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "bolso",
+    "name": "Cartera de costillas",
+    "desc": "Para Halloween, o para todo el año.",
+    "family": "casa",
+    "tags": "Casa",
+    "line": "Cartera de costillas",
+    "group": "casa",
+    "mine": false,
+    "gallery": [
+      [
+        "assets/p/bolso.webp",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "casco-gato",
+    "name": "Casco de Maléfica para gatos",
+    "desc": "Para gatos medianos. Un ratito para la foto, y con vos al lado.",
+    "family": "casa",
+    "tags": "Casa",
+    "line": "Casco de Maléfica para gatos",
+    "group": "casa",
+    "mine": false,
+    "gallery": [
+      [
+        "assets/p/casco-gato.webp",
+        ""
+      ]
+    ]
+  }
+]

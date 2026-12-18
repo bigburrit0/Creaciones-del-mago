@@ -1,0 +1,42 @@
+<!doctype html><html lang="es-UY"><head>
+        <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="robots" content="index,follow,max-image-preview:large"><meta name="theme-color" content="#170e2e">
+        <title>Ajedrez en 3D en Uruguay | Creaciones del Mago</title><meta name="description" content="Compará la base del rey con tu casilla, probá dos colores o pedí una pieza perdida.">
+        <link rel="canonical" href="https://creacionesdelmago.com/talleres/ajedrez/"><meta property="og:title" content="Ajedrez en 3D en Uruguay | Creaciones del Mago">
+        <meta property="og:description" content="Compará la base del rey con tu casilla, probá dos colores o pedí una pieza perdida."><meta property="og:url" content="https://creacionesdelmago.com/talleres/ajedrez/">
+        <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Ajedrez en 3D en Uruguay | Creaciones del Mago", "url": "https://creacionesdelmago.com/talleres/ajedrez/", "description": "Compará la base del rey con tu casilla, probá dos colores o pedí una pieza perdida.", "inLanguage": "es-UY", "isPartOf": {"@type": "WebSite", "url": "https://creacionesdelmago.com/", "name": "Creaciones del Mago"}}</script>
+        <link rel="icon" href="../../assets/px/favicon.png"><link rel="stylesheet" href="../../tienda.css">
+        <link rel="stylesheet" href="../../estudio.css"><script type="application/json" id="workshops">[{"id":"ajedrez","title":"Tu ajedrez a medida","short":"Ajedrez","desc":"Compará la base del rey con tu casilla, probá dos colores o pedí una pieza perdida.","guide":"medidas-de-un-ajedrez","src":"tableros","help":"Medí el lado de una casilla de tu tablero. La silueta es orientativa. Para una reposición adjuntá una foto y las medidas de otra pieza del juego.","action":"Invertir colores","fields":[["pieza","¿Qué necesitás?","Juego completo",["Juego completo","Rey","Reina","Alfil","Torre","Caballo","Peón"]],["casilla","Lado de la casilla",45,28,60,"mm"],["rey","Altura del rey",82,45,120,"mm"],["color","Primer bando","#fff1cc","paint"],["rival","Segundo bando","#7458ba","paint"],["tablero","Incluir tablero",true]]}]</script>
+        <script defer src="../../tableros.js"></script><script defer src="../../estudio.js"></script><link rel="apple-touch-icon" href="/assets/px/apple-touch-icon.png"><link rel="preload" as="font" type="font/woff" href="/fonts/MagoPixel-Bold.woff" crossorigin><link rel="preload" as="font" type="font/woff" href="/fonts/Inter-Regular.woff" crossorigin><meta property="og:image" content="https://creacionesdelmago.com/assets/px/og.png"></head><body class="studio" data-tool="ajedrez">
+        <header class="bar"><div class="wrap topline">
+        <a class="brand" href="../../"><img src="../../assets/px/glifo-oro.png" width="36" height="40" alt="">Creaciones del Mago</a>
+        <a href="../../#talleres" class="all-tools"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg> Talleres</a></div></header>
+        <main class="wrap">
+        <div class="studio-head"><h1>Tu ajedrez a medida</h1><p>Compará la base del rey con tu casilla, probá dos colores o pedí una pieza perdida.</p></div>
+        <div class="desk">
+        <div class="preview">
+          <div class="stage">
+            <canvas id="model" width="900" height="560" aria-label="Vista previa de Ajedrez. Usá las flechas para girar." tabindex="0"></canvas>
+            <div class="view-tools js-only"><button id="prev-view" aria-label="Girar hacia la izquierda"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button type="button" id="front">De frente</button><button type="button" id="spin">Girar</button>
+            <button id="next-view" aria-label="Girar hacia la derecha"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+          </div>
+          <output id="result" aria-live="polite"></output>
+          <div class="editor-tools js-only"><button id="undo">Deshacer</button><button id="redo">Rehacer</button><button id="restore">Reiniciar</button><button id="download">Guardar PNG</button></div>
+        </div>
+        <section class="controls" aria-label="Personalizar diseño">
+        <noscript>Activá JavaScript para cambiar las opciones o consultá directamente al taller.</noscript>
+        <div id="options"></div>
+        <p id="warning" role="status"></p>
+        <p class="estimate">Vista orientativa. Te confirmo medidas, precio y fecha antes de imprimir.</p>
+        <a class="btn primary" id="quote" href="https://wa.me/59892104419" rel="noopener" target="_blank"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.3-4.5a9 9 0 1 1 3.4 3.3L3 21ZM8 8c-.3 4 4 8.5 8 8l.8-2-2.8-1-1 1c-1.6-.9-2.5-1.8-3.1-3.1l1.1-1L9.8 7Z"/></svg>Cotizar por WhatsApp</a>
+        <details class="recipe js-only"><summary>Guardar o recuperar diseño</summary>
+        <p>Guardá el código y pegalo acá para abrirlo en otro dispositivo con el mismo taller. El código excluye fotos, nombres y fechas.</p>
+        <label for="code">Código de diseño</label><textarea rows="2" id="code" spellcheck="false" maxlength="2200"></textarea>
+        <div><button id="copy-design">Copiar código</button><button id="load-design">Aplicar código</button></div>
+        <p id="feedback" role="status"></p></details>
+        </section></div>
+        <div class="studio-help"><h2>Antes de imprimir</h2><p>Medí el lado de una casilla de tu tablero. La silueta es orientativa. Para una reposición adjuntá una foto y las medidas de otra pieza del juego.</p>
+        <a class="text-link" href="../../guias/medidas-de-un-ajedrez/">Leer la guía del taller <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a></div>
+        <nav class="others" aria-label="Otros talleres"><h2>Seguí creando</h2><a href="../garaje/">Garaje 1:64</a><a href="../litofania/">Litofanía</a><a href="../llavero/">Llavero</a><a href="../florero/">Florero</a><a href="../podio/">Medallas</a><a href="../maceta/">Cubremaceta</a><a href="../pasacables/">Pasacables</a><a href="../cajon/">Organizador</a><a href="../rambla/">Cuadro en relieve</a><a href="../../#lamparas">Lámparas</a></nav>
+        </main></body></html>

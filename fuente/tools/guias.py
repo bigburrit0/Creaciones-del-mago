@@ -15,6 +15,8 @@ FUENTE = os.path.dirname(HERE)
 REPO = os.path.dirname(FUENTE)
 sys.path.insert(0, HERE)
 from catalog import SHELVES, icon_svg
+sys.path.insert(0,os.path.join(FUENTE,'tienda','scripts'))
+from talleres import TOOLS, GUIDES
 
 SITE = "https://creacionesdelmago.com/"
 WA_NUM = "59892104419"
@@ -244,6 +246,10 @@ def crumbs(items):
 
 def guide_page(meta, others):
     body_html, toc, faq = render(meta)
+    actions = [f'<a class="btn btn--sm" href="/talleres/{t["id"]}/">{e(t["title"])} →</a>'
+               for t in TOOLS if meta["slug"] in (t["guide"], GUIDES.get(t["id"]))]
+    if actions:
+        body_html += '<nav class="guide-tools" aria-label="Talleres relacionados">' + ''.join(actions) + '</nav>'
     url = f"{SITE}guias/{meta['slug']}/"
     img, is_gemini = hero_img(meta)
     crumb_html, crumb_ld = crumbs([("Inicio", "/"), ("Guías", "/guias/"), (meta.get("corto", meta["titulo"]), None)])
@@ -339,11 +345,17 @@ def index_page(guides):
 def write_sitemap(guides, today):
     urls = [(SITE, today, "monthly", "1.0"), (SITE + "lampara/", today, "monthly", "0.8"), (SITE + "guias/", today, "weekly", "0.8")]
     urls += [(f"{SITE}guias/{g['slug']}/", g["actualizada"], "monthly", "0.7") for g in guides]
+    families=json.load(open(os.path.join(FUENTE,"tienda","src","contenido.json"),encoding="utf8"))["families"]
+    routes=["services/", "catalogo/"]+["catalogo/"+f["id"]+"/" for f in families]+["talleres/"+t["id"]+"/" for t in TOOLS]
+    urls += [(SITE+route,None,"monthly","0.7") for route in routes]
     xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for loc, mod, freq, pri in urls:
+        if mod is None or loc in (SITE, SITE+"lampara/"):
+            xml.append(f"  <url><loc>{loc}</loc></url>")
+            continue
         xml.append(f"  <url>\n    <loc>{loc}</loc>\n    <lastmod>{mod}</lastmod>\n    <changefreq>{freq}</changefreq>\n    <priority>{pri}</priority>\n  </url>")
     xml.append("</urlset>\n")
-    open(os.path.join(REPO, "sitemap.xml"), "w", encoding="utf-8").write("\n".join(xml))
+    open(os.path.join(REPO, "sitemap.xml"), "w", encoding="utf-8", newline="\n").write("\n".join(xml))
 
 def write_llms(guides):
     p = os.path.join(REPO, "llms.txt")
@@ -352,7 +364,7 @@ def write_llms(guides):
     block = ("\n## Guías\n\n- [Todas las guías](" + SITE + "guias/): regalos impresos en 3D, ajedrez personalizado, materiales y cómo pedir, desde Montevideo.\n"
              + "".join(f"- [{g['titulo']}]({SITE}guias/{g['slug']}/): {g['respuesta'].replace('**', '')}\n" for g in guides))
     txt = txt.replace("\n## Catálogo", block + "\n## Catálogo", 1)
-    open(p, "w", encoding="utf-8").write(txt)
+    open(p, "w", encoding="utf-8", newline="\n").write(txt)
 
 def main():
     files = sorted(f for f in os.listdir(SRC_DIR) if f.endswith(".md") and f[0].isdigit())
@@ -368,16 +380,20 @@ def main():
     if os.path.isdir(OUT_DIR):
         for d in os.listdir(OUT_DIR):
             full = os.path.join(OUT_DIR, d)
-            if os.path.isdir(full) and d not in {g["slug"] for g in guides}: shutil.rmtree(full)
+            if os.path.isdir(full) and d not in PUBLISHED: raise SystemExit(f"Revisar guía fuera del índice: {d}")
     os.makedirs(OUT_DIR, exist_ok=True)
     shutil.copy(os.path.join(FUENTE, "src", "guia.css"), os.path.join(OUT_DIR, "guia.css"))
     for g in guides:
         d = os.path.join(OUT_DIR, g["slug"]); os.makedirs(d, exist_ok=True)
         page = guide_page(g, [o for o in guides if o is not g])
-        open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page)
-    open(os.path.join(OUT_DIR, "index.html"), "w", encoding="utf-8").write(index_page(guides))
+        page = re.sub(r"(?m)^[ \t]+$", "", page)
+        open(os.path.join(d, "index.html"), "w", encoding="utf-8", newline="\n").write(page)
+    open(os.path.join(OUT_DIR, "index.html"), "w", encoding="utf-8", newline="\n").write(index_page(guides))
     write_sitemap(guides, max(g["actualizada"] for g in guides))
     write_llms(guides)
+    # La portada usa el total y las tarjetas del índice actualizado.
+    import runpy
+    runpy.run_path(os.path.join(HERE,"build.py"))
     print(len(guides), "guías:", ", ".join(g["slug"] for g in guides))
 
 if __name__ == "__main__":

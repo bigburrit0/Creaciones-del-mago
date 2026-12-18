@@ -1,8 +1,17 @@
 # Guías (el blog)
 
-Las guías viven en `creacionesdelmago.com/guias/`. Desde la landing **solo se llega por el botón «Guías»**
-de la barra de arriba: no hay links en el contenido de la página principal. Google y los asistentes de IA
-las encuentran por `sitemap.xml` y `llms.txt`, que se regeneran solos.
+Las guías viven en [Guías](https://creacionesdelmago.com/guias/). La portada, los talleres y otros
+artículos tienen enlaces a ellas. El índice contiene todas las tarjetas en HTML, ordenadas por fecha de
+publicación. La búsqueda funciona con o sin tildes. Sin JavaScript se mantiene la lista completa.
+
+## Calendario de diciembre de 2026
+
+Los archivos del 38 al 47 tienen fecha de publicación del 19 al 28 de diciembre, uno por día.
+GitHub Actions ejecuta el generador para Montevideo a las 06:17 y vuelve a comprobar el dominio
+a las 10:47. Los horarios son objetivos. Una corrida atrasada recupera todas las fechas vencidas.
+El flujo comprueba el HTML más reciente, la imagen, el índice, el CSS, el sitemap y llms.txt.
+Los fuentes y archivos de imagen son públicos desde que se suben. No incluir material confidencial.
+Para previsualizar fechas futuras usá GUIAS_HOY solo en una copia aislada.
 
 ## Cómo se arma
 
@@ -12,7 +21,7 @@ python3 -I fuente/tools/guias.py      # desde la raíz del repo
 
 Lee los `NN-nombre.md` de esta carpeta (en orden) y genera `guias/index.html`, `guias/<slug>/index.html`,
 `guias/guia.css`, `sitemap.xml` y la sección `## Guías` de `llms.txt`. Los estilos están en
-`fuente/src/guia.css`. Si una guía se borra, su carpeta en `guias/` también.
+`fuente/src/guia.css`. Una carpeta sin guía publicada detiene el proceso para que se revise.
 
 ## Encabezado de cada guía
 
@@ -52,4 +61,4 @@ Las mismas de `COPY-RULES.md`, más:
 1. **Cada respuesta se entiende sola** y nombra a Creaciones del Mago y Montevideo o Uruguay.
 2. **Nada inventado:** ni precios, ni "llega para Navidad", ni capacidades de un exhibidor que el catálogo no dice.
 3. **Marcas ajenas solo en el cuerpo**, nunca en el slug ni en la imagen, y con `marcas: si`.
-4. **Pocas y buenas.** Una o dos por mes. Antes de una guía nueva, mejorar una vieja con fotos y datos propios.
+4. **Pocas y buenas.** La serie de diciembre tiene frecuencia diaria. Después, una o dos por mes. Antes de una guía nueva, mejorar una vieja con fotos y datos propios.

@@ -258,6 +258,10 @@ def guide_page(meta, others):
         toc_html = ('<nav class="toc" aria-label="En esta guía"><p class="label">En esta guía</p><ol>'
                     + "".join(f'<li><a href="#{h}">{inline(t)}</a></li>' for h, t in toc) + "</ol></nav>")
     rel = [o for o in others if o["slug"] in [x.strip() for x in meta.get("relacionadas", "").split(",")]] or others[:3]
+    # Enlazar también desde la guía de referencia, solo después de la publicación.
+    incoming = [o for o in reversed(others) if o not in rel and o["publicada"] > meta["publicada"]
+                and meta["slug"] in [x.strip() for x in o.get("relacionadas", "").split(",")]]
+    rel.extend(incoming[:max(0, 5 - len(rel))])
     rel_html = "".join(f'<li><a href="/guias/{o["slug"]}/"><b>{e(o["titulo"])}</b><span>{e(o["bajada"])}</span></a></li>' for o in rel)
     brands = ('<p class="fine">Las piezas que llevan nombres de marcas, personajes o clubes son impresiones independientes, '
               'hechas a partir de modelos de diseñadores. No son productos oficiales ni tienen relación con esas marcas.</p>'
@@ -307,6 +311,7 @@ def guide_page(meta, others):
                  canonical=url, og_image=SITE.rstrip("/") + img, body=body, jsonld=ld)
 
 def index_page(guides):
+    guides = sorted(guides, key=lambda g: g["publicada"], reverse=True)
     crumb_html, crumb_ld = crumbs([("Inicio", "/"), ("Guías", None)])
     cards = []
     for g in guides:
@@ -326,9 +331,35 @@ def index_page(guides):
     </div>
   </div>
   <div class="wrap">
-    <ul class="gcards">{''.join(cards)}</ul>
+    <div class="finder" hidden>
+      <label for="buscar-guia" class="label">Buscá entre las guías</label>
+      <input id="buscar-guia" type="search" placeholder="Ej. lámparas, llaveros o medidas" aria-controls="lista-guias">
+      <span role="status"></span>
+    </div>
+    <ul id="lista-guias" class="gcards">{''.join(cards)}</ul>
   </div>
 </main>"""
+    body += """<script>
+(() => {
+  const bar = document.querySelector('.finder');
+  const field = bar.querySelector('input');
+  const normalize = value => value.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g, '');
+  const items = Array.from(document.querySelectorAll('.gcard'), el => [el, normalize(el.textContent)]);
+  function filter() {
+    const terms = normalize(field.value.trim()).split(/\\s+/);
+    let count = 0;
+    for (const [el, text] of items) {
+      el.hidden = !terms.every(term => text.includes(term));
+      if (!el.hidden) count++;
+    }
+    bar.querySelector('[role=status]').textContent = count ? count + (count === 1 ? ' guía' : ' guías') : 'Probá con otra palabra.';
+  }
+  bar.hidden = false;
+  field.addEventListener('input', filter);
+  window.addEventListener('pageshow', filter);
+  filter();
+})();
+</script>"""
     url = SITE + "guias/"
     ld = [business(),
           {"@type": ["CollectionPage", "Blog"], "@id": url + "#blog", "name": "Guías de Creaciones del Mago", "url": url, "inLanguage": "es-UY",
@@ -373,6 +404,11 @@ def main():
     pending = [g for g in guides if g.get("estado", "publicada") == "publicada" and g["publicada"] > today]
     guides = [g for g in guides if g.get("estado", "publicada") == "publicada" and g["publicada"] <= today]
     guides.sort(key=lambda g: g["publicada"])   # oldest first, as before
+    if len({g["slug"] for g in guides}) != len(guides):
+        raise SystemExit("Hay dos guías publicadas con la misma URL")
+    for g in guides:
+        if g.get("imagen") and not hero_img(g)[1]:
+            raise SystemExit(f"Falta el banner de {g['slug']}")
     global PUBLISHED
     PUBLISHED = {g["slug"] for g in guides}
     if pending:

@@ -190,3 +190,12 @@ details p { margin-top: 8px; }
 .guide-tools{display:flex;flex-wrap:wrap;gap:16px;margin:32px 0}
 .paper .guide-tools a{color:#2a1638;max-width:100%;white-space:normal}
 .paper .guide-tools a:focus-visible{outline:3px solid var(--tinta)}
+.finder:not([hidden]) { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; margin-top: 28px; }
+.finder input { flex: 1 1 280px; min-width: 0; width: 100%; background: var(--papel); color: var(--papel-tinta); border: 3px solid var(--tinta); font: 400 17px/1.5 var(--text); padding: 10px 14px; color-scheme: light; }
+.finder input::placeholder { color: var(--papel-suave); }
+.finder [role=status] { font-size: 16px; color: var(--ink-soft); }
+@media (max-width: 380px) {
+  .hero h1 { font-size: clamp(23px, 7.25vw, 27px); }
+  .gcard b { font-size: clamp(19px, 6vw, 22px); }
+  .hero h1, .gcard b, .paper h2 { hyphens: auto; overflow-wrap: anywhere; }
+}

@@ -10,8 +10,8 @@ respuesta: Los floreros que ves en mi diseñador están pensados para flores sec
 publicada: 2026-12-18
 actualizada: 2026-12-18
 foto: calavera
-imagen: florero-luna.webp
-imagen_alt: Vista previa de un florero marfil de relieve en espiral junto a la lámpara Luna encendida
+imagen: florero-hero.webp
+imagen_alt: Florero en espiral con ramas secas, un vaso de vidrio y una lámpara frente a la costa
 temas: floreros impresos en 3D, flores secas, florero decorativo, Montevideo
 boton: Consultar por un florero
 whatsapp: Hola, me gustaría pedir un florero. Quiero usarlo con
@@ -32,6 +32,8 @@ Para una o dos ramas secas, probá una boca angosta que las mantenga juntas. Si 
 ## Cómo combinarlo con una lámpara
 
 En el [florero a juego con Luna](/talleres/florero/#pareja=luna) podés comparar las dos piezas. Probá dejar el mismo relieve en espiral y cambiar solo el color. Después llevá la torsión a cero y fijate cómo cambian las sombras.
+
+[[imagen: florero-luna.webp | Vista previa de un florero marfil de relieve en espiral junto a la lámpara Luna encendida | El florero y la lámpara Luna comparten el dibujo en espiral.]]
 
 Si querés mantener las dos piezas en la misma mesa, pasame el ancho disponible. La comparación en pantalla muestra el estilo. Antes de imprimir te confirmo las medidas de cada una.
 

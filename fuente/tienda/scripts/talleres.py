@@ -69,7 +69,8 @@ add('rambla','La rambla en relieve','Cuadro en relieve','Componé un paisaje de 
  ['paisaje','Paisaje','Faro',['Faro','Veleros','Ciudad']],['sol','Luz lateral',25,0,100,'%'],
  ['color','Cielo','#986bf5','paint'],['ancho','Ancho',22,12,25,'cm'],['profundidad','Relieve',5,2,10,'mm']])
 
-GUIDES = dict(llavero='llaveros-con-nombre-para-mochilas',florero='floreros-impresos-en-3d',cajon='organizador-de-cajon-a-medida')
+GUIDES = dict(pasacables='pasacables-para-agujero-de-escritorio',
+              rambla='mapa-en-relieve-de-montevideo', llavero='llaveros-con-nombre-para-mochilas',florero='floreros-impresos-en-3d',cajon='organizador-de-cajon-a-medida')
 def data(tools):
     return '<script type="application/json" id="workshops">'+json.dumps(tools, ensure_ascii=False, separators=(',',':'))+'</script>'
 
@@ -104,6 +105,8 @@ def build(dest,icons):
         url=SITE+'talleres/'+k+'/'
         title=t['short']+' en 3D en Uruguay | Creaciones del Mago'
         guide=GUIDES.get(k,t['guide'])
+        if not (dest/'guias'/guide/'index.html').is_file():
+            guide=t['guide']
         related=''.join(f'<a href="../{other["id"]}/index.html">{other["short"]}</a>' for other in TOOLS if other!=t)
         ld=json.dumps({'@context':'https://schema.org','@type':'WebPage','name':title,'url':url,'description':t['desc'],'inLanguage':'es-UY','isPartOf':{'@type':'WebSite','url':SITE,'name':'Creaciones del Mago'}},ensure_ascii=False)
         upload='''<div class="photo-loader"><label for="photo">Elegí una foto de tu dispositivo</label>

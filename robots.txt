@@ -1,36 +1,47 @@
 # Creaciones del Mago · impresión 3D en Montevideo
 # Todos los buscadores y asistentes de IA pueden leer el sitio.
 User-agent: *
+Disallow: /fuente/
 Allow: /
 
 User-agent: OAI-SearchBot
+Disallow: /fuente/
 Allow: /
 
 User-agent: ChatGPT-User
+Disallow: /fuente/
 Allow: /
 
 User-agent: GPTBot
+Disallow: /fuente/
 Allow: /
 
 User-agent: PerplexityBot
+Disallow: /fuente/
 Allow: /
 
 User-agent: Perplexity-User
+Disallow: /fuente/
 Allow: /
 
 User-agent: ClaudeBot
+Disallow: /fuente/
 Allow: /
 
 User-agent: Claude-SearchBot
+Disallow: /fuente/
 Allow: /
 
 User-agent: Claude-User
+Disallow: /fuente/
 Allow: /
 
 User-agent: Google-Extended
+Disallow: /fuente/
 Allow: /
 
 User-agent: Applebot-Extended
+Disallow: /fuente/
 Allow: /
 
 Sitemap: https://creacionesdelmago.com/sitemap.xml

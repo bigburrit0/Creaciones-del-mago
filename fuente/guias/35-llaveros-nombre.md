@@ -10,8 +10,8 @@ respuesta: Para elegir un llavero con nombre, recortá una tira de papel del lar
 publicada: 2026-12-18
 actualizada: 2026-12-18
 foto: calavera
-imagen: nombre-mochila.webp
-imagen_alt: Vista del diseñador de llaveros con el nombre Lucía en relieve, placa violeta y argolla metálica
+imagen: mochila-hero.webp
+imagen_alt: Llavero violeta con una L y dos estrellas en el cierre de una mochila verde
 temas: llaveros con nombre, mochilas, recuerdos personalizados, Montevideo
 boton: Consultar por un llavero
 whatsapp: Hola, vi la guía de llaveros para mochilas. El nombre es
@@ -27,6 +27,8 @@ Hacé dos tiras de papel, una de 4 cm y otra de 6 cm. Dejá lugar en un extremo 
 | Lucía | Que se vea la tilde de la í y quede aire sobre la letra. |
 | María José | Que se distinga el espacio entre las dos palabras. Probá pasar de 40 a 60 mm. |
 | Muñoz | Que la virgulilla de la ñ se separe de la letra. |
+
+[[imagen: nombre-mochila.webp | Vista del diseñador de llaveros con el nombre Lucía en relieve, placa violeta y argolla metálica | Así queda Lucía sobre violeta. Mirá el espacio que queda entre la tilde y el borde.]]
 
 ## Qué color se lee mejor
 

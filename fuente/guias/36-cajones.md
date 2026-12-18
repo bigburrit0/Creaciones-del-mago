@@ -10,8 +10,8 @@ respuesta: Medí el ancho interior adelante y atrás, el fondo a ambos lados y l
 publicada: 2026-12-18
 actualizada: 2026-12-18
 foto: calavera
-imagen: cajon-medidas.webp
-imagen_alt: Simulación de un organizador amarillo con seis compartimentos dentro de un cajón de madera
+imagen: cajon-hero.webp
+imagen_alt: Organizador amarillo con útiles, clips y cables separados en un cajón de madera
 temas: organizador a medida, divisores de cajones, impresión 3D, Uruguay
 boton: Mandame las medidas
 whatsapp: Hola, quiero una bandeja para un cajón. Las medidas interiores en milímetros son
@@ -32,6 +32,8 @@ El [organizador interactivo](/talleres/cajon/) usa una cuadrícula de 42 mm para
 | Fondo | 4 × 42 = 168 mm | 32 mm |
 
 Las 28 celdas son una referencia para distribuir los separadores. Si elegís tres divisiones a lo ancho y dos al fondo, te quedan **seis compartimentos**. Las paredes de cada compartimento también ocupan lugar. Para saber si entra una pieza justa, pasame sus medidas.
+
+[[imagen: cajon-medidas.webp | Simulación de un organizador amarillo con seis compartimentos dentro de un cajón de madera | En la vista del taller podés comparar el lugar que ocupa cada compartimento.]]
 
 ## Cómo decidir las divisiones
 

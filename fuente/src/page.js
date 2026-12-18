@@ -150,10 +150,8 @@
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
       btn.querySelector('span').textContent = open ? 'Ver menos' : 'Ver los ' + items.length;
     });
-    queuePrint();
   }
   shelves.forEach(function (sh) {
-    sh.querySelector('.grid').addEventListener('scroll', queuePrint, { passive: true });
     sh.querySelector('.shelf__all').addEventListener('click', function () {
       var opening = !sh.classList.contains('is-open');
       var shown = sh.querySelectorAll('.item:not([hidden])').length;

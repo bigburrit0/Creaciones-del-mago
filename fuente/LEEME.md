@@ -17,3 +17,5 @@ Extras en la raíz del sitio (`robots.txt` se edita a mano; `sitemap.xml` y la s
 Taller de lámparas (`/lampara/`): el creador de lámparas en 3D. La fuente está en `fuente/lampara/` (Vite + Three.js + manifold-3d) y lo armado se escribe en `lampara/` de la raíz, que es lo que sirve GitHub Pages. Ver `fuente/lampara/LEEME.md`. La URL ya está en `sitemap.xml` (la agrega `guias.py`) y en la sección «Páginas» de `llms.txt`.
 
 Sala del taller de lámparas en la home (`#lamparas`, entre el catálogo y «A medida»): el texto está en `src/index.tpl.html`, los estilos en `src/page.css` («el taller de lámparas») y el dibujo en pixel art sale de `tools/lampscene.py` (cuatro pantallas que se prenden de a una; se cambian ahí). La pestaña «Lámparas» del encabezado está en la home y en `tools/guias.py`.
+
+Métricas propias (`fuente/metricas/` y `/assets/m.js`): un contador de visitas y clics sin cookies ni Google Analytics que guarda todo en una planilla privada de Google Drive, y el script que arma el reporte. Lo cargan la home (`src/index.tpl.html`), las guías (`tools/guias.py`) y el taller de lámparas (`lampara/index.html`). Ver `fuente/metricas/LEEME.md`.

@@ -231,6 +231,7 @@ def shell(*, title, description, canonical, og_image, body, jsonld, theme=""):
   <p><b>Creaciones del Mago</b> · Impresión y diseño 3D en Montevideo, Uruguay.</p>
   <p>WhatsApp <a href="{e(wa("Hola, vi las guías y te quiero consultar algo."))}">{PHONE}</a> · Instagram <a href="{IG_URL}" rel="me noopener" target="_blank">{IG_HANDLE}</a> · <a href="/">Volver a la tienda</a></p>
 </footer>
+<script src="/assets/m.js" defer></script>
 </body>
 </html>
 """

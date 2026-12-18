@@ -1,11 +1,10 @@
-# Publica las guías programadas: cada día arma /guias/ con las que tienen fecha `publicada`
-# igual o anterior a hoy (hora de Montevideo), y si algo cambió lo sube a main y pide a
-# GitHub Pages que vuelva a publicar el sitio.
+# Ambos turnos recuperan publicaciones pendientes y comprueban el dominio público.
 name: Publicar guías programadas
 
 on:
   schedule:
     - cron: "17 9 * * *"     # todos los días a las 06:17 de Montevideo (09:17 UTC)
+    - cron: "47 13 * * *"    # segunda oportunidad a las 10:47 de Montevideo
   workflow_dispatch: {}      # botón "Run workflow" para publicar a mano
 
 permissions:
@@ -19,6 +18,7 @@ concurrency:
 jobs:
   publicar:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -27,24 +27,36 @@ jobs:
         with:
           python-version: "3.12"
       - name: Armar las guías de hoy
-        run: python3 -I fuente/tools/guias.py
+        run: python3 -I -B fuente/tools/guias.py
       - name: Subir si hay una guía nueva
         id: subir
         run: |
-          rm -rf fuente/tools/__pycache__
-          if git diff --quiet && [ -z "$(git status --porcelain)" ]; then
+          git add -A
+          if ! git diff --cached --diff-filter=D --quiet; then
+            echo "::error::El generador intentó borrar archivos. Revisar antes de publicar."
+            exit 1
+          fi
+          if git diff --cached --quiet; then
             echo "Nada nuevo para publicar hoy."
             echo "cambios=no" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name "Creaciones del Mago (publicación automática)"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
           git commit -m "Guías: publicación programada del $(TZ=America/Montevideo date +%F)"
           git push origin HEAD:main
           echo "cambios=si" >> "$GITHUB_OUTPUT"
+      - name: Comprobar si quedó un despliegue pendiente
+        id: comprobar
+        if: steps.subir.outputs.cambios == 'no'
+        run: python3 -I -B fuente/tools/verificar-publicacion.py --sondear
+      # Los pushes hechos con GITHUB_TOKEN no inician un build de Pages.
       - name: Pedir a GitHub Pages que publique
-        if: steps.subir.outputs.cambios == 'si'
+        id: publicar
+        if: steps.subir.outputs.cambios == 'si' || steps.comprobar.outputs.pendiente == 'si'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages se actualiza solo con el push."
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
+      - name: Verificar las guías en el dominio público
+        if: steps.publicar.outcome == 'success'
+        run: python3 -I -B fuente/tools/verificar-publicacion.py

@@ -10,7 +10,7 @@ Acá está lo que arma `index.html`. No hace falta para que la web funcione: Git
 - Tarjeta «De tu imaginación a la vida real» (portada): `tienda/src/idea.html`, `idea.css` e `idea.js`. Los ejemplos se eligen en `EJEMPLOS` (`tienda/scripts/generar.py`) y los dibujos los hace `tools/dibujo.py`, trazados sobre piezas propias. Si un cliente autoriza a mostrar su dibujo y su pieza, conviene reemplazarlos por ese caso real y sacar el aviso «El dibujo es de ejemplo».
 - Fotos del catálogo que salen del dibujo: `tienda/src/ficha.js`, `ficha.css` y `escena.js` (la misma escena que usa la portada). Al sumar o cambiar una foto, después de `tools/fondo.py` hay que correr `tools/crayon.py <id>`. Si faltan esos archivos, la ficha muestra la foto y listo.
 - `tienda/scripts/cabezal.py`, `tienda/src/cabezal.css` y `cabezal.js`: el encabezado que comparten la tienda, los talleres, las guías y las lámparas. En `lampara/index.html` hay una copia: si cambia el menú, actualizarla ahí.
-- Letras: Bitcount Prop Single (títulos) y Rambla (texto), las dos con licencia OFL (`fonts/OFL-*.txt`).
+- Letras: Bitcount Prop Single (títulos) y Rambla (texto), las dos con licencia OFL (`fonts/OFL-*.txt`). Los archivos de Rambla están recortados y su nombre interno es «Costanera Mago», porque la licencia reserva el nombre original para la versión sin modificar.
 - `fotos/vendidos/`: los originales de las fotos propias de vendidos. `fotos/IMAGENES-ANTIGRAVITY.md`: qué le toca a la IA y con qué reglas.
 - `INVESTIGACION-CATALOGO-LITE.md`: la investigación del catálogo lite (v10) y qué se hizo.
 - `COPY-RULES.md`: las reglas de texto. `BRIEF.md`: las decisiones de diseño.

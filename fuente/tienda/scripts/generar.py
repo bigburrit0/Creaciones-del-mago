@@ -83,7 +83,7 @@ def render(family):
                   META=seo.head(family, PRODUCTS, CONTENT), LIGHTS=''.join(lights), DOTS=''.join(dots),
                   FAMILY=family or '', FILTERS=''.join(filters), HEADING=heading,
                   INTRO=f'<p>{escape(section["intro"])}</p>' if section else '',
-                  CRUMBS='' if home else f'<a class="back" href="{base}index.html">← Volver al inicio</a>',
+                  CRUMBS='' if home else f'<a class="back" href="{base}index.html">{ICONS["LEFT"]} Volver al inicio</a>',
                   PRODUCTS=''.join(card(p,base,bool(section)) for p in items),
                   CATALOG_LINK='<a class="btn outline" id="all" href="catalogo/index.html">Ver catálogo completo '+ICONS['RIGHT']+'</a>' if home else '',
                   

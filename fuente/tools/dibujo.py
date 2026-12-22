@@ -2,7 +2,12 @@
 
 Las formas están trazadas a mano sobre la foto de cada pieza (cuadro de 600 × 600), así el
 dibujo cae justo encima. Son dibujos de ejemplo: la tarjeta lo dice.
-Escribe assets/idea/<id>-dibujo.webp y assets/idea/<id>-pieza.webp.
+Escribe en assets/idea/:
+  papel.webp          la hoja vacía
+  <id>-dibujo.webp    el dibujo terminado, sobre la hoja
+  <id>-pieza.webp     la pieza real recortada, con fondo transparente
+  <id>-datos.webp     para la animación: rojo = en qué momento se dibuja cada punto,
+                      verde = cuánto sobresale al inflarse, azul = qué parte sale de la hoja
 Uso: python3 -I fuente/tools/dibujo.py     Necesita lo mismo que fondo.py.
 """
 import sys
@@ -82,6 +87,12 @@ DIBUJOS = {
   ('linea', curva([(236, 436), (262, 462), (350, 472), (440, 462), (464, 434)], False)),
   *[('linea', curva([(x, 456), (x + 2, 486)], False)) for x in (280, 312, 346, 380, 414)],
  ]}
+# Bultos y huecos al inflarse: (cuánto, contornos). None es la silueta entera.
+RELIEVE = {
+ 'ovni': [(.62, None), (.42, [DIBUJOS['ovni'][7][1]])],
+ 'hamster': [(.62, None), (.34, [DIBUJOS['hamster'][4][1]]), (.1, [ovalo(312, 150, 105, 80)]), (.06, [DIBUJOS['hamster'][11][1], DIBUJOS['hamster'][12][1]])],
+ 'calavera': [(.86, None), (.16, [DIBUJOS['calavera'][4][1]]), (-.13, [ovalo(260, 342, 44, 45), ovalo(441, 342, 42, 45)])],
+}
 
 
 def ruido(rng, escala):
@@ -89,17 +100,46 @@ def ruido(rng, escala):
     return r / r.std()
 
 
+def inflar(m):
+    """De una silueta plana a un globo: 0 en el borde, 1 en el centro."""
+    d = nd.distance_transform_edt(m)
+    d = np.minimum(d / (d.max() * .92), 1)
+    return np.sqrt(1 - (1 - d) ** 2)
+
+
+def plano(pts):
+    im = Image.new('L', (N, N)); ImageDraw.Draw(im).polygon([(x * K, y * K) for x, y in pts], fill=255)
+    return np.asarray(im) > 127
+
+
+def papel(rng):
+    Y, X = np.mgrid[:N, :N].astype(np.float32)
+    out = PAPEL[None, None] + ruido(rng, 1.1)[..., None] * 1.6
+    out = np.where((np.abs((Y - 26) % 45) < 1.1)[..., None], out * .5 + np.array([150, 184, 226]) * .5, out)
+    return np.where((np.abs(X - 42) < 1.3)[..., None], np.array([238, 142, 150]), out)
+
+
 def dibujar(ident):
     rng = np.random.default_rng(11)
-    componer(ident)[0].save(OUT / f'{ident}-pieza.webp', 'WEBP', quality=86, method=6)
+    pieza = np.asarray(componer(ident)[1], np.float32)
+    real = np.asarray(Image.fromarray(pieza[..., 3].astype('uint8')).resize((N, N))) > 127
+    color = np.clip(pieza[..., :3] * 255 / np.maximum(pieza[..., 3:], 1), 0, 255)
+    Image.fromarray(np.dstack([color, pieza[..., 3]]).astype('uint8'), 'RGBA').save(OUT / f'{ident}-pieza.webp', 'WEBP', quality=86, method=6)
     Y, X = np.mgrid[:N, :N].astype(np.float32)
     # pulso de chico: el trazo se corre unos píxeles
     dy, dx = ruido(rng, 30) * 3.2 + ruido(rng, 9) * 1.1, ruido(rng, 30) * 3.2 + ruido(rng, 9) * 1.1
     mover = lambda c: nd.map_coordinates(c, [Y + dy, X + dx], order=1, mode='nearest')
     grano = ruido(rng, .8)
-    out = PAPEL[None, None] + ruido(rng, 1.1)[..., None] * 1.6
-    out = np.where((np.abs((Y - 26) % 45) < 1.1)[..., None], out * .5 + np.array([150, 184, 226]) * .5, out)
-    out = np.where((np.abs(X - 42) < 1.3)[..., None], np.array([238, 142, 150]), out)
+    out = papel(np.random.default_rng(5)).astype(np.float32)
+    formas = DIBUJOS[ident]
+    largo = [np.hypot(*np.diff(np.array(f[1]), axis=0).T).sum() for f in formas]
+    area = [plano(f[1]).sum() ** .55 if f[0] and not isinstance(f[0], str) else 0 for f in formas]
+    acumular = lambda v, a, b: a + (b - a) * np.concatenate([[0], np.cumsum(v)]) / np.sum(v)
+    lin, col = acumular(np.sqrt(largo), 0, .45), acumular(area, .45, 1)
+    en = lambda tabla, i, q: tabla[i] + q * (tabla[i + 1] - tabla[i])
+    tiempo, sale = np.ones((N, N), np.float32), np.zeros((N, N), bool)
+    # primero todas las líneas y después el color, cada una empezando por donde quedó la anterior
+    giro = lambda x, y: (np.arctan2(Y - y, X - x) / (2 * np.pi) + .75) % 1
     limpio = out.copy()
     raya = np.zeros((N, N), np.float32)
     for i, (color, pts) in enumerate(DIBUJOS[ident]):
@@ -107,10 +147,17 @@ def dibujar(ident):
         im = Image.new('L', (N, N)); d = ImageDraw.Draw(im)
         if isinstance(color, str):
             d.line(pts, fill=255, width=6, joint='curve')
-            raya = np.maximum(raya, mover(np.asarray(im, np.float32) / 255)); continue
+            m = mover(np.asarray(im, np.float32) / 255)
+            raya = np.maximum(raya, m)
+            zona = nd.binary_dilation(m > .1, iterations=3)
+            c = np.array(pts); lejos = np.argmin(((c[:, None, 0] - X[zona]) ** 2 + (c[:, None, 1] - Y[zona]) ** 2), 0) / len(c)
+            tiempo[zona] = en(lin, i, lejos)
+            if (zona & nd.binary_dilation(real, iterations=14)).any(): sale |= m > .4
+            continue
         d.polygon(pts, fill=255)
         m = mover(np.asarray(im, np.float32) / 255) > .5
-        out[m] = limpio[m]; raya[m] = 0
+        out[m] = limpio[m]; raya[m] = 0; sale |= nd.binary_dilation(m, iterations=2)
+        cx, cy = np.mean(pts, 0)
         if color:
             ang = rng.uniform(.45, 1.05) * rng.choice([-1, 1])
             u = X * np.cos(ang) + Y * np.sin(ang) + ruido(rng, 28) * 5
@@ -120,15 +167,27 @@ def dibujar(ident):
             # el color se pasa un poco de la línea
             dens = (nd.gaussian_filter(nd.binary_dilation(m, iterations=2).astype(np.float32), 1.6) * fuerza * .93)[..., None]
             out = out * (1 - dens) + np.array(color, np.float32) * dens
+            zona = nd.binary_dilation(m, iterations=4); vueltas = u[zona]; vueltas = (vueltas - vueltas.min()) / max(1, np.ptp(vueltas))
+            tiempo[zona] = en(col, i, vueltas)
         b = nd.binary_dilation(m, iterations=2) & ~nd.binary_erosion(m, iterations=3)
         raya = np.maximum(raya, b.astype(np.float32))
+        zona = nd.binary_dilation(b, iterations=2); tiempo[zona] = en(lin, i, giro(cx, cy)[zona])
     tinta = np.clip(nd.gaussian_filter(raya, 1.2) * (1.15 + grano * .24), 0, 1)[..., None]
     out = out * (1 - tinta) + TINTA * tinta
     Image.fromarray(np.clip(out, 0, 255).astype('uint8')).save(OUT / f'{ident}-dibujo.webp', 'WEBP', quality=74, method=6)
 
+    alto = np.zeros((N, N), np.float32)
+    todo = nd.binary_closing(real | sale, iterations=3)
+    for cuanto, formas in RELIEVE[ident]:
+        alto += cuanto * inflar(todo if formas is None else np.any([plano(f) for f in formas], 0))
+    alto = nd.gaussian_filter(np.clip(alto, 0, 1), 5)
+    datos = np.dstack([tiempo * 250, alto * 255, nd.gaussian_filter(sale.astype(np.float32), .8) * 255]).clip(0, 255).astype('uint8')
+    Image.fromarray(datos).resize((512, 512), Image.BILINEAR).save(OUT / f'{ident}-datos.webp', 'WEBP', lossless=True, method=6)
+
 
 if __name__ == '__main__':
     OUT.mkdir(exist_ok=True)
+    Image.fromarray(np.clip(papel(np.random.default_rng(5)), 0, 255).astype('uint8')).save(OUT / 'papel.webp', 'WEBP', quality=72, method=6)
     for ident in DIBUJOS:
         dibujar(ident)
         print(ident)

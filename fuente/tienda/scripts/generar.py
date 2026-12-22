@@ -105,14 +105,14 @@ EJEMPLOS = [('ovni','un platillo volador con un marciano verde','Platillo volado
             ('calavera','una calavera con el cerebro rojo a la vista','Calavera')]
 
 def idea(params):
-    pares = muestras = ''
-    for i, (key, alt, name) in enumerate(EJEMPLOS):
-        pares += (f'<div class="idea-pair"{" hidden" if i else ""}>'
-                  f'<img src="assets/idea/{key}-dibujo.webp" width="900" height="900" loading="lazy" alt="Dibujo a crayón de {alt}">'
-                  f'<img class="real" src="assets/idea/{key}-pieza.webp" width="600" height="600" loading="lazy" alt="La misma pieza, impresa en 3D"></div>')
-        muestras += (f'<button type="button" aria-pressed="{str(i==0).lower()}" aria-label="{name}">'
+    muestras = ''
+    for i, (key, _, name) in enumerate(EJEMPLOS):
+        muestras += (f'<button type="button" data-id="{key}" aria-pressed="{str(i==0).lower()}" aria-label="{name}">'
                      f'<img src="assets/idea/{key}-dibujo.webp" width="900" height="900" loading="lazy" alt=""></button>')
-    html = (SRC/'idea.html').read_text(encoding='utf8').replace('<!--PARES-->', pares).replace('<!--MUESTRAS-->', muestras)
+    key, alt, _ = EJEMPLOS[0]
+    fija = (f'<div class="idea-fixed"><img src="assets/idea/{key}-dibujo.webp" width="900" height="900" loading="lazy" alt="Dibujo a crayón de {alt}">'
+            f'<img src="assets/idea/{key}-pieza.webp" width="600" height="600" loading="lazy" alt="La misma pieza, impresa en 3D"></div>')
+    html = (SRC/'idea.html').read_text(encoding='utf8').replace('<!--FIJA-->', fija).replace('<!--MUESTRAS-->', muestras)
     link = 'https://wa.me/59892104419?text=' + quote('Hola, tengo una imagen y quiero verla hecha en 3D. Te la mando por acá.')
     return fill(html, dict(params, IDEA_WA=link))
 

@@ -1,4 +1,4 @@
-/* Tarjeta «De tu imaginación a la vida real»: el dibujo se imprime capa por capa. */
+/* Tarjeta «De tu imaginación a la vida real»: el dibujo se levanta de la hoja y se vuelve pieza. */
 .idea {background:var(--amber);color:var(--ink);padding:clamp(40px,4.4vw,76px) 0;border-bottom:var(--edge);overflow:clip}
 .idea .wrap {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:clamp(32px,6vw,110px);align-items:center}
 .idea h2 {font-size:clamp(35px,4.5vw,76px);line-height:1.02}
@@ -16,20 +16,19 @@
 .idea-send:active {box-shadow:2px 2px 0 #a8620c}
 .idea-send svg {color:var(--amber)}
 
-.idea-stage {--p:.5;--x:.5;--top:calc(96% - var(--p)*92%);position:relative;aspect-ratio:1;border:var(--edge);background:#fcf9f0;
-  box-shadow:8px 8px 0 var(--ink);overflow:hidden;cursor:pointer}
-.idea-pair,.idea-pair img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.idea-pair .real {clip-path:inset(var(--top) 0 0 0)}
-.idea-head {position:absolute;left:0;right:0;top:var(--top);pointer-events:none}
-.idea-head i {position:absolute;left:0;right:0;top:-2px;height:4px;background:var(--ink)}
-.idea-head svg {position:absolute;width:52px;height:65px;bottom:0;left:calc(8% + var(--x)*84%);transform:translateX(-50%)}
-.idea-stage[data-end=drawing] .idea-head,.idea-stage[data-end=real] .idea-head {opacity:0}
-.idea-stage[data-end=real] .real {clip-path:none}
-.idea-stage[data-end=drawing] .real {visibility:hidden}
-.idea-stage .seal {transition:opacity 160ms}
-.idea-stage .idea-to {top:auto;left:auto;right:0;bottom:0;border-width:2px 0 0 2px}
-.idea-stage[data-end=drawing] .idea-to,.idea-stage[data-end=real] .idea-from {opacity:0}
-.idea-slide {display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;margin-top:24px;font-weight:700;line-height:1.15}
+.idea-stage {position:relative;aspect-ratio:1}
+.idea-stage canvas {position:absolute;inset:-9%;width:118%;height:118%;display:none;touch-action:pan-y;cursor:grab}
+.idea-stage canvas:active {cursor:grabbing}
+.idea .idea-crayon {position:absolute;left:0;top:0;width:11%;height:33%;transform-origin:52% 3%;pointer-events:none;visibility:hidden;color:#e8348c}
+.idea.live canvas {display:block}
+.idea.live .idea-fixed,.idea:not(.live) .idea-turn {display:none}
+/* sin JavaScript o sin 3D: el dibujo y la pieza, quietos */
+.idea-fixed img {position:absolute;object-fit:contain}
+.idea-fixed img:first-child {width:62%;left:0;top:0;border:var(--edge);box-shadow:var(--drop);transform:rotate(-4deg)}
+.idea-fixed img:last-child {width:76%;right:-3%;bottom:-3%}
+.idea-note {font-size:16px;line-height:1.4;margin:6px 0 0;text-align:center}
+.idea-turn {font-weight:700}
+.idea-slide {display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;margin-top:12px;font-weight:700;line-height:1.15}
 .idea-slide input {appearance:none;width:100%;height:44px;margin:0;background:linear-gradient(var(--ink),var(--ink)) center/100% 6px no-repeat;cursor:grab;touch-action:pan-y}
 .idea-slide input:active {cursor:grabbing}
 .idea-slide input::-webkit-slider-thumb {appearance:none;width:28px;height:38px;background:var(--paper);border:3px solid var(--ink);border-radius:0;box-shadow:3px 3px 0 var(--ink)}
@@ -53,9 +52,8 @@
   .idea-copy small {order:6}
 }
 @media(max-width:480px){
-  .idea-slide {grid-template-columns:1fr auto;gap:0 12px;margin-top:20px}
+  .idea-slide {grid-template-columns:1fr auto;gap:0 12px;margin-top:14px}
   .idea-slide input {grid-row:2;grid-column:1/-1}
   .idea-what {display:grid;grid-template-columns:1fr 1fr;margin-right:5px}
   .idea-what legend {grid-column:1/-1}
-  .idea-head svg {width:42px;height:53px}
 }

@@ -93,17 +93,17 @@
     </div>
     <div class="idea-show">
       <div class="idea-stage">
-        <div class="idea-pair"><img src="assets/idea/ovni-dibujo.webp" width="900" height="900" loading="lazy" alt="Dibujo a crayón de un platillo volador con un marciano verde"><img class="real" src="assets/idea/ovni-pieza.webp" width="600" height="600" loading="lazy" alt="La misma pieza, impresa en 3D"></div><div class="idea-pair" hidden><img src="assets/idea/hamster-dibujo.webp" width="900" height="900" loading="lazy" alt="Dibujo a crayón de un hámster sentado en un huevo"><img class="real" src="assets/idea/hamster-pieza.webp" width="600" height="600" loading="lazy" alt="La misma pieza, impresa en 3D"></div><div class="idea-pair" hidden><img src="assets/idea/calavera-dibujo.webp" width="900" height="900" loading="lazy" alt="Dibujo a crayón de una calavera con el cerebro rojo a la vista"><img class="real" src="assets/idea/calavera-pieza.webp" width="600" height="600" loading="lazy" alt="La misma pieza, impresa en 3D"></div>
-        <div class="idea-head" aria-hidden="true"><i></i><svg viewBox="0 0 16 20" shape-rendering="crispEdges"><path fill="#211535" d="M1 0h14v11h-3v3h-2v3H6v-3H4v-3H1z"/><path fill="#8d7fb0" d="M3 2h10v7H3z"/><path fill="#f0eef3" d="M4 3h3v2H4z"/><path fill="#ffbb48" d="M6 11h4v3H6zM7 17h2v3H7z"/></svg></div>
-        <span class="seal idea-from">Dibujo de ejemplo</span>
-        <span class="seal own idea-to">Impresa por mí</span>
+        <div class="idea-fixed"><img src="assets/idea/ovni-dibujo.webp" width="900" height="900" loading="lazy" alt="Dibujo a crayón de un platillo volador con un marciano verde"><img src="assets/idea/ovni-pieza.webp" width="600" height="600" loading="lazy" alt="La misma pieza, impresa en 3D"></div>
+        <canvas role="img" aria-label="Un dibujo a crayón se levanta de la hoja y se vuelve una pieza impresa en 3D"></canvas>
+        <svg class="idea-crayon" viewBox="0 0 40 120" aria-hidden="true"><path fill="currentColor" stroke="#211535" stroke-width="4" stroke-linejoin="round" d="M15 24 18 4h6l3 20 7 8v84H6V32z"/><path fill="#211535" d="M6 42h28v5H6zM6 98h28v5H6z"/><path fill="#fff" opacity=".45" d="M11 50h5v45h-5z"/></svg>
       </div>
+      <p class="idea-note"><span class="idea-turn">Girala con el dedo.</span> El dibujo es de ejemplo. La pieza la imprimí yo.</p>
       <div class="idea-slide js-only">
         <span aria-hidden="true">Tu imaginación</span>
-        <input type="range" min="0" max="100" value="50" aria-label="Pasar del dibujo a la pieza impresa">
+        <input type="range" min="0" max="1000" value="0" aria-label="Pasar del dibujo a la pieza impresa">
         <span aria-hidden="true">La vida real</span>
       </div>
-      <div class="idea-picks js-only" role="group" aria-label="Elegir un ejemplo"><button type="button" aria-pressed="true" aria-label="Platillo volador"><img src="assets/idea/ovni-dibujo.webp" width="900" height="900" loading="lazy" alt=""></button><button type="button" aria-pressed="false" aria-label="Hámster"><img src="assets/idea/hamster-dibujo.webp" width="900" height="900" loading="lazy" alt=""></button><button type="button" aria-pressed="false" aria-label="Calavera"><img src="assets/idea/calavera-dibujo.webp" width="900" height="900" loading="lazy" alt=""></button></div>
+      <div class="idea-picks js-only" role="group" aria-label="Elegir un ejemplo"><button type="button" data-id="ovni" aria-pressed="true" aria-label="Platillo volador"><img src="assets/idea/ovni-dibujo.webp" width="900" height="900" loading="lazy" alt=""></button><button type="button" data-id="hamster" aria-pressed="false" aria-label="Hámster"><img src="assets/idea/hamster-dibujo.webp" width="900" height="900" loading="lazy" alt=""></button><button type="button" data-id="calavera" aria-pressed="false" aria-label="Calavera"><img src="assets/idea/calavera-dibujo.webp" width="900" height="900" loading="lazy" alt=""></button></div>
     </div>
   </div>
 </section>

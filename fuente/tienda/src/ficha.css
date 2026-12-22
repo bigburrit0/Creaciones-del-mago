@@ -1,0 +1,28 @@
+/* Fotos del catálogo que nacen de un dibujo (ficha.js). */
+.nacer {position:absolute;inset:0;overflow:hidden;visibility:hidden;opacity:0;background:var(--amber);transition:opacity 180ms,visibility 0s 180ms}
+.nacer.on {visibility:visible;opacity:1;transition:opacity 180ms}
+.nacer::before {content:"";position:absolute;inset:0;background:url(assets/idea/garabatos.webp) 0 0/420px auto;filter:brightness(0) invert(48%) sepia(90%) saturate(900%) hue-rotate(5deg);opacity:.28}
+.nacer::after {content:"";position:absolute;inset:0;background:url(assets/idea/garabatos.webp) 0 0/420px auto;clip-path:circle(0 at 50% 50%);transition:clip-path 200ms}
+.nacer.color::after {clip-path:circle(75% at 50% 50%);transition:clip-path 700ms var(--ease-out)}
+.nacer div {position:absolute;z-index:1;top:50%;left:50%;height:100%;max-width:100%;aspect-ratio:1;translate:-50% -50%}
+.nacer canvas {position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.nacer canvas:active {cursor:grabbing}
+.nacer svg {position:absolute;left:0;top:0;width:10%;height:30%;transform-origin:52% 3%;pointer-events:none;visibility:hidden}
+.display {isolation:isolate}   /* la escena nunca tapa el botón de cerrar */
+.display button {z-index:2}
+#quick .close {z-index:3}
+.display #ver-dibujo {position:absolute;z-index:2;top:auto;bottom:12px;left:12px;width:auto;height:auto;min-height:44px;padding:6px 14px;font-weight:700;line-height:1.2}
+.display #ver-dibujo[hidden] {display:none}
+.display #ver-dibujo:active {transform:translate(2px,2px)}
+.display #ver-dibujo:disabled {opacity:.6}
+
+/* tarjeta con mouse encima: la hoja aparece, se acuesta y la pieza se para */
+.brote {position:absolute;inset:0;overflow:hidden;background:#ffbb48;opacity:0;perspective:900px;perspective-origin:50% 10%;transition:opacity 160ms;pointer-events:none}
+.photo .brote img {position:absolute;object-fit:contain;transform-origin:50% 100%;transition:none}
+.photo .brote .dibujo {inset:9%;width:82%;height:82%;border:3px solid var(--ink)}
+.photo .brote .pieza {left:4%;bottom:7%;width:92%;height:92%;opacity:0;transform:translateY(-4%) rotateX(-70deg) scale(.7)}
+.nace .brote {opacity:1}
+.photo.nace .dibujo {transform:translateY(-3%) rotateX(66deg) scale(1.02);transition:transform 520ms 420ms cubic-bezier(.5,0,.2,1)}
+.photo.nace .pieza {opacity:1;transform:none;
+  transition:transform 760ms 640ms linear(0,.32 12%,.86 26%,1.14 38%,1.17 43%,1.05 56%,.97 67%,.97 74%,1.01 88%,1),opacity 60ms 640ms}
+@media(prefers-reduced-motion:reduce){.brote{display:none}.nacer,.nacer::after{transition:none!important}}

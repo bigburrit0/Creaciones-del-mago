@@ -32,6 +32,9 @@
 <script>addEventListener("pagereveal",e=>{let q;try{q=sessionStorage.getItem("quiet")==="1"}catch{}if(q&&e.viewTransition)e.viewTransition.skipTransition()})</script>
 <script src="../../buscador.js" defer></script>
 <script src="../../movimiento.js" defer></script>
+<script src="../../escena.js" defer></script>
+<script src="../../ficha.js" defer></script>
+<link rel="stylesheet" href="../../ficha.css">
 <script src="../../tienda.js" defer></script>
 <link rel="apple-touch-icon" href="/assets/px/apple-touch-icon.png"><link rel="preload" as="font" type="font/woff2" href="/fonts/Bitcount-SemiBold.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/fonts/Rambla-Regular.woff2" crossorigin></head>
 <body data-root="../../" data-family="figuras">
@@ -237,6 +240,8 @@
     <div class="album">
       <div class="display">
         <img id="full" width="600" height="600" alt="">
+        <div class="nacer"><div><canvas role="img" aria-label="Un dibujo a crayón de la pieza sale de la hoja y se vuelve real"></canvas><svg viewBox="0 0 40 120" aria-hidden="true"><path fill="currentColor" stroke="#211535" stroke-width="4" stroke-linejoin="round" d="M15 24 18 4h6l3 20 7 8v84H6V32z"/><path fill="#211535" d="M6 42h28v5H6zM6 98h28v5H6z"/></svg></div></div>
+        <button id="ver-dibujo" type="button" hidden>Ver el dibujo</button>
         <button class="prev" aria-label="Foto anterior"><svg viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M7 2h1v1h-1zM6 3h2v1h-2zM5 4h3v1h-3zM4 5h4v1h-4zM5 6h3v1h-3zM6 7h2v1h-2zM7 8h1v1h-1z"/></svg></button>
         <button class="after" aria-label="Foto siguiente"><svg viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M4 2h1v1h-1zM4 3h2v1h-2zM4 4h3v1h-3zM4 5h4v1h-4zM4 6h3v1h-3zM4 7h2v1h-2zM4 8h1v1h-1z"/></svg></button>
         <span id="photo-count"></span>

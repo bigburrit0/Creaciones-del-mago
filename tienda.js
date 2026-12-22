@@ -320,9 +320,10 @@
     if (dir) mago.prisms(img, base + file, dir);
     else { $(".prismas")?.remove(); img.src = base + file; }
     img.alt = active.name + (label ? " · "+label : "");
+    magoFicha.photo(file, photo === 0, dir ? 900 : 480);
     $("#caption").textContent = label;
     $("#photo-count").textContent = (photo+1) + " / " + gallery.length;
-    $$(".display button, #photo-count").forEach(b=>b.hidden=gallery.length<2);
+    $$(".display .prev, .display .after, #photo-count").forEach(b=>b.hidden=gallery.length<2);
   }
 
   // La foto de la tarjeta que corresponde a la ficha, si está a la vista.
@@ -333,6 +334,7 @@
   }
   function closeQuick() {
     const same = photo === 0;
+    magoFicha.close();
     mago.travel(() => same && cardPhoto() && $("#full"), cardPhoto, () => quick.close());
   }
   function inspect(product, dir = 0) {
@@ -346,7 +348,7 @@
     if(designer) $("#design-link").href=base+"talleres/"+designer+"/";
     $("#section-name").textContent = names[product.family];
     $("#description").textContent = product.desc;
-    $("#photo-type").textContent = (product.mine ? "Impresa por mí." : "Imagen de referencia del modelo.") + " Le cambié el fondo a la foto; la pieza es la misma.";
+    $("#photo-type").textContent = (product.mine ? "Impresa por mí." : "Imagen de referencia del modelo.") + " Le cambié el fondo a la foto; la pieza es la misma. El dibujo sale de esa foto.";
     $("#build").hidden = !build;
     $("#build").dataset.chess = product.id;
     $(".browse").hidden = results.length < 2 || !results.includes(product);
@@ -560,6 +562,7 @@
     } else if (part==="pedido") openOrder();
   }
   mago.tilt(grid);
+  magoFicha.cards(grid);
   // Las versiones en píxeles se piden cuando la persona se acerca a usarlas.
   grid.addEventListener("pointerover", e => {
     const card = e.target.closest(".item");

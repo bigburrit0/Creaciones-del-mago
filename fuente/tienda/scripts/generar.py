@@ -93,10 +93,28 @@ def render(family):
                   COLORS=''.join('<option>'+s+'</option>' for s in ['Negro','Blanco','Dorado','Plateado','Gris','Otro color']),
                   DATA=json.dumps(dict(products=PRODUCTS, featured=FEATURED, models=MODELS if home else [],
                                        names=NAMES), ensure_ascii=False, separators=(',',':')).replace('<',r'\u003c'))
+    params['IDEA'] = idea(params) if home else ''
     params['TALLERES'] = talleres.shelf(ICONS) if home else ''
     params['HERO'] = fill((SRC/'portada.html').read_text(encoding='utf8'), params) if home else ''
     html = fill((SRC/'pagina.html').read_text(encoding='utf8'),params)
     (dest/'index.html').write_text(html,encoding='utf8',newline='\n')
+
+
+# Ejemplos de «De tu imaginación a la vida real». Los dibujos salen de fuente/tools/dibujo.py.
+EJEMPLOS = [('ovni','un platillo volador con un marciano verde','Platillo volador'), ('hamster','un hámster sentado en un huevo','Hámster'),
+            ('calavera','una calavera con el cerebro rojo a la vista','Calavera')]
+
+def idea(params):
+    pares = muestras = ''
+    for i, (key, alt, name) in enumerate(EJEMPLOS):
+        pares += (f'<div class="idea-pair"{" hidden" if i else ""}>'
+                  f'<img src="assets/idea/{key}-dibujo.webp" width="900" height="900" loading="lazy" alt="Dibujo a crayón de {alt}">'
+                  f'<img class="real" src="assets/idea/{key}-pieza.webp" width="600" height="600" loading="lazy" alt="La misma pieza, impresa en 3D"></div>')
+        muestras += (f'<button type="button" aria-pressed="{str(i==0).lower()}" aria-label="{name}">'
+                     f'<img src="assets/idea/{key}-dibujo.webp" width="900" height="900" loading="lazy" alt=""></button>')
+    html = (SRC/'idea.html').read_text(encoding='utf8').replace('<!--PARES-->', pares).replace('<!--MUESTRAS-->', muestras)
+    link = 'https://wa.me/59892104419?text=' + quote('Hola, tengo una imagen y quiero verla hecha en 3D. Te la mando por acá.')
+    return fill(html, dict(params, IDEA_WA=link))
 
 
 def generate(ORIGINAL):
@@ -105,7 +123,7 @@ def generate(ORIGINAL):
     PIXEL = dict(re.findall(r'<a class="shelf-tab" href="#estante-(.*?)"[^>]*>(<svg.*?</svg>)', ORIGINAL))
     PIXEL['figuras'] = PIXEL['gamer']
     PIXEL['deportes'] = PIXEL['hobbies']
-    for asset in [SRC/'tienda.js', SRC/'buscador.js', SRC/'tienda.css', SRC/'movimiento.js', SRC/'movimiento.css', SRC/'cabezal.js', SRC/'cabezal.css']:
+    for asset in [SRC/'tienda.js', SRC/'buscador.js', SRC/'tienda.css', SRC/'movimiento.js', SRC/'movimiento.css', SRC/'idea.css', SRC/'idea.js', SRC/'cabezal.js', SRC/'cabezal.css']:
         shutil.copy2(asset,DEST/asset.name)
     for key in [None,'todos',*FAMILIES.keys()]:
         render(key)

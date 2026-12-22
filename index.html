@@ -75,6 +75,40 @@
   </section>
 </section>
 
+<link rel="stylesheet" href="idea.css">
+<section id="imaginacion" class="idea" aria-labelledby="idea-title">
+  <div class="wrap">
+    <div class="idea-copy">
+      <h2 id="idea-title">De tu imaginación<br> a la vida real</h2>
+      <p>Mandame un dibujo, una foto o una captura. Yo la diseño en 3D y la imprimo. <b>No hace falta que dibujes bien.</b></p>
+      <fieldset class="idea-what js-only">
+        <legend>¿Qué tenés?</legend>
+        <label><input type="radio" name="tengo" value="dibujo" checked><span>Un dibujo</span></label>
+        <label><input type="radio" name="tengo" value="foto"><span>Una foto</span></label>
+        <label><input type="radio" name="tengo" value="captura"><span>Una captura</span></label>
+        <label><input type="radio" name="tengo" value="idea"><span>Solo la idea</span></label>
+      </fieldset>
+      <a class="btn idea-send" href="https://wa.me/59892104419?text=Hola%2C%20tengo%20una%20imagen%20y%20quiero%20verla%20hecha%20en%203D.%20Te%20la%20mando%20por%20ac%C3%A1." target="_blank" rel="noopener"><svg viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M3 1h6v1h-6zM2 2h1v1h-1zM9 2h1v1h-1zM1 3h1v1h-1zM4 3h1v1h-1zM10 3h1v1h-1zM1 4h1v1h-1zM3 4h2v1h-2zM10 4h1v1h-1zM1 5h1v1h-1zM4 5h2v1h-2zM7 5h1v1h-1zM10 5h1v1h-1zM1 6h1v1h-1zM5 6h4v1h-4zM10 6h1v1h-1zM1 7h1v1h-1zM6 7h2v1h-2zM10 7h1v1h-1zM2 8h1v1h-1zM9 8h1v1h-1zM1 9h1v1h-1zM3 9h6v1h-6zM1 10h2v1h-2z"/></svg><span>Mandame tu dibujo</span></a>
+      <small>Te paso precio y fecha antes de empezar, sin compromiso. Si no se puede imprimir, también te aviso antes.</small>
+    </div>
+    <div class="idea-show">
+      <div class="idea-stage">
+        <div class="idea-pair"><img src="assets/idea/ovni-dibujo.webp" width="900" height="900" loading="lazy" alt="Dibujo a crayón de un platillo volador con un marciano verde"><img class="real" src="assets/idea/ovni-pieza.webp" width="600" height="600" loading="lazy" alt="La misma pieza, impresa en 3D"></div><div class="idea-pair" hidden><img src="assets/idea/hamster-dibujo.webp" width="900" height="900" loading="lazy" alt="Dibujo a crayón de un hámster sentado en un huevo"><img class="real" src="assets/idea/hamster-pieza.webp" width="600" height="600" loading="lazy" alt="La misma pieza, impresa en 3D"></div><div class="idea-pair" hidden><img src="assets/idea/calavera-dibujo.webp" width="900" height="900" loading="lazy" alt="Dibujo a crayón de una calavera con el cerebro rojo a la vista"><img class="real" src="assets/idea/calavera-pieza.webp" width="600" height="600" loading="lazy" alt="La misma pieza, impresa en 3D"></div>
+        <div class="idea-head" aria-hidden="true"><i></i><svg viewBox="0 0 16 20" shape-rendering="crispEdges"><path fill="#211535" d="M1 0h14v11h-3v3h-2v3H6v-3H4v-3H1z"/><path fill="#8d7fb0" d="M3 2h10v7H3z"/><path fill="#f0eef3" d="M4 3h3v2H4z"/><path fill="#ffbb48" d="M6 11h4v3H6zM7 17h2v3H7z"/></svg></div>
+        <span class="seal idea-from">Dibujo de ejemplo</span>
+        <span class="seal own idea-to">Impresa por mí</span>
+      </div>
+      <div class="idea-slide js-only">
+        <span aria-hidden="true">Tu imaginación</span>
+        <input type="range" min="0" max="100" value="50" aria-label="Pasar del dibujo a la pieza impresa">
+        <span aria-hidden="true">La vida real</span>
+      </div>
+      <div class="idea-picks js-only" role="group" aria-label="Elegir un ejemplo"><button type="button" aria-pressed="true" aria-label="Platillo volador"><img src="assets/idea/ovni-dibujo.webp" width="900" height="900" loading="lazy" alt=""></button><button type="button" aria-pressed="false" aria-label="Hámster"><img src="assets/idea/hamster-dibujo.webp" width="900" height="900" loading="lazy" alt=""></button><button type="button" aria-pressed="false" aria-label="Calavera"><img src="assets/idea/calavera-dibujo.webp" width="900" height="900" loading="lazy" alt=""></button></div>
+    </div>
+  </div>
+</section>
+<script src="idea.js" defer></script>
+
 <section id="talleres" aria-labelledby="design-title">
     <div class="wrap"><div class="design-head"><h2 id="design-title">Diseñá tu pieza</h2>
     <span id="place" class="sr-only" aria-live="polite"></span></div>

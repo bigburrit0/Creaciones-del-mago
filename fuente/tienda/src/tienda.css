@@ -139,6 +139,7 @@ body[data-family=""] .products {grid-template-columns:repeat(3,minmax(0,1fr))}
 .open {width:100%}
 .photo {background:#ebe1d0;overflow:hidden;position:relative;border-radius:12px;aspect-ratio:1.22}
 .photo img {width:100%;height:100%;object-fit:cover;transition:transform 240ms var(--ease-out)}
+.products {position:relative}
 .count,#photo-count {position:absolute;right:10px;bottom:10px;padding:4px 9px;background:#160e2cd9;color:white;font-weight:600;border-radius:5px;font-size:12px}
 .item h3 {font-size:clamp(18px,1.4vw,23px);margin:15px 0 5px;line-height:1.24;letter-spacing:-.025em}
 .item p {color:var(--sub);font-size:15px;line-height:1.45;margin-bottom:14px}
@@ -371,9 +372,6 @@ dialog .btn {width:100%}
 }
 .keys *,.keys *::before,.keys *::after,.keys dialog::backdrop {transition:none!important}
 
-
-.flying {position:fixed;z-index:14;pointer-events:none;width:52px;height:52px;border-radius:12px;
-  box-shadow:0 2px 14px #180f3036;border:2px solid var(--amber)}
 .related {text-align:center;margin-top:20px}
 .related a,#lamp-result a {font-weight:600;color:#5b338c;text-decoration:underline;text-underline-offset:3px}
 #lamp-result {display:flex;gap:18px;align-items:center;padding:18px 0 28px;max-width:680px}

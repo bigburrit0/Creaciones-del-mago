@@ -22,7 +22,7 @@
     const btn = e.target.closest("[data-shelf]");
     if (!btn) return;
     shelf = shelf === btn.dataset.shelf ? "" : btn.dataset.shelf;
-    resetLimit();
+    mago.reflow(grid, resetLimit);
   };
   let active;
   let photo = 0;
@@ -30,14 +30,8 @@
   // Los controles responden al teclado sin esperar animaciones.
   window.addEventListener("keydown", () => document.body.classList.add("keys"), true);
   window.addEventListener("pointerdown", () => document.body.classList.remove("keys"), true);
-  const animate = () => !document.documentElement.classList.contains("quiet") && !reduced.matches && !document.body.classList.contains("keys");
-
-  function pulse(element) {
-    if (!animate()) return;
-    element.getAnimations().forEach(a => a.cancel());
-    element.animate([{transform:"scale(1.2)"}, {transform:"scale(1)"}],
-      { duration: 200, easing: "cubic-bezier(.23,1,.32,1)" });
-  }
+  const mago = window.mago;
+  const animate = mago.can;
 
   const menu = $(".burger");
   function toggleMenu(open) {
@@ -76,6 +70,7 @@
     const power = $(".lamp-switch");
     let model = 0;
     function choose(index) {
+      const before = model;
       model = (index + models.length) % models.length;
       const current = models[model];
       atelier.dataset.model = current.id;
@@ -86,6 +81,7 @@
       $("#model-name").textContent = current.name;
       $(".lamp-cta").href = current.url;
       $(".lamp-cta").title = current.details + " Abrir el editor con este diseño.";
+      if (model !== before) mago.print($(".lamp-art"));
     }
     $$("[data-step]").forEach(b => b.onclick = () => choose(model + Number(b.dataset.step)));
     $$(".dots button").forEach((b,i) => b.onclick = () => choose(i));
@@ -159,7 +155,8 @@
 
   function syncOrder() {
     const count = order.reduce((total,item) => total + item.qty, 0);
-    $(".order b").textContent = count;
+    if (landing) { landing = count; }
+    else mago.roll($(".order b"), count);
     $(".order").setAttribute("aria-label","Mi pedido, " + count + (count===1?" pieza":" piezas"));
     for (const card of grid.children) {
       const button = $(".pick",card);
@@ -214,6 +211,7 @@
     }));
   }
 
+  let landing = 0;
   let timeout;
   function saveBag(message) {
     try { localStorage.setItem(key, JSON.stringify(order)); }
@@ -221,14 +219,13 @@
     syncOrder();
     if (bag.open) {
       $("#change").textContent = message;
-      renderBag();
+      mago.rows($("#rows"), renderBag);
     } else if (!quick.open) {
       const notice = $(".notice");
       notice.textContent = message;
       notice.classList.add("show");
       clearTimeout(timeout);
       timeout = setTimeout(() => notice.classList.remove("show"),2200);
-      pulse($(".order b"));
     }
   }
 
@@ -286,11 +283,12 @@
 
   // Ventanas nativas para foco, Escape y navegación con teclado.
   for (const dialog of $$("dialog")) {
-    $(".close",dialog).onclick = () => dialog.close();
+    const close = () => dialog === quick ? closeQuick() : dialog.close();
+    $(".close",dialog).onclick = close;
     dialog.addEventListener("click", e => {
       const box = dialog.getBoundingClientRect();
       if (e.target === dialog && (e.clientX < box.left || e.clientX > box.right ||
-          e.clientY < box.top || e.clientY > box.bottom)) dialog.close();
+          e.clientY < box.top || e.clientY > box.bottom)) close();
     });
   }
   const config = $("form",chess);
@@ -308,19 +306,30 @@
     chess.showModal();
   });
 
-  function showPhoto(index) {
+  function showPhoto(index, dir = 0) {
     const gallery = active.gallery;
     photo = (index + gallery.length) % gallery.length;
     const [file, label] = gallery[photo];
     const img = $("#full");
-    img.src = base + file;
+    if (dir) mago.prisms(img, base + file, dir);
+    else { $(".prismas")?.remove(); img.src = base + file; }
     img.alt = active.name + (label ? " · "+label : "");
     $("#caption").textContent = label;
     $("#photo-count").textContent = (photo+1) + " / " + gallery.length;
     $$(".display button, #photo-count").forEach(b=>b.hidden=gallery.length<2);
   }
 
-  function inspect(product) {
+  // La foto de la tarjeta que corresponde a la ficha, si está a la vista.
+  const cardPhoto = () => active && $('.item[data-id="'+active.id+'"] .photo img', grid);
+  function openQuick(product) {
+    active = product;
+    mago.travel(cardPhoto, () => $("#full"), () => inspect(product));
+  }
+  function closeQuick() {
+    const same = photo === 0;
+    mago.travel(() => same && cardPhoto() && $("#full"), cardPhoto, () => quick.close());
+  }
+  function inspect(product, dir = 0) {
     $(".notice").classList.remove("show");
     active = product;
     $("#quick-name").textContent = product.name;
@@ -334,60 +343,58 @@
     $("#build").hidden = ![...config.elements.juego.options].some(o=>o.value===product.id);
     $("#build").dataset.chess = product.id;
     $(".browse").hidden = results.length < 2 || !results.includes(product);
-    showPhoto(0);
+    showPhoto(0, dir);
+    if (dir) mago.slide([$("#section-name"), $("#quick-name"), $("#description")], dir);
     syncOrder();
     if (!quick.open) quick.showModal();
     quick.scrollTop = 0;
   }
   function browse(step) {
     const i = results.indexOf(active);
-    inspect(results[(i+step+results.length)%results.length]);
+    inspect(results[(i+step+results.length)%results.length], step);
   }
-  $("#add").onclick = () => toggleItem(active);
-  $(".prev").onclick = () => showPhoto(photo-1);
-  $(".after").onclick = () => showPhoto(photo+1);
+  $("#add").onclick = () => {
+    const adding = !inOrder(active.id);
+    const { id } = active;
+    toggleItem(active);
+    if (adding) mago.cubes($("#full"), id, $(".check-order"), quick, () => mago.bump($(".check-order")));
+  };
+  $(".prev").onclick = () => showPhoto(photo-1, -1);
+  $(".after").onclick = () => showPhoto(photo+1, 1);
   $("#previous-product").onclick = () => browse(-1);
   $("#next-product").onclick = () => browse(1);
   quick.onkeydown = e => {
     if (!["ArrowLeft","ArrowRight"].includes(e.key)) return;
     const step = e.key === "ArrowRight" ? 1 : -1;
-    if (active.gallery.length>1) showPhoto(photo+step);
+    if (active.gallery.length>1) showPhoto(photo+step, step);
     else if (results.length>1) browse(step);
   };
   onSwipe($(".display"), step => {
-    if (active.gallery.length>1) showPhoto(photo+step);
+    if (active.gallery.length>1) showPhoto(photo+step, step);
     else if (results.length>1) browse(step);
   });
   function flyToOrder(card) {
-    const img = $(".photo img",card);
-    const container = img.getBoundingClientRect();
-    const target = $(".order b").getBoundingClientRect();
-    const source = img.cloneNode(false);
-    source.removeAttribute("srcset");
-    source.className = "flying";
-    source.alt = "";
-    source.style.left = (container.left+container.width/2-26)+"px";
-    source.style.top = (Math.max(36,container.top+container.height/2)-26)+"px";
-    document.body.append(source);
-    const dx = target.left+target.width/2-parseFloat(source.style.left)-26;
-    const dy = target.top+target.height/2-parseFloat(source.style.top)-26;
-    const move = source.animate([
-      {transform:"translate(0,0) scale(1)",opacity:.92},
-      {transform:"translate("+dx+"px,"+dy+"px) scale(.28)",opacity:.2}
-    ],{duration:270,easing:"cubic-bezier(.77,0,.175,1)"});
-    move.onfinish = move.oncancel = () => source.remove();
+    const badge = $(".order b");
+    // El contador cambia recién cuando llegan los cubos.
+    mago.cubes($(".photo",card), card.dataset.id, badge, document.body, () => {
+      landing = 0;
+      mago.roll(badge, order.reduce((total,item) => total + item.qty, 0));
+      mago.bump(badge);
+    });
   }
   grid.onclick = e => {
     const card = e.target.closest(".item");
     if (!card) return;
     const product = byId.get(card.dataset.id);
     if (e.target.closest(".pick")) {
-      if (animate() && !inOrder(product.id)) flyToOrder(card);
+      const adding = animate() && !inOrder(product.id);
+      if (adding) landing = 1;
       toggleItem(product);
+      if (adding) flyToOrder(card);
     }
     if (e.target.closest(".open") && !e.metaKey && !e.ctrlKey) {
       e.preventDefault();
-      inspect(product);
+      openQuick(product);
     }
   };
 
@@ -504,20 +511,13 @@
   }
   const originalTitle = $(".catalog-title h1")?.textContent;
   search.oninput = () => { shelf = ""; resetLimit(); };
-  $("#reset").onclick = () => {if(!home && initialFamily!=="todos"){location.href=base+"catalogo/";return}filter("todos"); search.focus({preventScroll:true});};
+  $("#reset").onclick = () => {if(!home && initialFamily!=="todos"){location.href=base+"catalogo/";return}mago.reflow(grid, () => filter("todos")); search.focus({preventScroll:true});};
   $(".filters").onclick = e => {
     const a = e.target.closest("a");
     if (!a || e.metaKey || e.ctrlKey || e.shiftKey || (!home && initialFamily!=="todos")) return;
     e.preventDefault();
-    filter(a.dataset.filter);
+    mago.reflow(grid, () => filter(a.dataset.filter));
     a.scrollIntoView({block:"nearest",inline:"nearest"});
-    if (animate()) {
-      [...grid.children].slice(0,6).forEach((item,i) => {
-        item.getAnimations().forEach(animation=>animation.cancel());
-        item.animate([{opacity:.55, transform:"translateY(6px)"},{opacity:1, transform:"none"}],
-          {duration:180, delay:Math.floor(i/3)*30, easing:"cubic-bezier(.23,1,.32,1)",fill:"backwards"});
-      });
-    }
   };
   $("#lucky").onclick = () => {
     const pool = results.length>1 ? results.filter(p=>p!==active) : results;
@@ -526,7 +526,7 @@
   $("#next").onclick = () => {
     const previous = limit;
     limit += 12;
-    showProducts();
+    mago.reflow(grid, showProducts);
     $(".open",grid.children[previous]).focus({preventScroll:true});
   };
 
@@ -550,6 +550,12 @@
       $("#catalogo").scrollIntoView();
     } else if (part==="pedido") openOrder();
   }
+  mago.tilt(grid);
+  // Las versiones en píxeles se piden cuando la persona se acerca a usarlas.
+  grid.addEventListener("pointerover", e => {
+    const card = e.target.closest(".item");
+    if (card && animate()) mago.sprite(card.dataset.id);
+  });
   window.addEventListener("hashchange",openLink);
   showProducts();
   openLink();

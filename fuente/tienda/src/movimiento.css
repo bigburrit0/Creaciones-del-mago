@@ -1,0 +1,84 @@
+/* Movimiento de la tienda: capas, cubos y prismas, como en una impresora.
+   Todo se apaga con «reducir movimiento», con el botón de pausa y al usar teclado. */
+:root {
+  --ease-drawer:cubic-bezier(.32,.72,0,1);
+  --spring:linear(0,.044 2.6%,.175 5.5%,.62 13%,.834 17.2%,.97 21.6%,1.044 26.5%,1.062 31.5%,1.026 42.8%,1.002 52%,.996 63%,1);
+}
+
+/* Entre páginas: la nueva se imprime capa por capa y la barra queda quieta. */
+@media (prefers-reduced-motion:no-preference) {
+  @view-transition {navigation:auto}
+}
+.bar {view-transition-name:barra}
+.studio .preview .stage {view-transition-name:mesa}
+::view-transition {pointer-events:none}
+::view-transition-group(barra) {z-index:3}
+::view-transition-old(root) {animation:none}
+::view-transition-new(root) {animation:capas 400ms steps(14) both;mix-blend-mode:normal}
+::view-transition-group(mesa) {animation-duration:420ms;animation-timing-function:var(--ease-drawer);z-index:2}
+@keyframes capas {from {clip-path:inset(100% 0 0)}to {clip-path:inset(0)}}
+
+/* La foto de la tarjeta viaja y se convierte en la ficha. */
+.a-ficha::view-transition-new(root) {animation:aparece 240ms var(--ease-out) both}
+@keyframes aparece {from {opacity:0}}
+.a-ficha::view-transition-group(pieza) {animation-duration:380ms;animation-timing-function:var(--ease-drawer);z-index:5}
+.a-ficha::view-transition-old(pieza),.a-ficha::view-transition-new(pieza) {height:100%;width:100%;object-fit:cover;overflow:clip}
+.a-ficha::view-transition-new(ficha) {animation:ficha-abre 300ms var(--ease-out) both}
+.a-ficha::view-transition-old(ficha) {animation:ficha-cierra 200ms var(--ease-out) both}
+.a-ficha #quick[open] {view-transition-name:ficha}
+.a-ficha dialog,.a-ficha dialog::backdrop {transition:none!important}
+@keyframes ficha-abre {from {opacity:0;transform:translateY(18px) scale(.97)}}
+@keyframes ficha-cierra {to {opacity:0;transform:translateY(12px) scale(.98)}}
+
+/* Foto que se arma con los píxeles de la propia pieza. */
+.armado {position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}
+
+/* Cartel de prismas para pasar fotos. */
+.prismas {position:absolute;inset:0;display:flex;perspective:1100px;pointer-events:none;overflow:hidden;background:#ece3d5}
+.prismas i {position:relative;flex:1;transform-style:preserve-3d}
+.prismas span {position:absolute;inset:0 -1px 0 0;overflow:hidden;backface-visibility:hidden}
+.prismas img {position:absolute;top:0;max-width:none;object-fit:contain;aspect-ratio:auto}
+
+/* Cubos que viajan al pedido. */
+.cubos {position:fixed;inset:0;width:100%;height:100%;z-index:14;pointer-events:none}
+.order b {position:relative;overflow:hidden}
+
+@media (prefers-reduced-motion:no-preference) {
+  /* La lámpara vieja se desarma y la nueva sube capa por capa. */
+  html:not(.quiet) body:not(.keys) .lamp {opacity:1;transform:none;clip-path:inset(100% -20% 0);
+    transition:clip-path 260ms steps(12)}
+  html:not(.quiet) body:not(.keys) .lamp.active {clip-path:inset(0 -20% 0);transition:clip-path 620ms 220ms steps(26)}
+
+  /* Las preguntas se despliegan en vez de aparecer de golpe. */
+  html:not(.quiet) .faq {interpolate-size:allow-keywords}
+  html:not(.quiet) body:not(.keys) .faq details::details-content {block-size:0;overflow:clip;opacity:0;
+    transition:block-size 260ms var(--ease-out),opacity 200ms var(--ease-out),content-visibility 260ms allow-discrete}
+  html:not(.quiet) body:not(.keys) .faq details[open]::details-content {block-size:auto;opacity:1}
+
+  /* Los talleres giran como sobre una mesa a medida que el carrusel avanza. */
+  @supports (animation-timeline:view()) {
+    html:not(.quiet) .rail {perspective:1200px}
+    html:not(.quiet) .bench {animation:mesa-giratoria linear both;animation-timeline:view(inline)}
+    @keyframes mesa-giratoria {
+      entry 0% {rotate:y -52deg;scale:.8;opacity:.25;transform-origin:0 50%}
+      entry 98% {rotate:y 0deg;scale:1;opacity:1;transform-origin:0 50%}
+      exit 2% {rotate:y 0deg;scale:1;opacity:1;transform-origin:100% 50%}
+      exit 100% {rotate:y 52deg;scale:.8;opacity:.25;transform-origin:100% 50%}
+    }
+  }
+}
+.boquilla {position:absolute;left:12%;right:12%;top:0;height:3px;background:#fff1a2;box-shadow:0 0 14px 3px var(--light);opacity:0;pointer-events:none}
+.boquilla::before {content:"";position:absolute;left:50%;bottom:3px;width:16px;height:14px;translate:-50% 0;background:#d9cbe8;
+  clip-path:polygon(0 0,100% 0,100% 50%,62% 100%,38% 100%,0 50%)}
+
+/* Reflejo de filamento seda: sigue al cursor sobre la foto. */
+@media (hover:hover) and (pointer:fine) {
+  .photo {will-change:auto}
+  .photo.viva {will-change:transform}
+  .photo::after {content:"";position:absolute;inset:0;opacity:0;pointer-events:none;mix-blend-mode:soft-light;transition:opacity 200ms;
+    background:linear-gradient(115deg,transparent calc(var(--luz,50%) - 26%),#ff9ec4 calc(var(--luz,50%) - 12%),#fff var(--luz,50%),#8fe3ff calc(var(--luz,50%) + 12%),transparent calc(var(--luz,50%) + 26%))}
+  .photo.viva::after {opacity:.85}
+}
+
+/* El mazo arranca corrido hacia los lados: que no ensanche la página en el celular. */
+.heritage {overflow-x:clip}

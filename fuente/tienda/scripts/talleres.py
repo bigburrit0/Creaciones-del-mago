@@ -120,7 +120,8 @@ def build(dest,icons):
         <meta property="og:description" content="{t["desc"]}"><meta property="og:url" content="{url}">
         <script type="application/ld+json">{ld}</script>
         <link rel="icon" href="../../assets/px/favicon.png"><link rel="stylesheet" href="../../tienda.css">
-        <link rel="stylesheet" href="../../estudio.css">{data([t])}
+        <link rel="stylesheet" href="../../estudio.css"><link rel="stylesheet" href="../../movimiento.css">
+        <script>addEventListener("pagereveal",e=>{{let q;try{{q=sessionStorage.getItem("quiet")==="1"}}catch{{}}if(q&&e.viewTransition)e.viewTransition.skipTransition()}})</script>{data([t])}
         <script defer src="../../{t["src"]}.js"></script><script defer src="../../estudio.js"></script></head>'''
         html=header+f'''<body class="studio" data-tool="{k}">
         <header class="bar"><div class="wrap topline">

@@ -1,0 +1,153 @@
+{
+ "reel": "obreros",
+ "voz": [
+  {
+   "id": "c1",
+   "t": 0.05,
+   "d": 2.265,
+   "txt": "*Más de mil obreros*|levantaron el Centenario",
+   "di": "Más de mil obreros levantaron el Centenario.",
+   "bl": null,
+   "voz": false,
+   "w": [
+    0.05,
+    0.26,
+    0.419,
+    0.629,
+    1.038,
+    1.597,
+    1.756
+   ]
+  },
+  {
+   "id": "c2",
+   "t": 2.565,
+   "d": 2.793,
+   "txt": "Para esta maqueta|*somos dos*:|una *impresora* y *yo*",
+   "di": "Para esta maqueta somos dos: una impresora y yo.",
+   "bl": [
+    2,
+    1
+   ],
+   "voz": false,
+   "w": [
+    2.565,
+    2.857,
+    3.148,
+    3.608,
+    3.956,
+    4.247,
+    4.483,
+    5.055,
+    5.178
+   ]
+  },
+  {
+   "id": "c3",
+   "t": 5.608,
+   "d": 1.963,
+   "txt": "Unas *20 horas*|en *6 tandas*",
+   "di": "Unas veinte horas, en seis tandas.",
+   "bl": null,
+   "voz": false,
+   "w": [
+    5.608,
+    5.983,
+    6.214,
+    6.662,
+    6.893,
+    7.052
+   ]
+  },
+  {
+   "id": "c4",
+   "t": 7.871,
+   "d": 1.852,
+   "txt": "*5 colores*|en piezas separadas",
+   "di": "Cinco colores, en piezas separadas.",
+   "bl": null,
+   "voz": false,
+   "w": [
+    7.871,
+    8.003,
+    8.493,
+    8.684,
+    9.114
+   ]
+  },
+  {
+   "id": "c5",
+   "t": 10.023,
+   "d": 4.593,
+   "txt": "La torre de verdad|mide *100 metros*|La de la maqueta|se une en *2 mitades*",
+   "di": "La torre de verdad mide cien metros. La de la maqueta se une en dos mitades.",
+   "bl": [
+    2,
+    2
+   ],
+   "voz": false,
+   "w": [
+    10.023,
+    10.218,
+    10.597,
+    10.793,
+    11.232,
+    11.55,
+    11.806,
+    12.246,
+    12.442,
+    12.637,
+    12.832,
+    13.333,
+    13.529,
+    13.785,
+    13.981,
+    14.115
+   ]
+  },
+  {
+   "id": "c6",
+   "t": 14.916,
+   "d": 3.981,
+   "txt": "Y en la base, el año|en que se inauguró|*1930*",
+   "di": "Y en la base, el año en que se inauguró: mil novecientos treinta.",
+   "bl": [
+    2,
+    1
+   ],
+   "voz": false,
+   "w": [
+    14.916,
+    15.101,
+    15.371,
+    15.641,
+    16.164,
+    16.434,
+    16.788,
+    17.058,
+    17.412,
+    17.682,
+    18.458
+   ]
+  },
+  {
+   "id": "c7",
+   "t": 19.196,
+   "d": 2.133,
+   "txt": "Comentá *TORRE*|y te paso el precio",
+   "di": "Comentá torre, y te paso el precio.",
+   "bl": null,
+   "voz": false,
+   "w": [
+    19.196,
+    19.691,
+    20.064,
+    20.197,
+    20.39,
+    20.703,
+    20.896
+   ]
+  }
+ ],
+ "dur": 22.83
+}

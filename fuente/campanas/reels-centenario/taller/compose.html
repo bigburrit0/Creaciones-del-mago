@@ -1,0 +1,50 @@
+<!DOCTYPE html><meta charset=utf-8><style>
+@font-face{font-family:Bit;src:url(Bitcount-SemiBold.woff2)}@font-face{font-family:Ram;src:url(Rambla-Bold.woff2);font-weight:700}@font-face{font-family:Ram;src:url(Rambla-Regular.woff2);font-weight:400}
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;background:#180F30;font-family:Ram;color:#211535}
+.abs{position:absolute}#fondo,#fondo2,.ga,#capa,#capa2{position:absolute;inset:0}.ga i{position:absolute;inset:0;-webkit-mask:url(garabatos.webp) 0 0/900px auto;opacity:.55}
+canvas{position:absolute;left:0;top:0}
+.pap{position:absolute;left:540px;background:#FAF5E9;border:6px solid #211535;box-shadow:12px 12px 0 #211535;padding:20px 36px 26px;font:600 92px/1.06 Bit;text-align:center;white-space:nowrap}
+.pap b{font-weight:600;background:linear-gradient(#FFBB48,#FFBB48) 0 86%/100% 46% no-repeat;padding:0 .06em}.pap span{display:inline-block}
+.tag{position:absolute;background:#FAF5E9;border:5px solid #211535;box-shadow:8px 8px 0 #211535;padding:10px 22px 14px;font:600 50px/1.05 Bit;text-align:center;white-space:nowrap}.tag small{display:block;font:700 34px/1.1 Ram;color:#5B3FA6}
+.hilo{position:absolute;width:5px;background:#211535;transform-origin:0 0}
+#com{left:120px;width:840px;height:132px;background:#fff;border:6px solid #211535;border-radius:70px;font:700 58px/118px Ram;padding-left:52px;box-shadow:12px 12px 0 #211535}
+#com em{position:absolute;right:16px;top:14px;height:92px;line-height:88px;padding:0 34px;border-radius:50px;background:#FFBB48;font-style:normal;font-size:44px}
+#ren{left:60px;top:1436px;font:700 31px/1 Ram;padding:11px 20px 13px;background:rgba(33,21,53,.86);color:#FAF5E9;border-radius:40px}
+</style><div id=fondo></div><div class=ga id=ga1><i></i></div><div id=fondo2><div class=ga id=ga2><i></i></div></div><div id=capa></div><div id=lienzo></div><div id=capa2></div>
+<div class=abs id=com><span></span><em>Enviar</em></div><div class=pap id=cap></div><div class=abs id=ren>Imagen 3D del diseño</div>
+<script type=module>
+import {crear,THREE} from './motor.js';
+const $=s=>document.querySelector(s),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),L=(a,b,k)=>a+(b-a)*k;
+function bez(x1,y1,x2,y2){return x=>{x=cl(x);let a=0,b=1,t=x;for(let i=0;i<22;i++){t=(a+b)/2;const X=3*(1-t)**2*t*x1+3*(1-t)*t*t*x2+t**3;X<x?a=t:b=t}return 3*(1-t)**2*t*y1+3*(1-t)*t*t*y2+t**3}}
+const out=bez(.23,1,.32,1),io=bez(.77,0,.175,1),sua=k=>k*k*(3-2*k),Es={io,out,lin:x=>x};
+export const C={G:['#FFBB48','#e79c26'],Vi:['#271B46','#4a3682'],Cr:['#F3E9D2','#d9caa6'],Az:['#5B3FA6','#7a5fca']};
+const V=new URLSearchParams(location.search).get('v');const P=await(await fetch('plan-'+V+'.json')).json(),E=await crear({});$('#lienzo').append(E.r.domElement);
+const v=id=>P.voz.find(x=>x.id===id),s=id=>v(id).t,e=id=>v(id).t+v(id).d,w=(id,k)=>v(id).w[k];
+const D0={az:200,el:36,d:640,f:2150,x:0,y:0,z:10,X:540,Y:1020,rz:0};
+const cam=(K,t)=>{const m=(a,b,k)=>{a={...D0,...a};b={...D0,...b};const r={};for(const n in a)r[n]=L(a[n],b[n],k);return r};if(t<=K[0][0])return m(K[0][1],K[0][1],0);for(let i=1;i<K.length;i++)if(t<=K[i][0]){const k=(t-K[i-1][0])/(K[i][0]-K[i-1][0]);return m(K[i-1][1],K[i][1],(Es[K[i][2]]||sua)(k))}return m(K.at(-1)[1],K.at(-1)[1],1)};
+// caída con peso: acelera, toca y rebota apenas
+const caida=(t,t0,dur,H)=>{const k=(t-t0)/dur;if(k<=0)return H;if(k<1)return H*(1-k*k);const q=t-t0-dur;return q<.3?Math.abs(Math.sin(q*Math.PI/.15))*4.5*Math.exp(-q*11):0};
+const golpe=(t,T)=>{let y=0;for(const g of T){const q=t-g;if(q>0&&q<.3)y+=Math.sin(q*52)*9*Math.exp(-q*13)}return y};
+const el=(html,cls,to='#capa2')=>{const d=document.createElement('div');d.className=cls;d.innerHTML=html;$(to).append(d);return d};
+// etiqueta clavada en un punto del modelo
+const etiqueta=(d,t,a,b,p,dx,dy)=>{const on=t>a&&t<b;d.style.display=on?'block':'none';d.hilo??=el('','hilo','#capa');d.hilo.style.display=on?'block':'none';if(!on)return;const k=out((t-a)/.28)*(1-cl((t-b+.12)/.12)),[x,y]=E.proy(...p),X=x+dx,Y=y+dy;d.style.left=X+'px';d.style.top=Y+'px';d.style.transform=`translate(-50%,-50%) scale(${.9+.1*k}) rotate(${dx>0?1.2:-1.2}deg)`;d.style.opacity=cl(k*3);const l=Math.hypot(dx,dy),an=Math.atan2(dy,dx);d.hilo.style.cssText+=`;left:${x}px;top:${y}px;width:${l*k}px;height:5px;transform:rotate(${an}rad);z-index:0`;$('#capa2').append(d.hilo,d)};
+const TODAS=Object.keys(E.mesh),mover=(o)=>{for(const k of TODAS){const m=E.mesh[k],q=o[k];m.position.set(0,0,0);if(q===undefined)continue;if(typeof q==='number')m.position.z=q;else m.position.set(...q)}};
+const ver=(si)=>{for(const k of TODAS)E.mesh[k].visible=si.includes(k)};
+const TRIB=['oli','col','ams','ame'],LUZ=['luz0','luz1','luz2','luz3'],ARMADO=['base','hueco','calle',...TRIB,'campo','foso','plateas','torre','alas','cabinas','techo',...LUZ,'tablero'];
+const hueco=x=>{for(const k of TRIB)E.mats[k].uniforms.hueco.value=x?1:0;E.mesh.blancos.visible=!!x};const seco=x=>{E.mats.campo.uniforms.seco.value=x};
+const R=(await import('./escenas-'+V+'.js')).default({$,E,P,v,s,e,w,cl,L,out,io,sua,bez,cam,caida,golpe,el,etiqueta,mover,ver,hueco,seco,C,TRIB,LUZ,ARMADO,THREE});
+function tarjeta(t){const c=$('#cap');let best=null;const D=P.dur;P.voz.forEach((x,n)=>{const Ls=x.txt.split('|');let q=0;const ini=Ls.map(l=>{const i=q;q+=l.replace(/\*/g,'').split(' ').length;return i});const bl=x.bl||[Ls.length],sig=P.voz[n+1];let k=0;for(let b=0;b<bl.length;b++){const a=x.w[ini[k]],fin=k+bl[b]<Ls.length?x.w[ini[k+bl[b]]]-.03:sig?Math.min(sig.w[0]-.03,x.t+x.d+.5):D;if(t>=a-.06&&t<fin)best={x,n,Ls:Ls.slice(k,k+bl[b]),i0:ini[k],a:a-.06};k+=bl[b]}});
+ const emp=t>D-.36;if(t<.3||emp){const x=P.voz[0];const n=(x.bl||[9])[0];best={x,n:0,Ls:x.txt.split('|').slice(0,n),i0:0,a:emp?D-.36:-9,todo:1}}
+ if(!best||(!emp&&R.sinCartel&&R.sinCartel(t))){c.style.display='none';return}c.style.display='block';let i=best.i0;const todo=best.todo;const key=best.x.id+best.i0;
+ if(c.dataset.k!==key){c.dataset.k=key;let on=false;c.innerHTML=best.Ls.map(l=>l.split(' ').map(w0=>{const ab=/^[¿¡]?\*/.test(w0),ce=/\*[?!.,:]*$/.test(w0)&&!(ab&&w0.replace(/[^*]/g,'').length===1);if(ab)on=true;const s=w0.replace(/\*/g,'');const o=`<span data-i=${i++}>${on?'<b>'+s+'</b>':s}</span>`;if(ce)on=false;return o}).join(' ')).join('<br>')}
+ for(const s of c.querySelectorAll('span')){const W=best.x.w[+s.dataset.i],k=todo||(best.n===0&&t<1.2)?1:cl((t-W+.05)/.12);const b=s.querySelector('b');if(b)b.style.backgroundSize=`${out(k)*100}% 46%`;s.style.transform=k>0&&k<1?`translateY(${-Math.sin(k*Math.PI)*9}px)`:'none'}
+ const k=out((t-best.a)/.22),r=((best.i0+best.n)%2?1:-1)*1.4,z=Math.min(1,940/c.offsetWidth);c.style.top=(R.capY?R.capY(t):400)+'px';c.style.transform=`translate(-50%,-50%) rotate(${r*(2.2-1.2*k)}deg) scale(${z*(.9+.1*k)})`;c.style.opacity=cl((t-best.a)/.06)}
+window.draw=t=>{const D=P.dur;let i=R.fondos.findLastIndex(f=>t>=f[0]);if(i<0)i=0;const f=R.fondos[i],p=R.fondos[i-1]||f,q=i?out((t-f[0])/.5):1;$('#fondo').style.background=p[1][0];$('#ga1 i').style.background=p[1][1];$('#fondo2').style.background=f[1][0];$('#ga2 i').style.background=f[1][1];$('#fondo2').style.clipPath=`circle(${q*1300}px at 540px 1000px)`;
+ const bo=Math.floor(t*6)%3;for(const g of['#ga1 i','#ga2 i'])$(g).style.webkitMaskPosition=`${-t*26}px ${bo*900-t*18}px`;
+ R.escena(t);E.pinta();if(R.extra)R.extra(t);
+ // cierre: la caja de comentario se escribe sola
+ const u=P.voz.at(-1),c=$('#com'),a=u.t-.02,b=D-.42;if(t>a&&t<b){const k=out((t-a)/.35),t0=u.w[1]-.05,n=Math.floor(cl((t-t0)/.5)*R.palabra.length),h=cl((t-t0-.6)/.16);c.style.cssText=`display:block;top:${R.comY||590}px;transform:translateY(${(1-k)*80}px) rotate(-1deg);opacity:${cl((t-a)/.1)*cl((b-t)/.1)}`;c.firstChild.innerHTML=(R.palabra.slice(0,n)||'<i style="opacity:.4;font-style:normal;font-weight:400">Comentá…</i>')+(t%1<.5||n<R.palabra.length?'<u style="text-decoration:none;font-weight:400">|</u>':'');c.lastChild.style.transform=`scale(${1-.1*Math.sin(h*Math.PI)})`}else c.style.display='none';
+ tarjeta(t)};
+await Promise.all([document.fonts.load('600 90px Bit','¿Á'),document.fonts.load('700 50px Ram','a'),document.fonts.load('400 50px Ram','a')]);await new Promise(r=>{const i=new Image;i.onload=i.onerror=r;i.src='garabatos.webp'});
+window.P=P;window.marcas=()=>R.marcas||[];window.listo=P.dur;
+</script>

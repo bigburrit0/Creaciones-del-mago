@@ -1,0 +1,186 @@
+{
+ "reel": "pasos",
+ "voz": [
+  {
+   "id": "a1",
+   "t": 0.05,
+   "d": 2.25,
+   "txt": "¿*Qué estadio* es?|Adiviná en *8 pasos*",
+   "di": "¿Qué estadio es? Adiviná en ocho pasos.",
+   "bl": null,
+   "voz": false,
+   "w": [
+    0.05,
+    0.363,
+    0.856,
+    1.109,
+    1.602,
+    1.794,
+    1.927
+   ]
+  },
+  {
+   "id": "a2",
+   "t": 2.65,
+   "d": 0.93,
+   "txt": "La *base*",
+   "di": "Uno: la base.",
+   "bl": null,
+   "voz": false,
+   "w": [
+    2.65,
+    3.004
+   ]
+  },
+  {
+   "id": "a3",
+   "t": 3.72,
+   "d": 1.42,
+   "txt": "Los *bloques*|blancos",
+   "di": "Dos: los bloques blancos.",
+   "bl": null,
+   "voz": false,
+   "w": [
+    3.72,
+    4.01,
+    4.575
+   ]
+  },
+  {
+   "id": "a4",
+   "t": 5.28,
+   "d": 1.823,
+   "txt": "Bajan las|*tribunas celestes*",
+   "di": "Tres: bajan las tribunas celestes.",
+   "bl": null,
+   "voz": false,
+   "w": [
+    5.28,
+    5.673,
+    5.938,
+    6.521
+   ]
+  },
+  {
+   "id": "a5",
+   "t": 7.243,
+   "d": 2.829,
+   "txt": "La *cancha*|Pista: *1930*",
+   "di": "Cuatro: la cancha. Pista: mil novecientos treinta.",
+   "bl": [
+    1,
+    1
+   ],
+   "voz": false,
+   "w": [
+    7.243,
+    7.64,
+    8.533,
+    9.427
+   ]
+  },
+  {
+   "id": "a6",
+   "t": 10.212,
+   "d": 1.905,
+   "txt": "Las *líneas*|y las *plateas*",
+   "di": "Cinco: las líneas y las plateas.",
+   "bl": null,
+   "voz": false,
+   "w": [
+    10.212,
+    10.52,
+    11.048,
+    11.209,
+    11.517
+   ]
+  },
+  {
+   "id": "a7",
+   "t": 12.258,
+   "d": 0.989,
+   "txt": "El *techo*",
+   "di": "Seis: el techo.",
+   "bl": null,
+   "voz": false,
+   "w": [
+    12.258,
+    12.594
+   ]
+  },
+  {
+   "id": "a8",
+   "t": 13.386,
+   "d": 2.035,
+   "txt": "La *torre*|¿Ya lo sacaste?",
+   "di": "Siete: la torre. ¿Ya lo sacaste?",
+   "bl": [
+    1,
+    1
+   ],
+   "voz": false,
+   "w": [
+    13.386,
+    13.637,
+    14.122,
+    14.451,
+    14.701
+   ]
+  },
+  {
+   "id": "a9",
+   "t": 15.621,
+   "d": 1.217,
+   "txt": "Y las *luces*",
+   "di": "Y ocho: las luces.",
+   "bl": null,
+   "voz": false,
+   "w": [
+    15.621,
+    15.834,
+    16.239
+   ]
+  },
+  {
+   "id": "a10",
+   "t": 17.288,
+   "d": 2.507,
+   "txt": "¡Es *el Centenario*!|La maqueta|la *diseñé yo*",
+   "di": "¡Es el Centenario! La maqueta la diseñé yo.",
+   "bl": [
+    1,
+    2
+   ],
+   "voz": false,
+   "w": [
+    17.288,
+    17.524,
+    17.704,
+    18.39,
+    18.57,
+    19.03,
+    19.21,
+    19.615
+   ]
+  },
+  {
+   "id": "a11",
+   "t": 19.995,
+   "d": 2.279,
+   "txt": "Comentá *CENTENARIO*|y te paso el precio",
+   "di": "Comentá centenario, y te paso el precio.",
+   "bl": null,
+   "voz": false,
+   "w": [
+    19.995,
+    20.457,
+    21.089,
+    21.213,
+    21.394,
+    21.687,
+    21.867
+   ]
+  }
+ ],
+ "dur": 23.77
+}

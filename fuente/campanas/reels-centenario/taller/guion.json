@@ -1,0 +1,31 @@
+{
+ "tribuna": {"nombre": "¿A qué tribuna vas vos?", "mirada": "El hincha", "voz": [
+  {"id":"h1","di":"¿A qué tribuna del Centenario vas vos?","txt":"¿A qué tribuna|del Centenario|*vas vos*?"},
+  {"id":"h2","di":"Mirá bien: es una maqueta.","txt":"Mirá bien:|es *una maqueta*"},
+  {"id":"h3","di":"Acá tenés la Olímpica, con la Torre de los Homenajes.","txt":"La *Olímpica*|con la Torre de|los Homenajes","bl":[1,2]},
+  {"id":"h4","di":"La América, con su techo.","txt":"La *América*|con su techo"},
+  {"id":"h5","di":"La Colombes, por el oro del veinticuatro. La Ámsterdam, por el del veintiocho.","txt":"La *Colombes*|por el oro de *1924*|La *Ámsterdam*|por el de *1928*","bl":[2,2]},
+  {"id":"h6","di":"¿Y los cuadros blancos? Son bloques que asoman desde abajo.","txt":"¿Y los|*cuadros blancos*?|Son *bloques* que|asoman desde abajo","bl":[2,2]},
+  {"id":"h7","di":"La maqueta la diseñé yo, acá en Montevideo.","txt":"La maqueta|la *diseñé yo*|acá en Montevideo"},
+  {"id":"h8","di":"Comentá tu tribuna, y te paso el precio.","txt":"Comentá *tu tribuna*|y te paso el precio"}]},
+ "pasos": {"nombre": "¿Qué estadio es?", "mirada": "El que mira cómo se arma", "voz": [
+  {"id":"a1","di":"¿Qué estadio es? Adiviná en ocho pasos.","txt":"¿*Qué estadio* es?|Adiviná en *8 pasos*"},
+  {"id":"a2","di":"Uno: la base.","txt":"La *base*"},
+  {"id":"a3","di":"Dos: los bloques blancos.","txt":"Los *bloques*|blancos"},
+  {"id":"a4","di":"Tres: bajan las tribunas celestes.","txt":"Bajan las|*tribunas celestes*"},
+  {"id":"a5","di":"Cuatro: la cancha. Pista: mil novecientos treinta.","txt":"La *cancha*|Pista: *1930*","bl":[1,1]},
+  {"id":"a6","di":"Cinco: las líneas y las plateas.","txt":"Las *líneas*|y las *plateas*"},
+  {"id":"a7","di":"Seis: el techo.","txt":"El *techo*"},
+  {"id":"a8","di":"Siete: la torre. ¿Ya lo sacaste?","txt":"La *torre*|¿Ya lo sacaste?","bl":[1,1]},
+  {"id":"a9","di":"Y ocho: las luces.","txt":"Y las *luces*"},
+  {"id":"a10","di":"¡Es el Centenario! La maqueta la diseñé yo.","txt":"¡Es *el Centenario*!|La maqueta|la *diseñé yo*","bl":[1,2]},
+  {"id":"a11","di":"Comentá centenario, y te paso el precio.","txt":"Comentá *CENTENARIO*|y te paso el precio"}]},
+ "obreros": {"nombre": "Mil obreros y una impresora", "mirada": "El taller contra la historia", "voz": [
+  {"id":"c1","di":"Más de mil obreros levantaron el Centenario.","txt":"*Más de mil obreros*|levantaron el Centenario"},
+  {"id":"c2","di":"Para esta maqueta somos dos: una impresora y yo.","txt":"Para esta maqueta|*somos dos*:|una *impresora* y *yo*","bl":[2,1]},
+  {"id":"c3","di":"Unas veinte horas, en seis tandas.","txt":"Unas *20 horas*|en *6 tandas*"},
+  {"id":"c4","di":"Cinco colores, en piezas separadas.","txt":"*5 colores*|en piezas separadas"},
+  {"id":"c5","di":"La torre de verdad mide cien metros. La de la maqueta se une en dos mitades.","txt":"La torre de verdad|mide *100 metros*|La de la maqueta|se une en *2 mitades*","bl":[2,2]},
+  {"id":"c6","di":"Y en la base, el año en que se inauguró: mil novecientos treinta.","txt":"Y en la base, el año|en que se inauguró|*1930*","bl":[2,1]},
+  {"id":"c7","di":"Comentá torre, y te paso el precio.","txt":"Comentá *TORRE*|y te paso el precio"}]}
+}

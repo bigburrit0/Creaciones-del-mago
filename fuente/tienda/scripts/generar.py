@@ -125,7 +125,7 @@ def generate(ORIGINAL):
     PIXEL = dict(re.findall(r'<a class="shelf-tab" href="#estante-(.*?)"[^>]*>(<svg.*?</svg>)', ORIGINAL))
     PIXEL['figuras'] = PIXEL['gamer']
     PIXEL['deportes'] = PIXEL['hobbies']
-    for asset in [SRC/'tienda.js', SRC/'buscador.js', SRC/'tienda.css', SRC/'movimiento.js', SRC/'movimiento.css', SRC/'idea.css', SRC/'idea.js', SRC/'escena.js', SRC/'ficha.js', SRC/'ficha.css', SRC/'cabezal.js', SRC/'cabezal.css']:
+    for asset in [SRC/'tienda.js', SRC/'buscador.js', SRC/'tienda.css', SRC/'movimiento.js', SRC/'movimiento.css', SRC/'idea.css', SRC/'idea.js', SRC/'escena.js', SRC/'ficha.js', SRC/'ficha.css', SRC/'teatro.js', SRC/'teatro.css', SRC/'cabezal.js', SRC/'cabezal.css']:
         shutil.copy2(asset,DEST/asset.name)
     for key in [None,'todos',*FAMILIES.keys()]:
         render(key)

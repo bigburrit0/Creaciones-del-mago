@@ -188,11 +188,21 @@ def hero_img(meta):
         return f"/assets/guias/{g}", True
     return f"/assets/p/{meta['foto']}.webp", False
 
+def scene(meta):
+    """Teatro de papel de la tarjeta (tools/teatro.py). Sin sus capas, la ilustración queda quieta."""
+    img, _ = hero_img(meta)
+    key = os.path.splitext(os.path.basename(img))[0]
+    ready = all(os.path.exists(os.path.join(REPO, "assets", "teatro", key + end)) for end in (".webp", "-fondo.webp", "-capas.webp"))
+    if ready: return f'<span class="teatro" data-teatro><img src="/assets/teatro/{key}.webp" width="1040" height="396" alt="" loading="lazy"></span>'
+    return f'<span class="teatro"><img src="{img}" width="600" height="600" alt="" loading="lazy"></span>'
+
 def business():
     return {"@type": ["LocalBusiness", "ProfessionalService"], "@id": SITE + "#negocio", "name": "Creaciones del Mago",
             "url": SITE, "telephone": PHONE_INTL, "sameAs": [IG_URL], "image": SITE + "assets/px/og.png",
             "address": {"@type": "PostalAddress", "addressLocality": "Montevideo", "addressCountry": "UY"},
             "areaServed": [{"@type": "City", "name": "Montevideo"}, {"@type": "Country", "name": "Uruguay"}]}
+
+SCENES = '<script src="/teatro.js" defer></script>\n'
 
 def shell(*, title, description, canonical, og_image, body, jsonld, theme=""):
     data = json.dumps({"@context": "https://schema.org", "@graph": jsonld}, ensure_ascii=False, indent=1)
@@ -219,8 +229,9 @@ def shell(*, title, description, canonical, og_image, body, jsonld, theme=""):
 <link rel="preload" href="/fonts/Bitcount-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/cabezal.css">
 <link rel="stylesheet" href="/guias/guia.css">
+<link rel="stylesheet" href="/teatro.css">
 <script src="/cabezal.js" defer></script>
-<script type="application/ld+json">
+{"" if canonical != SITE + "guias/" else SCENES}<script type="application/ld+json">
 {data}
 </script>
 </head>
@@ -314,9 +325,11 @@ GRUPOS = {
     "Cómo pedir": ("Cómo pedir", "Materiales"),
     "Ajedrez y juegos": ("Ajedrez", "Juegos"),
     "Repuestos y auto": ("Repuestos", "Auto", "Para coleccionistas"),
-    "Casa, escritorio y mate": ("Casa", "Escritorio", "Mate", "Plantas", "Mascotas"),
+    "Casa y escritorio": ("Casa", "Escritorio"),
+    "Mate, plantas y mascotas": ("Mate", "Plantas", "Mascotas"),
     "Aeromodelismo": ("Aeromodelismo",),
     "Empresas, eventos y proyectos": ("Empresas", "Eventos", "Educación", "Electrónica"),
+    "Música y deportes": ("Música", "Deportes"),
     "Más ideas": (),
 }
 
@@ -327,17 +340,17 @@ def index_page(guides):
     for g in guides:
         name = next((n for n, tags in GRUPOS.items() if g.get("etiqueta", "Guía") in tags), "Más ideas")
         groups[name].append(g)
-    blocks = []
+    blocks, links = [], []
     for name, found in groups.items():
         if not found: continue
-        g = found[0]
-        img, _ = hero_img(g)
-        lead = (f'<li class="gcard{" gcard--" + g["tema"] if g.get("tema") else ""}"><a href="/guias/{g["slug"]}/">'
-                f'<img src="{img}" width="600" height="600" alt="" loading="lazy">'
-                f'<b>{e(g["titulo"])}</b><span class="gcard__lead">{e(g["bajada"])}</span>'
-                f'<span class="gcard__go">Leer la guía {icon_svg("right")}</span></a></li>')
-        rest = ''.join(f'<li class="gline"><a href="/guias/{o["slug"]}/"><b>{e(o["titulo"])}</b><span class="sr">{e(o["bajada"])}</span></a></li>' for o in found[1:])
-        blocks.append(f'<section class="ggroup"><h2>{name}</h2><ul class="gset">{lead}{rest}</ul></section>')
+        cards = "".join(
+            f'<li class="gcard" style="--i:{k}"><a href="/guias/{g["slug"]}/">{scene(g)}<span class="gtext">'
+            f'<span class="label">{e(g.get("etiqueta", "Guía"))}</span><b>{e(g["titulo"])}</b>'
+            f'<span class="gcard__lead">{e(g["bajada"])}</span>'
+            f'<span class="gcard__go">Leer la guía {icon_svg("right")}</span></span></a></li>' for k, g in enumerate(found))
+        key = re.sub(r"[^a-z]+", "-", name.lower().translate(str.maketrans("áéíóú", "aeiou")))
+        links.append(f'<a href="#{key}">{name}</a>')
+        blocks.append(f'<section class="ggroup" id="{key}"><h2>{name}</h2><ul class="mazo">{cards}</ul></section>')
     body = f"""<main class="guide">
   <div class="hero hero--index">
     <div class="wrap">
@@ -353,6 +366,7 @@ def index_page(guides):
       <input id="buscar-guia" type="search" placeholder="Ej. lámparas, llaveros o medidas" aria-controls="lista-guias">
       <span role="status"></span>
     </div>
+    <nav class="temas" aria-label="Temas">{''.join(links)}<button type="button" class="pausa" hidden>Pausar animaciones</button></nav>
     <div id="lista-guias">{''.join(blocks)}</div>
   </div>
 </main>"""
@@ -361,7 +375,7 @@ def index_page(guides):
   const bar = document.querySelector('.finder');
   const field = bar.querySelector('input');
   const normalize = value => value.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g, '');
-  const items = Array.from(document.querySelectorAll('.gcard, .gline'), el => [el, normalize(el.textContent)]);
+  const items = Array.from(document.querySelectorAll('.gcard'), el => [el, normalize(el.textContent)]);
   function filter() {
     const terms = normalize(field.value.trim()).split(/\\s+/);
     let count = 0;
@@ -370,6 +384,7 @@ def index_page(guides):
       if (!el.hidden) count++;
     }
     document.querySelectorAll('.ggroup').forEach(g => g.hidden = !g.querySelector('li:not([hidden])'));
+    document.dispatchEvent(new Event('mazo'));
     bar.querySelector('[role=status]').textContent = count ? count + (count === 1 ? ' guía' : ' guías') : 'Probá con otra palabra.';
   }
   bar.hidden = false;

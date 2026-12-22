@@ -182,18 +182,10 @@ details p { margin-top: 8px; }
   .hero h1, .gcard b, .paper h2 { hyphens: auto; overflow-wrap: anywhere; }
 }
 
-/* Índice por temas: una guía destacada y el resto en lista. */
+/* Índice por temas. Las tarjetas están en tienda/src/teatro.css. */
 .ggroup { padding-top: 44px; }
 .ggroup:last-child { padding-bottom: 80px; }
 .ggroup h2 { font-size: var(--t-h2); line-height: 1.12; margin-bottom: 18px; }
-.gset { list-style: none; padding: 0; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 32px; align-items: start; }
-.gset .gcard { grid-row: span 9; }
-.gset .gcard:only-child { grid-column: 1; }
 .gcard b { word-spacing: .14em; letter-spacing: -.03em; }
-.gline { border-top: 2px solid #4a3d68; }
-.gline a { display: flex; min-height: 56px; align-items: center; padding: 10px 4px; text-decoration: none; }
-.gline a:hover { color: var(--accent); }
-.gline b { font-weight: 700; line-height: 1.3; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 [hidden] { display: none !important; }
-@media (max-width: 760px) { .gset { grid-template-columns: minmax(0, 1fr); } .gset .gcard { margin-bottom: 14px; grid-row: auto; } }

@@ -56,7 +56,8 @@ def closing(base, family, contact, icons):
 def guide_card(slug):
     page = (WEB/'guias'/slug/'index.html').read_text(encoding='utf8')
     pick = lambda pattern: re.search(pattern, page, re.S)[1]
-    return (f'<li class="gcard"><a href="/guias/{slug}/"><img src="{pick(r'og:image" content="https://creacionesdelmago.com([^"]+)')}" width="600" height="600" alt="" loading="lazy">'
+    key = pick(r'og:image" content="https://creacionesdelmago.com/assets/guias/([^".]+)')
+    return (f'<li class="gcard"><a href="/guias/{slug}/"><span class="teatro" data-teatro><img src="/assets/teatro/{key}.webp" width="1040" height="396" alt="" loading="lazy"></span>'
             f'<b>{pick(r"<h1>(.*?)</h1>")}</b><span class="gcard__lead">{pick(r'hero__lead">(.*?)</p>')}</span><span class="gcard__go">Leer la guía →</span></a></li>')
 
 

@@ -36,7 +36,7 @@ window.mago = (() => {
     const ctx = canvas.getContext("2d");
     let frame, over = false;
     canvas.stop = () => { over = true; cancelAnimationFrame(frame); canvas.remove(); };
-    ctx.fillStyle = "#ebe1d0";
+    ctx.fillStyle = "#f0eef3";
     ctx.fillRect(0, 0, 32, 32);
     photo.append(canvas);
     Promise.race([sprite(id), wait(260).then(() => null)]).catch(() => null).then(img => {
@@ -130,7 +130,9 @@ window.mago = (() => {
       const tx = end.left + end.width/2, ty = end.top + end.height/2;
       const list = [];
       for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
-        const k = (y*n + x)*4, r = data[k], g = data[k+1], b = data[k+2];
+        const k = (y*n + x)*4;
+        if (data[k+3] < 70) continue; // el fondo no viaja, solo la pieza
+        const r = data[k], g = data[k+1], b = data[k+2];
         const tint = f => `rgb(${Math.min(255,r*f)|0},${Math.min(255,g*f)|0},${Math.min(255,b*f)|0})`;
         list.push({x:left + (x+.5)*cell, y:top + (y+.5)*cell, wait:y*16 + scatter[y*n+x]*90,
           bow:(x - n/2)*13, lift:50 + scatter[(y*n+x)*2 % 250]*90, a:tint(1), l:tint(1.3), d:tint(.62)});

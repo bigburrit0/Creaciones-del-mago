@@ -113,10 +113,11 @@
   const inOrder = id => order.find(entry => entry.id === id);
 
   const preview = $("[data-msg]");
-  const emptyMessage = preview.textContent;
+  // El mostrador con el mensaje a la vista está solo en la portada.
+  const emptyMessage = preview?.textContent;
   const hint = $("[data-say]");
   const copy = $("[data-copy]");
-  copy.onclick = async () => {
+  if (copy) copy.onclick = async () => {
     try {
       await navigator.clipboard.writeText(copy.dataset.copy);
       copy.textContent = "Número copiado";
@@ -132,7 +133,7 @@
   if (pause) pause.onclick = () => {
     pause.textContent = $(".lab").classList.toggle("still") ? "Reanudar animación" : "Pausar animación";
   };
-  if ("IntersectionObserver" in window && animate()) {
+  if ($(".temple-art") && "IntersectionObserver" in window && animate()) {
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) {
         entry.target.classList.add("printing");
@@ -145,6 +146,7 @@
     const lines = order.map(o => "- " + o.qty + " × " + byId.get(o.id).line);
     $("#whatsapp").href = whatsapp(["Hola, me gustaría cotizar estas piezas en 3D.", ...lines,
       note.value.trim(), "¿Me pasás precio y para cuándo estarían?"].filter(Boolean).join("\n"));
+    if (!preview) return;
     preview.textContent = lines.length ? new URL($("#whatsapp").href).searchParams.get("text") : emptyMessage;
     $("[data-wa-order]").href = whatsapp(preview.textContent);
   }
@@ -170,8 +172,8 @@
       $("#add").textContent = on ? "Quitar del pedido" : "Agregar al pedido";
       $(".check-order").hidden = !count;
     }
-    hint.textContent = count ? hint.dataset.full : hint.dataset.empty;
-    $(".dialog__inv").replaceChildren(...order.map(o => {
+    if (hint) hint.textContent = count ? hint.dataset.full : hint.dataset.empty;
+    $(".dialog__inv")?.replaceChildren(...order.map(o => {
       const button = document.createElement("button");
       const img = new Image();
       img.alt = "Quitar " + o.n + " del pedido";
@@ -190,7 +192,11 @@
     const rows = $("#rows");
     $(".order-info").hidden = !order.length;
     if (!order.length) {
-      rows.innerHTML = "<p>Tu pedido está vacío. Elegí «Lo quiero» en las piezas que te gusten.</p>";
+      rows.innerHTML = '<div class="chest"><svg viewBox="0 0 16 12" aria-hidden="true" shape-rendering="crispEdges">' +
+        '<path fill="#211535" d="M2 0h12v1h1v4h1v7H0V5h1V1h1z"/><path fill="#8a4b2b" d="M2 1h12v3H2z"/><path fill="#0c0619" d="M1 5h14v2H1z"/>' +
+        '<path fill="#b5673a" d="M1 7h14v4H1z"/><path fill="#ffbb48" d="M3 1h1v3H3zM12 1h1v3h-1zM3 7h1v4H3zM12 7h1v4h-1zM7 6h2v3H7z"/></svg>' +
+        '<p>El cofre está vacío. Tocá «Lo quiero» en las piezas que te gusten.</p><div>' +
+        ["ajedrez","autos","clickers"].map(f => '<a href="'+base+'catalogo/'+f+'/">'+names[f]+'</a>').join("") + '</div></div>';
       return;
     }
     rows.replaceChildren(...order.map(o => {
@@ -333,14 +339,15 @@
     $(".notice").classList.remove("show");
     active = product;
     $("#quick-name").textContent = product.name;
-    const designer = product.id==="garaje"?"garaje":product.family==="ajedrez"&&product.id!=="domino"?"ajedrez":
+    const build = [...config.elements.juego.options].some(o=>o.value===product.id);
+    const designer = build ? "" : product.id==="garaje"?"garaje":product.family==="ajedrez"&&product.id!=="domino"?"ajedrez":
       product.name.toLowerCase().includes("llavero")?"llavero":"";
     $("#design-link").hidden = !designer;
     if(designer) $("#design-link").href=base+"talleres/"+designer+"/";
     $("#section-name").textContent = names[product.family];
     $("#description").textContent = product.desc;
-    $("#photo-type").textContent = product.mine ? "Pieza impresa en el taller" : "Imagen de referencia del modelo";
-    $("#build").hidden = ![...config.elements.juego.options].some(o=>o.value===product.id);
+    $("#photo-type").textContent = (product.mine ? "Impresa por mí." : "Imagen de referencia del modelo.") + " Le cambié el fondo a la foto; la pieza es la misma.";
+    $("#build").hidden = !build;
     $("#build").dataset.chess = product.id;
     $(".browse").hidden = results.length < 2 || !results.includes(product);
     showPhoto(0, dir);
@@ -403,13 +410,16 @@
     item.className = "item";
     item.id = "pieza-"+p.id;
     item.dataset.id = p.id;
-    item.innerHTML = '<a class="open"><div class="photo"><img width="600" height="600" loading="lazy"><span class="count"></span></div><h3></h3></a><p></p><button class="pick"></button>';
+    item.innerHTML = '<a class="open"><div class="photo"><img width="600" height="600" loading="lazy"><span class="seal"></span><span class="count"></span></div><h3></h3></a><p></p><button class="pick"></button>';
     $("a",item).href = base+"catalogo/"+p.family+"/#pieza-"+p.id;
     const img = $("img",item);
     img.src = base+"assets/p/"+p.id+".webp";
     img.srcset = base+"mini/"+p.id+".webp 320w, "+img.src+" 600w";
     img.sizes = "(max-width:700px) 46vw, 32vw";
     img.alt = p.name;
+    const seal = $(".seal",item);
+    seal.classList.toggle("own", p.mine);
+    seal.textContent = p.mine ? "Impresa por mí" : "Imagen de referencia";
     const count = $(".count",item);
     count.textContent = p.gallery.length+" fotos";
     count.hidden = p.gallery.length<2;
@@ -440,7 +450,7 @@
     $('#found-tool').hidden=!match;
     if(match){
       const link=$('#found-tool a');link.href=base+'talleres/'+match[0]+'/';
-      link.textContent=match[1]+' →';
+      link.textContent=match[1];
     }
     results = buscarProductos(products, query, family);
     if (shelf) results = results.filter(p=>p.group===shelf);
@@ -479,7 +489,7 @@
     if (!related.hidden) {
       const link = document.createElement("a");
       link.href = base+"catalogo/"+family+"/";
-      link.textContent = "Ver la colección de " + names[family].toLowerCase() + " →";
+      link.textContent = "Ver la colección de " + names[family].toLowerCase();
       related.replaceChildren(link);
     }
     $("#lucky").disabled = !count;
@@ -505,7 +515,6 @@
       $(".catalog-title h1").textContent = family === initialFamily ? originalTitle :
         (names[family] || "Catálogo de impresión 3D");
       $(".catalog-title + p").hidden = family !== initialFamily;
-      $(".family-more").hidden = family !== initialFamily;
     }
     resetLimit();
   }

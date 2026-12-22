@@ -4,6 +4,7 @@ from pathlib import Path
 import shutil, json, re, base64
 
 SRC=Path(__file__).resolve().parents[1]/'src'
+from cabezal import bar
 SITE='https://creacionesdelmago.com/'
 TOOLS=[]
 def add(slug,title,short,description,guide,src,helptext,action,fields):
@@ -119,14 +120,12 @@ def build(dest,icons):
         <link rel="canonical" href="{url}"><meta property="og:title" content="{title}">
         <meta property="og:description" content="{t["desc"]}"><meta property="og:url" content="{url}">
         <script type="application/ld+json">{ld}</script>
-        <link rel="icon" href="../../assets/px/favicon.png"><link rel="stylesheet" href="../../tienda.css">
+        <link rel="icon" href="../../assets/px/favicon.png"><link rel="stylesheet" href="../../cabezal.css"><link rel="stylesheet" href="../../tienda.css">
         <link rel="stylesheet" href="../../estudio.css"><link rel="stylesheet" href="../../movimiento.css">
         <script>addEventListener("pagereveal",e=>{{let q;try{{q=sessionStorage.getItem("quiet")==="1"}}catch{{}}if(q&&e.viewTransition)e.viewTransition.skipTransition()}})</script>{data([t])}
-        <script defer src="../../{t["src"]}.js"></script><script defer src="../../estudio.js"></script></head>'''
+        <script defer src="../../{t["src"]}.js"></script><script defer src="../../cabezal.js"></script><script defer src="../../estudio.js"></script></head>'''
         html=header+f'''<body class="studio" data-tool="{k}">
-        <header class="bar"><div class="wrap topline">
-        <a class="brand" href="../../index.html"><img src="../../assets/px/glifo-oro.png" width="36" height="40" alt="">Creaciones del Mago</a>
-        <a href="../../index.html#talleres" class="all-tools">{icons["LEFT"]} Talleres</a></div></header>
+        {bar("../../","talleres")}
         <main class="wrap">
         <div class="studio-head"><h1>{t["title"]}</h1><p>{t["desc"]}</p></div>
         <div class="desk">

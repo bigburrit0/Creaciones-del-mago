@@ -17,6 +17,7 @@ sys.path.insert(0, HERE)
 from catalog import SHELVES, icon_svg
 sys.path.insert(0,os.path.join(FUENTE,'tienda','scripts'))
 from talleres import TOOLS, GUIDES
+from cabezal import bar
 
 SITE = "https://creacionesdelmago.com/"
 WA_NUM = "59892104419"
@@ -204,7 +205,7 @@ def shell(*, title, description, canonical, og_image, body, jsonld, theme=""):
 <meta name="description" content="{e(description)}">
 <link rel="canonical" href="{canonical}">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#1F1A3D">
+<meta name="theme-color" content="#180F30">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="es_UY">
 <meta property="og:site_name" content="Creaciones del Mago">
@@ -215,19 +216,16 @@ def shell(*, title, description, canonical, og_image, body, jsonld, theme=""):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/assets/px/favicon.png">
 <link rel="apple-touch-icon" href="/assets/px/apple-touch-icon.png">
-<link rel="preload" href="/fonts/MagoPixel-Bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/fonts/Bitcount-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/cabezal.css">
 <link rel="stylesheet" href="/guias/guia.css">
+<script src="/cabezal.js" defer></script>
 <script type="application/ld+json">
 {data}
 </script>
 </head>
 <body class="{theme}">
-<header class="top">
-  <a class="top__mark" href="/"><img class="pix" src="/assets/px/glifo-linea.png" width="52" height="56" alt=""><span>Creaciones del Mago</span></a>
-  <a class="top__link top__link--lamp" href="/lampara/" aria-label="Taller de lámparas: diseñá la tuya">{icon_svg("lampara")}<span>Lámparas</span></a>
-  <a class="top__link top__link--next" href="/guias/">{icon_svg("libro")}<span>Guías</span></a>
-  <a class="btn btn--sm" href="{e(wa("Hola, vi las guías y te quiero consultar algo."))}">{WA_ICON}<span>Escribime</span></a>
-</header>
+{bar("/", "guias")}
 {body}
 <footer class="foot">
   <p><b>Creaciones del Mago</b> · Impresión y diseño 3D en Montevideo, Uruguay.</p>
@@ -310,17 +308,36 @@ def guide_page(meta, others):
     return shell(title=meta.get("title_tag", meta["titulo"]) + " | Creaciones del Mago", description=meta["descripcion"],
                  canonical=url, og_image=SITE.rstrip("/") + img, body=body, jsonld=ld)
 
+# Temas del índice. Una etiqueta nueva que no esté acá cae en «Más ideas».
+GRUPOS = {
+    "Regalos y Navidad": ("Navidad 2026", "Regalos"),
+    "Cómo pedir": ("Cómo pedir", "Materiales"),
+    "Ajedrez y juegos": ("Ajedrez", "Juegos"),
+    "Repuestos y auto": ("Repuestos", "Auto", "Para coleccionistas"),
+    "Casa, escritorio y mate": ("Casa", "Escritorio", "Mate", "Plantas", "Mascotas"),
+    "Aeromodelismo": ("Aeromodelismo",),
+    "Empresas, eventos y proyectos": ("Empresas", "Eventos", "Educación", "Electrónica"),
+    "Más ideas": (),
+}
+
 def index_page(guides):
     guides = sorted(guides, key=lambda g: g["publicada"], reverse=True)
     crumb_html, crumb_ld = crumbs([("Inicio", "/"), ("Guías", None)])
-    cards = []
+    groups = {name: [] for name in GRUPOS}
     for g in guides:
+        name = next((n for n, tags in GRUPOS.items() if g.get("etiqueta", "Guía") in tags), "Más ideas")
+        groups[name].append(g)
+    blocks = []
+    for name, found in groups.items():
+        if not found: continue
+        g = found[0]
         img, _ = hero_img(g)
-        cards.append(f'<li class="gcard{" gcard--" + g["tema"] if g.get("tema") else ""}"><a href="/guias/{g["slug"]}/">'
-                     f'<img src="{img}" width="600" height="600" alt="" loading="lazy">'
-                     f'<span class="label">{e(g.get("etiqueta", "Guía"))}</span>'
-                     f'<b>{e(g["titulo"])}</b><span class="gcard__lead">{e(g["bajada"])}</span>'
-                     f'<span class="gcard__go">Leer la guía {icon_svg("right")}</span></a></li>')
+        lead = (f'<li class="gcard{" gcard--" + g["tema"] if g.get("tema") else ""}"><a href="/guias/{g["slug"]}/">'
+                f'<img src="{img}" width="600" height="600" alt="" loading="lazy">'
+                f'<b>{e(g["titulo"])}</b><span class="gcard__lead">{e(g["bajada"])}</span>'
+                f'<span class="gcard__go">Leer la guía {icon_svg("right")}</span></a></li>')
+        rest = ''.join(f'<li class="gline"><a href="/guias/{o["slug"]}/"><b>{e(o["titulo"])}</b><span class="sr">{e(o["bajada"])}</span></a></li>' for o in found[1:])
+        blocks.append(f'<section class="ggroup"><h2>{name}</h2><ul class="gset">{lead}{rest}</ul></section>')
     body = f"""<main class="guide">
   <div class="hero hero--index">
     <div class="wrap">
@@ -336,7 +353,7 @@ def index_page(guides):
       <input id="buscar-guia" type="search" placeholder="Ej. lámparas, llaveros o medidas" aria-controls="lista-guias">
       <span role="status"></span>
     </div>
-    <ul id="lista-guias" class="gcards">{''.join(cards)}</ul>
+    <div id="lista-guias">{''.join(blocks)}</div>
   </div>
 </main>"""
     body += """<script>
@@ -344,7 +361,7 @@ def index_page(guides):
   const bar = document.querySelector('.finder');
   const field = bar.querySelector('input');
   const normalize = value => value.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g, '');
-  const items = Array.from(document.querySelectorAll('.gcard'), el => [el, normalize(el.textContent)]);
+  const items = Array.from(document.querySelectorAll('.gcard, .gline'), el => [el, normalize(el.textContent)]);
   function filter() {
     const terms = normalize(field.value.trim()).split(/\\s+/);
     let count = 0;
@@ -352,6 +369,7 @@ def index_page(guides):
       el.hidden = !terms.every(term => text.includes(term));
       if (!el.hidden) count++;
     }
+    document.querySelectorAll('.ggroup').forEach(g => g.hidden = !g.querySelector('li:not([hidden])'));
     bar.querySelector('[role=status]').textContent = count ? count + (count === 1 ? ' guía' : ' guías') : 'Probá con otra palabra.';
   }
   bar.hidden = false;
@@ -422,7 +440,7 @@ def main():
     for g in guides:
         d = os.path.join(OUT_DIR, g["slug"]); os.makedirs(d, exist_ok=True)
         page = guide_page(g, [o for o in guides if o is not g])
-        page = re.sub(r"(?m)^[ \t]+$", "", page)
+        page = re.sub(r"(?m)^[ \t]+$", "", page).replace(' →', ' ' + icon_svg('right'))
         open(os.path.join(d, "index.html"), "w", encoding="utf-8", newline="\n").write(page)
     open(os.path.join(OUT_DIR, "index.html"), "w", encoding="utf-8", newline="\n").write(index_page(guides))
     write_sitemap(guides, max(g["actualizada"] for g in guides))

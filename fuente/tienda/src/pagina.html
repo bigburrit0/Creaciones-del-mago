@@ -8,6 +8,7 @@
 {{META}}
 <link rel="icon" href="{{ROOT}}assets/px/favicon.png">
 
+<link rel="stylesheet" href="{{ROOT}}cabezal.css">
 <link rel="stylesheet" href="{{ROOT}}tienda.css">
 <link rel="stylesheet" href="{{ROOT}}patrimonio.css">
 <link rel="stylesheet" href="{{ROOT}}estudio.css">
@@ -19,23 +20,7 @@
 </head>
 <body data-root="{{ROOT}}" data-family="{{FAMILY}}">
 <a class="skip" href="#catalogo">Ir al catálogo</a>
-<header class="bar">
-  <div class="wrap topline">
-    <a href="{{ROOT}}index.html" class="brand"><img src="{{ROOT}}assets/px/glifo-oro.png" width="36" height="40" alt="">Creaciones del Mago</a>
-    <nav aria-label="Principal" id="nav">
-      <a href="{{HOME}}#talleres" class="to-tools">Talleres</a>
-      <a href="#catalogo">Catálogo</a>
-      <a href="{{HOME}}#lamparas">Lámparas</a>
-      <a href="#a-medida">A medida</a>
-      <a href="#preguntas">Cómo pedir</a>
-      {{BOOK}}
-    </nav>
-    <div class="tools">
-      <button class="order js-only" aria-haspopup="dialog">{{BAG}}<span>Mi pedido</span><b>0</b></button>
-      <button class="burger js-only" aria-label="Menú" aria-controls="nav" aria-expanded="false">{{MENU}}</button>
-    </div>
-  </div>
-</header>
+{{BAR}}
 <main>
 {{HERO}}
 {{TALLERES}}
@@ -56,7 +41,7 @@
       <span role="status" aria-live="polite" id="status"></span>
       <button id="reset" class="text-link" hidden>Limpiar filtros</button>
     </div>
-    <div id="found-tool" hidden><a class="btn dark"></a></div>
+    <div id="found-tool" hidden><a class="btn primary"></a></div>
     <div id="lamp-result" hidden>
       <img width="90" height="90" src="{{ROOT}}luna-on.png" alt="">
       <div><h3>Lámparas impresas en 3D</h3>
@@ -67,13 +52,12 @@
     <div class="products">{{PRODUCTS}}</div>
     <div class="empty" hidden>
       <p>¿Tenés una foto o una idea? También diseño piezas a medida.</p>
-      <a class="btn dark" href="{{ROOT}}services/index.html">Pedir una pieza a medida {{RIGHT}}</a>
+      <a class="btn primary" href="{{ROOT}}services/index.html">Pedir una pieza a medida {{RIGHT}}</a>
     </div>
     <div class="more">
       <button id="next" class="btn outline js-only" hidden></button>
       {{CATALOG_LINK}}
     </div>
-    <div class="family-more">{{GUIDE}}</div>
     <nav class="related" aria-label="Ver la colección seleccionada" hidden></nav>
   </div>
 </section>
@@ -81,7 +65,7 @@
 </main>
 <footer><div class="wrap">
   <a class="brand" href="{{ROOT}}index.html"><img src="{{ROOT}}assets/px/glifo-oro.png" width="32" height="35" alt="">Creaciones del Mago</a>
-  <span>© 2026 · Montevideo, Uruguay</span><a href="#guias">Guías</a><a href="#mostrador">Contacto</a><a href="https://www.instagram.com/creacionesdelmago/" target="_blank" rel="noopener">Instagram {{EXTERNAL}}</a>
+  <span>© 2026 · Montevideo, Uruguay</span><a href="{{ROOT}}guias/">Guías</a><a href="https://www.instagram.com/creacionesdelmago/" target="_blank" rel="noopener">Instagram {{EXTERNAL}}</a>
   <a href="{{CUSTOM}}" target="_blank" rel="noopener">092 104 419 {{CHAT}}</a>
 </div></footer>
 <dialog id="quick" aria-labelledby="quick-name">
@@ -100,10 +84,10 @@
       <small id="section-name"></small>
       <h2 id="quick-name"></h2>
       <p id="description"></p>
-      <a id="design-link" hidden class="text-link">Personalizar en el taller →</a>
+      <a id="design-link" hidden class="text-link">Personalizar en el taller {{RIGHT}}</a>
       <p id="photo-type"></p>
       <button id="build" class="text-link" data-chess="">Elegí colores y tablero {{RIGHT}}</button>
-      <button id="add" class="btn dark"></button>
+      <button id="add" class="btn primary"></button>
       <button class="check-order text-link">Ver mi pedido</button>
       <div class="browse"><button id="previous-product">{{LEFT}}Anterior</button><button id="next-product">Siguiente{{RIGHT}}</button></div>
     </div>
@@ -124,7 +108,7 @@
 <dialog id="chess" aria-labelledby="chess-head">
   <button class="close" aria-label="Cerrar configurador">{{CLOSE}}</button>
   <h2 id="chess-head">Armá tu ajedrez</h2>
-  <a class="text-link" href="{{ROOT}}talleres/ajedrez/index.html">Probar tamaños en el tablero →</a>
+  <a class="text-link" href="{{ROOT}}talleres/ajedrez/index.html">Probar tamaños en el tablero {{RIGHT}}</a>
   <form>
     <label>Juego<select name="juego">{{CHESS}}</select></label>
     <div class="colors">

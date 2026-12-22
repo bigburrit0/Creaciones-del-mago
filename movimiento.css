@@ -34,7 +34,7 @@
 .armado {position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}
 
 /* Cartel de prismas para pasar fotos. */
-.prismas {position:absolute;inset:0;display:flex;perspective:1100px;pointer-events:none;overflow:hidden;background:#ece3d5}
+.prismas {position:absolute;inset:0;display:flex;perspective:1100px;pointer-events:none;overflow:hidden;background:var(--photo)}
 .prismas i {position:relative;flex:1;transform-style:preserve-3d}
 .prismas span {position:absolute;inset:0 -1px 0 0;overflow:hidden;backface-visibility:hidden}
 .prismas img {position:absolute;top:0;max-width:none;object-fit:contain;aspect-ratio:auto}

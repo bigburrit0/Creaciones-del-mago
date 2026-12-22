@@ -8,7 +8,12 @@ mild sharpen. Nothing is added or removed from the object.
 If an edited version of a source photo exists in fuente/fotos/ia/ (same base name,
 .png, .jpg or .webp, same framing as the original), it is used instead and the
 touch-up is skipped. That is where the AI-edited photos go (see IMAGENES-ANTIGRAVITY.md).
-Gallery photos (flag "g") only get the big webp, not the 32px version."""
+Gallery photos (flag "g") only get the big webp, not the 32px version.
+
+The crop goes to fuente/fotos/originales/. If the photo has a mask in fuente/fotos/mascaras/,
+run fondo.py afterwards: it puts the piece on the shared light background and writes assets/p.
+If the framing changed, the mask has to be redone too. A photo without a mask is copied to
+assets/p as it is, so a new product still shows up."""
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -19,6 +24,8 @@ ImageFile.LOAD_TRUNCATED_IMAGES = True
 # assets/ next to fuente/ (the repo) unless the build folder has its own copy
 BASE = os.path.join(HERE, '..') if os.path.isdir(os.path.join(HERE, '..', 'assets')) else os.path.join(HERE, '..', '..')
 OUT = os.path.join(BASE, 'assets', 'p')
+ORIG = os.path.join(HERE, '..', 'fotos', 'originales')
+MASK = os.path.join(HERE, '..', 'fotos', 'mascaras')
 IA = os.path.join(HERE, '..', 'fotos', 'ia')
 
 def crop(im, ar, fx, fy, zoom):
@@ -64,7 +71,13 @@ def sharpen(im):
     return im.filter(ImageFilter.UnsharpMask(radius=1.1, percent=55, threshold=3))
 
 ids = sys.argv[1:] or [k for k in PHOTOS if os.path.exists(PHOTOS[k][0]) or ai_version(PHOTOS[k][0])]
-os.makedirs(OUT, exist_ok=True)
+os.makedirs(OUT, exist_ok=True); os.makedirs(ORIG, exist_ok=True)
+
+def guardar(im, k, q):
+    dirs = [ORIG] if os.path.exists(os.path.join(MASK, k + '.webp')) else [ORIG, OUT]
+    for d in dirs: im.save(os.path.join(d, k + '.webp'), 'WEBP', quality=q, method=6)
+    if len(dirs) == 1: print(k, '-> falta correr fondo.py')
+
 for k in ids:
     src, fx, fy, zoom = PHOTOS[k][:4]
     flags = PHOTOS[k][4] if len(PHOTOS[k]) > 4 else ''
@@ -72,14 +85,14 @@ for k in ids:
     im = ImageOps.exif_transpose(Image.open(ai or src)).convert('RGB')
     if k.startswith('job-'):
         c = crop(im, 4 / 5, fx, fy, zoom).resize((720, 900), Image.LANCZOS)
-        c.save(os.path.join(OUT, k + '.webp'), 'WEBP', quality=78, method=6)
+        guardar(c, k, 78)
         continue
     c = crop(im, 1, fx, fy, zoom)
     if 'm' in flags and not ai: c = touch_up(c)
     big = c.resize((600, 600), Image.LANCZOS)
     if 'm' in flags and not ai: big = sharpen(big)
-    big.save(os.path.join(OUT, k + '.webp'), 'WEBP', quality=76, method=6)
-    if 'g' not in flags:
+    guardar(big, k, 76)
+    if 'g' not in flags and not os.path.exists(os.path.join(MASK, k + '.webp')):
         c.resize((32, 32), Image.BOX).quantize(colors=24).convert('RGB').save(os.path.join(OUT, k + '-px.png'), optimize=True)
     print(k, '(IA)' if ai else '')
 print('ok', len(ids))

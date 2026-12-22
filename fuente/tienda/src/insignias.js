@@ -53,7 +53,7 @@ window.insignias=function(canvas,id,s,angle){
    c.lineWidth=3;c.strokeStyle='#fff4d688';c.beginPath();c.roundRect(L+13,-82,w-26,164,44);c.stroke();
    c.strokeStyle='#28143c88';c.lineWidth=8;c.beginPath();c.arc(L+41,0,24,0,tau);c.stroke();c.restore();
    // Letras corpóreas con bisel claro y sombra de contacto.
-   const face=s.fuente==='Píxel'?'Mago':'Inter',word=s.nombre.trim()||'...';
+   const face=s.fuente==='Píxel'?'Bitcount':'Rambla',word=s.nombre.trim()||'...';
    c.save();c.translate(5,-3);c.textAlign='center';c.textBaseline='middle';
    c.font='700 132px '+face;c.lineJoin='round';
    const scale=Math.min(.94,(w-168)/Math.max(1,c.measureText(word).width));
@@ -106,7 +106,7 @@ window.insignias=function(canvas,id,s,angle){
      if(s.emblema==='Corona')polygon([[-30,-16],[-12,0],[0,-25],[13,0],[30,-16],[23,17],[-23,17]],brown);
      if(s.emblema==='Rayo')polygon([[3,-25],[-18,4],[-2,4],[-5,22],[19,-7],[4,-7],[13,-25]],brown);
      c.restore();letters(String(j+1),87,116,brown,'Mago');c.translate(0,66);
-     letters(s.nombre||'…',26,167,'#392335','Inter');c.restore()
+     letters(s.nombre||'…',26,167,'#392335','Rambla');c.restore()
    }
  }else{
    c.scale(sx,.96);c.rotate(.025*dx);

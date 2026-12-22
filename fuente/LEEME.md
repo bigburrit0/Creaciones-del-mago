@@ -5,7 +5,10 @@ Acá está lo que arma `index.html`. No hace falta para que la web funcione: Git
 - `src/index.tpl.html`, `src/page.css`, `src/page.js`: la plantilla, los estilos y la interacción.
 - `tools/catalog.py`: las categorías, los textos de cada producto y las fotos extra de la galería (`FOTOS`). Para cambiar un texto o agregar un producto, se edita acá. (`tools/shelves.py` es una copia vieja que ya no se usa.)
 - `tools/build.py`: junta todo en un solo `index.html`. Desde la raíz del repo: `python3 -I fuente/tools/build.py` (escribe el `index.html` de la raíz). Si la carpeta `fuente/` tiene su propio `assets/`, lo escribe ahí.
-- `tools/photos.py` e `imgs.py`: recortan las fotos a cuadrado (600 px) y hacen la versión pixelada de 32 px. Las fotos de celular (marca "m") se retocan solas; si hay una versión editada con IA en `fotos/ia/`, se usa esa. `python3 -I fuente/tools/imgs.py medieval vikingos` rehace solo esas.
+- `tools/photos.py` e `imgs.py`: recortan las fotos a cuadrado (600 px) y las dejan en `fotos/originales/`. Después va `fondo.py`. Las fotos de celular (marca "m") se retocan solas; si hay una versión editada con IA en `fotos/ia/`, se usa esa. `python3 -I fuente/tools/imgs.py medieval vikingos` rehace solo esas.
+- `tools/fondo.py`: pone todas las piezas sobre el mismo fondo claro (`#f0eef3`), con la misma escala y la misma sombra. Lee la foto de `fotos/originales/` y su recorte de `fotos/mascaras/` (blanco = pieza, negro = fondo) y escribe `assets/p/` y `mini/`. No redibuja la pieza. Necesita numpy, scipy, pillow y pymatting. Una foto nueva sin recorte sale con su fondo de siempre hasta que se le haga uno. `infinito` llena todo el cuadro y no tiene fondo para cambiar.
+- `tienda/scripts/cabezal.py`, `tienda/src/cabezal.css` y `cabezal.js`: el encabezado que comparten la tienda, los talleres, las guías y las lámparas. En `lampara/index.html` hay una copia: si cambia el menú, actualizarla ahí.
+- Letras: Bitcount Prop Single (títulos) y Rambla (texto), las dos con licencia OFL (`fonts/OFL-*.txt`).
 - `fotos/vendidos/`: los originales de las fotos propias de vendidos. `fotos/IMAGENES-ANTIGRAVITY.md`: qué le toca a la IA y con qué reglas.
 - `INVESTIGACION-CATALOGO-LITE.md`: la investigación del catálogo lite (v10) y qué se hizo.
 - `COPY-RULES.md`: las reglas de texto. `BRIEF.md`: las decisiones de diseño.

@@ -102,7 +102,8 @@ una máscara del producto: se pega el producto original encima del fondo nuevo.
 
 Aceptadas (en `fotos/ia/`): ascensor, caballo dragón, casita, comedero élfico, contador, medieval
 (negro y dorado y el detalle), minimalista, gatos, repisa, vikingo (tablero 1). Las que cambiaron el
-fondo dicen "(fondo retocado)" en la galería.
+fondo lo decían en la galería. Desde el 22/12/2026 todas las fotos llevan el mismo fondo (`fuente/tools/fondo.py`)
+y la ficha lo aclara una sola vez: "Le cambié el fondo a la foto; la pieza es la misma."
 
 Rechazadas (cambiaban el producto), siguen con el retoque automático:
 - `minecraft-ajedrez-piezas.jpg`: las piezas negras quedaron derretidas.

@@ -442,12 +442,14 @@ export class StudioScene {
   frame(p, sd, { force = false } = {}) {
     const top = this.view.bed ? PRINTER.bed.z : (p.mount === 'base' ? p.baseHeight + sd.H : PENDANT_Y + sd.H);
     const width = this.view.bed ? PRINTER.bed.x * 2 + 70 : Math.max(sd.outerMax * 2, (this.part?.footprintR || 0) * 2);
-    const target = new THREE.Vector3(0, top * 0.5, 0);
+    // en pantallas angostas los botones ocupan arriba: la pieza baja para que se lea la medida
+    const angosta = window.innerWidth < 900;
+    const target = new THREE.Vector3(0, top * (angosta ? 0.6 : 0.5), 0);
     const tanV = Math.tan((this.camera.fov * Math.PI) / 360);
     const tanH = tanV * Math.max(0.3, this.camera.aspect || 1);
     // entra a lo alto y a lo ancho (en celular la pantalla es angosta)
     const fit = Math.max((Math.max(top, width * 0.9) * 0.5) / tanV, (width * 0.55) / tanH);
-    const dist = fit * (this.view.bed ? 1.25 : 1.75);
+    const dist = fit * (this.view.bed ? 1.25 : angosta ? 2.1 : 1.75);
     if (force || !this.userMoved) {
       const dir = this.camera.position.clone().sub(this.controls.target).normalize();
       if (dir.lengthSq() < 0.5) dir.set(0.6, 0.38, 0.7).normalize();

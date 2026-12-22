@@ -5,7 +5,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT.parents[1]
 HOME = ''
-INDEX = (WEB/'guias/index.html').read_text(encoding='utf8')
 SITE = 'https://creacionesdelmago.com/'
 
 
@@ -32,7 +31,7 @@ def guides(dest):
         j = next(j for j in range(i+1,len(original)) if original[j].startswith(stop))
         return '\n'.join(original[i:j])
     rules = [
-        fragment(':root {','html {').replace('"Mago Pixel"','Mago'),
+        fragment(':root {','html {'),
         fragment('.custom {','/* ---'), fragment('.how {','/* ---'),
         fragment('.counter h2', '.temple--home {'), fragment('.lab {','/* ---'),
         fragment('.edge::before','/* ---'),
@@ -46,20 +45,29 @@ def section(key):
     return HOME[i:HOME.index('</section>',i)+10]
 
 
-def book(base):
-    return local(re.search(r'<a class="guias-btn".*?</a>',HOME,re.S)[0],base)
+def closing(base, family, contact, icons):
+    """Cierre corto de las categorías: lo demás ya está en la portada."""
+    guide = f'<a href="{base}{family["guide"].removeprefix(SITE)}">Leer la guía de {family["title"].lower()}</a>' if family and family['guide'] else f'<a href="{base}guias/">Ver las guías</a>'
+    return f'''<section class="close-out" id="a-medida"><div class="wrap"><div><h2>¿No está lo que buscás?</h2>
+    <p>Mandame una foto, un archivo o las medidas. Te digo si se puede imprimir, cuánto sale y para cuándo.</p></div>
+    <div><div><a class="btn primary" href="{contact}" target="_blank" rel="noopener">{icons["CHAT"]}Contame tu idea</a>{guide}</div></div></div></section>'''
+
+
+def guide_card(slug):
+    page = (WEB/'guias'/slug/'index.html').read_text(encoding='utf8')
+    pick = lambda pattern: re.search(pattern, page, re.S)[1]
+    return (f'<li class="gcard"><a href="/guias/{slug}/"><img src="{pick(r'og:image" content="https://creacionesdelmago.com([^"]+)')}" width="600" height="600" alt="" loading="lazy">'
+            f'<b>{pick(r"<h1>(.*?)</h1>")}</b><span class="gcard__lead">{pick(r'hero__lead">(.*?)</p>')}</span><span class="gcard__go">Leer la guía →</span></a></li>')
 
 
 def restored(base, home):
-    cards = re.findall(r'<li class="gcard[^"]*">.*?</li>',INDEX,re.S)
-    assert len(cards)>=34
-    selected = ''.join(next(c for c in cards if '/guias/'+key+'/' in c)
-                       for key in ['lamparas-impresas-en-3d','medidas-de-un-ajedrez','exhibidores-para-autitos-1-64'])
+    total = len(list((WEB/'guias').glob('*/index.html')))
+    selected = ''.join(guide_card(key) for key in ['lamparas-impresas-en-3d','medidas-de-un-ajedrez','exhibidores-para-autitos-1-64'])
     reading = f"""<section class="reading" id="guias"><div class="sc-wrap">
     <div class="reading-title"><h2>Guías del taller</h2>
-    <a href="guias/" class="btn">Ver las {len(cards)} guías →</a></div>
+    <a href="guias/" class="btn">Ver las {total} guías →</a></div>
     <ul class="gcards">{selected}</ul></div></section>"""
-    lab = section('lamparas').replace('id="lamparas"', 'id="taller-lamparas"')
+    lab = section('lamparas').replace('<!--SHAPES-->', shapes()).replace('id="lamparas"', 'id="taller-lamparas"')
     lab = lab.replace('</figure>', '</figure><button type="button" class="js-only pause-lab">Pausar animación</button>')
     custom = section('a-medida')
     i = custom.index('</a>', custom.index('class="btn"'))+4
@@ -74,6 +82,22 @@ def restored(base, home):
     counter = counter.replace('class="copy-btn"', 'class="copy-btn js-only"')
     html = (lab if home else '')+custom+reading+section('preguntas')+counter
     return '<div class="heritage">'+local(html,base)+'</div>'
+
+
+def shapes():
+    """Las ocho siluetas del taller de lámparas, dibujadas en pixeles con sus propios perfiles."""
+    source = (WEB/'fuente/lampara/src/config/presets.js').read_text(encoding='utf8')
+    out = []
+    for name, points in re.findall(r"name: '([^']+)',\s+smooth: \w+,\s+pts: (\[.*?\]|null)", source):
+        pts = [float(x) for x in points.strip('[]').split(',')] if points != 'null' else [.55, .8, .5, .95, .62, .86, .4]
+        d = ''
+        for y in range(16):
+            k = (15-y)/15*(len(pts)-1); i = min(int(k), len(pts)-2)
+            w = max(1, round(8*(pts[i]+(pts[i+1]-pts[i])*(k-i))))
+            d += f'M{8-w} {y}h{2*w}v1h-{2*w}z'
+        out.append(f'<li><svg viewBox="0 0 16 18" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="{d}M4 17h8v1h-8z"/></svg>{name}</li>')
+    assert len(out) == 8
+    return ''.join(out)
 
 
 def shelves(products, current):

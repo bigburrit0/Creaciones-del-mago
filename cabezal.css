@@ -1,0 +1,30 @@
+/* El mismo cabezal en la tienda, los talleres, las guías y las lámparas. */
+.bar {--bar-h:76px;--bar-pad:max(4vw,(100vw - 1560px)/2);position:sticky;top:0;z-index:10;background:#180f30;color:#faf5e9;
+  border-bottom:3px solid #0c0619;font:700 17px/1.2 Rambla,"Trebuchet MS",sans-serif;view-transition-name:barra}
+.bar *,.bar *::before {box-sizing:border-box}
+.bar a,.bar button {color:inherit;text-decoration:none;font:inherit;background:none;cursor:pointer}
+.bar svg {width:24px;height:24px;flex:none;vertical-align:middle}
+.bar .topline {width:auto;max-width:none;margin:0;padding:0 var(--bar-pad);min-height:var(--bar-h);display:flex;align-items:center;justify-content:space-between;gap:20px}
+.bar .brand {display:flex;align-items:center;gap:12px;white-space:nowrap;font:600 clamp(22px,1.85vw,29px)/1 Bitcount,monospace;letter-spacing:-.03em;word-spacing:.14em}
+.bar .brand img {display:block;width:36px;height:auto;image-rendering:pixelated}
+.bar nav {display:flex;align-items:center;gap:clamp(14px,1.9vw,34px)}
+.bar nav a {padding:12px 0;display:inline-flex;align-items:center;gap:8px}
+.bar nav a[aria-current] {color:#ffbb48}
+.bar .tools {display:flex;align-items:center;gap:12px}
+.bar .order {display:flex;align-items:center;gap:10px;border:2px solid #faf5e9;padding:7px 12px;min-height:44px}
+.bar .order b {position:relative;overflow:hidden;display:grid;place-items:center;min-width:24px;height:24px;padding-inline:5px;background:#ffbb48;color:#180f30;font:600 20px/1 Bitcount,monospace}
+.bar .burger {display:none;border:0;padding:0;width:44px;height:44px;place-items:center}
+.bar :focus-visible {outline:3px solid #9675ff;outline-offset:3px}
+@media(hover:hover){.bar nav a:hover{color:#ffbb48}.bar .order:hover{background:#41305b}}
+@media(max-width:1120px){.bar .order span{display:none}.bar nav{font-size:16px;gap:14px}.bar .brand{font-size:21px}}
+@media(max-width:900px){
+  .bar {--bar-h:64px}
+  html.ready .bar .burger {display:grid}
+  html.ready .bar nav {display:none}
+  html.ready .bar nav.expanded {display:flex;flex-direction:column;align-items:stretch;gap:0;position:absolute;top:100%;left:0;right:0;
+    background:#180f30;border-bottom:3px solid #0c0619;padding:8px var(--bar-pad) 18px;font-size:19px}
+  html:not(.ready) .bar .topline {flex-wrap:wrap;padding-block:12px;gap:6px 20px}
+  html:not(.ready) .bar nav {flex-wrap:wrap}
+}
+@media(max-width:480px){.bar .topline{gap:8px}.bar .brand{font-size:19px;gap:8px}.bar .brand img{width:30px}.bar .tools{gap:2px}.bar .order{border:0;padding:6px;gap:5px}}
+@media(max-width:345px){.bar .brand{font-size:16px}}

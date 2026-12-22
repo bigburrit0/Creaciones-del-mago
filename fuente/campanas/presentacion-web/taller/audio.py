@@ -37,8 +37,8 @@ for i in range(4):fx('tap',P['voz'][-1]['w'][1]-.05+i*.1,.12,1+.08*i)
 for n in json.dumps(O.get('extra',[])) and O.get('extra',[]):fx(n[1],n[0],n[2],*(n[3:4]))
 vo=np.zeros(S.n)
 for v in P['voz']:
-    w=wave.open('voz/%s.wav'%v['id']);x=np.frombuffer(w.readframes(w.getnframes()),'<i2')/32768;x=resample_poly(x,2,1);x=hp(x,75);x=x+.35*bp(x,2600,6500)+.18*bp(x,140,260)   # cuerpo y nitidez
-    e=np.sqrt(np.convolve(x**2,np.ones(960)/960,'same'))+1e-4;g=np.minimum(1,(.13/e)**.45);g=np.convolve(g,np.ones(1200)/1200,'same');x=x*g;x=x/np.sqrt((x[abs(x)>.02]**2).mean())*.15;x=reverb(x,.28,.05)
+    w=wave.open('voz/%s.wav'%v['id']);x=np.frombuffer(w.readframes(w.getnframes()),'<i2')/32768;x=resample_poly(x,2,1);x=hp(x,75);x=x+.12*bp(x,2600,6500)   # cuerpo y nitidez
+    e=np.sqrt(np.convolve(x**2,np.ones(960)/960,'same'))+1e-4;g=np.minimum(1,(.13/e)**.45);g=np.convolve(g,np.ones(1200)/1200,'same');x=x*g;x=x/np.sqrt((x[abs(x)>.02]**2).mean())*.15;x=reverb(x,.28,.03)
     i=int(v['t']*SR);q=min(len(x),S.n-i);vo[i:i+q]+=x[:q]
 act=np.zeros(S.n,bool)
 for a,c,_ in S.voices:act[int(a*SR):int(c*SR)]=True

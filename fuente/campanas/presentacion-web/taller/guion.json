@@ -57,8 +57,8 @@
   },
   {
    "id": "a02",
-   "di": "Es una pieza de verdad, salió de mi impresora.",
-   "txt": "Es una pieza|*de verdad*|Salió de|*mi impresora*"
+   "di": "Es una pieza de verdad. ¡La imprimí yo!",
+   "txt": "Es una pieza|*de verdad*|La *imprimí yo*"
   },
   {
    "id": "a08",

@@ -1,0 +1,250 @@
+{
+ "js": "v2.js",
+ "gancho0": 1,
+ "inicio": 0.05,
+ "cola": 1.35,
+ "orden": [
+  [
+   "a01",
+   0
+  ],
+  [
+   "a02",
+   0.3
+  ],
+  [
+   "v03",
+   0.2
+  ],
+  [
+   "v04",
+   0.12
+  ],
+  [
+   "v05",
+   0.08
+  ],
+  [
+   "v06",
+   0.08
+  ],
+  [
+   "v07",
+   0.12
+  ],
+  [
+   "a08",
+   0.12
+  ],
+  [
+   "v09",
+   0.14
+  ],
+  [
+   "v10",
+   0.14
+  ]
+ ],
+ "bloques": {
+  "a02": [
+   2,
+   2
+  ],
+  "v04": [
+   1,
+   1,
+   1
+  ],
+  "v06": [
+   1,
+   2
+  ],
+  "v07": [
+   2,
+   1,
+   1
+  ],
+  "v09": [
+   1,
+   2
+  ]
+ },
+ "audio": {
+  "bpm": 112,
+  "bajo": 20
+ },
+ "voz": [
+  {
+   "id": "a01",
+   "t": 0.05,
+   "d": 1.848,
+   "txt": "Mirá qué pasa|si *movés esto*",
+   "di": "¡Mirá qué pasa si movés esto!",
+   "w": [
+    0.065,
+    0.348,
+    0.669,
+    0.952,
+    1.126,
+    1.464
+   ]
+  },
+  {
+   "id": "a02",
+   "t": 2.198,
+   "d": 2.389,
+   "txt": "Es una pieza|*de verdad*|Salió de|*mi impresora*",
+   "di": "Es una pieza de verdad, salió de mi impresora.",
+   "w": [
+    2.214,
+    2.362,
+    2.556,
+    2.843,
+    2.991,
+    3.482,
+    3.769,
+    3.917,
+    4.065
+   ]
+  },
+  {
+   "id": "v03",
+   "t": 4.787,
+   "d": 1.541,
+   "txt": "Esto pasa en|*mi página*",
+   "di": "Esto pasa en mi página.",
+   "w": [
+    4.802,
+    5.12,
+    5.438,
+    5.633,
+    5.828
+   ]
+  },
+  {
+   "id": "v04",
+   "t": 6.448,
+   "d": 3.268,
+   "txt": "Son *92 piezas*|Tocás una|y *sale del papel*",
+   "di": "Son noventa y dos piezas. Tocás una, ¡y sale del papel!",
+   "w": [
+    6.466,
+    6.748,
+    6.962,
+    7.544,
+    8.193,
+    8.474,
+    8.622,
+    8.97,
+    9.252
+   ]
+  },
+  {
+   "id": "v05",
+   "t": 9.796,
+   "d": 1.657,
+   "txt": "La girás *con el dedo*",
+   "di": "La girás con el dedo, así.",
+   "w": [
+    9.814,
+    10.047,
+    10.498,
+    10.804,
+    11.037
+   ]
+  },
+  {
+   "id": "v06",
+   "t": 11.533,
+   "d": 2.822,
+   "txt": "¿*Te gusta*?|El mensaje de WhatsApp|*se escribe solo*",
+   "di": "¿Te gusta? El mensaje de WhatsApp se escribe solo.",
+   "w": [
+    11.549,
+    11.764,
+    12.133,
+    12.297,
+    12.717,
+    12.881,
+    13.462,
+    13.626,
+    14.046
+   ]
+  },
+  {
+   "id": "v07",
+   "t": 14.475,
+   "d": 3.788,
+   "txt": "También podés|diseñar *tu lámpara*|Cambiás *la forma*|y *la prendés*",
+   "di": "También podés diseñar tu lámpara. Cambiás la forma, ¡y la prendés!",
+   "w": [
+    14.491,
+    14.898,
+    15.206,
+    15.729,
+    15.888,
+    16.55,
+    16.957,
+    17.233,
+    17.541,
+    17.651,
+    17.81
+   ]
+  },
+  {
+   "id": "a08",
+   "t": 18.384,
+   "d": 2.215,
+   "txt": "Las guías se abren|*como un libro de papel*",
+   "di": "Las guías se abren como un libro de papel.",
+   "w": [
+    18.399,
+    18.606,
+    18.912,
+    19.069,
+    19.375,
+    19.631,
+    19.789,
+    20.094,
+    20.252
+   ]
+  },
+  {
+   "id": "v09",
+   "t": 20.738,
+   "d": 3.008,
+   "txt": "¿Y si querés *otra cosa*?|Mandame *una foto*|o *un dibujo*",
+   "di": "¿Y si querés otra cosa? Mandame una foto, o un dibujo.",
+   "w": [
+    20.753,
+    20.901,
+    21.05,
+    21.383,
+    21.625,
+    22.103,
+    22.484,
+    22.776,
+    23.017,
+    23.119,
+    23.267
+   ]
+  },
+  {
+   "id": "v10",
+   "t": 23.886,
+   "d": 1.914,
+   "txt": "Comentá *MAGO*|y te paso el link",
+   "di": "Comentá mago, y te paso el link.",
+   "w": [
+    23.902,
+    24.344,
+    24.624,
+    24.743,
+    24.915,
+    25.294,
+    25.466
+   ]
+  }
+ ],
+ "dur": 27.15
+}

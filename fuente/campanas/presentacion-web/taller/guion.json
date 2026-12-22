@@ -1,0 +1,69 @@
+{
+ "voz": [
+  {
+   "id": "v01",
+   "di": "¡Mirá lo que pasa si movés esta barrita!",
+   "txt": "Mirá qué pasa|si *movés esto*"
+  },
+  {
+   "id": "v02",
+   "di": "El dibujo se para… ¡y es una pieza que imprimí yo!",
+   "txt": "El dibujo *se para*|y es una pieza *que imprimí yo*"
+  },
+  {
+   "id": "v03",
+   "di": "Esto pasa en mi página.",
+   "txt": "Esto pasa en|*mi página*"
+  },
+  {
+   "id": "v04",
+   "di": "Son noventa y dos piezas. Tocás una, ¡y sale del papel!",
+   "txt": "Son *92 piezas*|Tocás una|y *sale del papel*"
+  },
+  {
+   "id": "v05",
+   "di": "La girás con el dedo, así.",
+   "txt": "La girás *con el dedo*"
+  },
+  {
+   "id": "v06",
+   "di": "¿Te gusta? El mensaje de WhatsApp se escribe solo.",
+   "txt": "¿*Te gusta*?|El mensaje de WhatsApp|*se escribe solo*"
+  },
+  {
+   "id": "v07",
+   "di": "También podés diseñar tu lámpara. Cambiás la forma, ¡y la prendés!",
+   "txt": "También podés|diseñar *tu lámpara*|Cambiás *la forma*|y *la prendés*"
+  },
+  {
+   "id": "v08",
+   "di": "Y las guías se abren como un libro de papel.",
+   "txt": "Y las guías se abren|*como un libro de papel*"
+  },
+  {
+   "id": "v09",
+   "di": "¿Y si querés otra cosa? Mandame una foto, o un dibujo.",
+   "txt": "¿Y si querés *otra cosa*?|Mandame *una foto*|o *un dibujo*"
+  },
+  {
+   "id": "v10",
+   "di": "Comentá mago, y te paso el link.",
+   "txt": "Comentá *MAGO*|y te paso el link"
+  },
+  {
+   "id": "a01",
+   "di": "¡Mirá qué pasa si movés esto!",
+   "txt": "Mirá qué pasa|si *movés esto*"
+  },
+  {
+   "id": "a02",
+   "di": "Es una pieza de verdad, salió de mi impresora.",
+   "txt": "Es una pieza|*de verdad*|Salió de|*mi impresora*"
+  },
+  {
+   "id": "a08",
+   "di": "Las guías se abren como un libro de papel.",
+   "txt": "Las guías se abren|*como un libro de papel*"
+  }
+ ]
+}

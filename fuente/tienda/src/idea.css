@@ -1,16 +1,22 @@
 /* Tarjeta «De tu imaginación a la vida real»: el dibujo se levanta de la hoja y se vuelve pieza. */
 .idea {background:var(--amber);color:var(--ink);padding:clamp(40px,4.4vw,76px) 0;border-bottom:var(--edge);overflow:clip}
-.idea .wrap {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:clamp(32px,6vw,110px);align-items:center}
+.idea .wrap {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:clamp(32px,6vw,110px);align-items:center}
 .idea h2 {font-size:clamp(35px,4.5vw,76px);line-height:1.02}
-.idea-copy > p {font-size:clamp(18px,1.45vw,23px);max-width:27em;margin:22px 0 0}
+.idea-copy > p {font-size:clamp(18px,1.45vw,23px);max-width:27em;margin:30px 0 0}
 .idea-copy small {display:block;font-size:16px;line-height:1.45;max-width:31em;margin-top:18px}
 .idea-what {border:0;padding:0;margin:26px 0 0;min-width:0;display:flex;flex-wrap:wrap;gap:8px}
 .idea-what legend {font-weight:700;padding:0;margin-bottom:9px}
 .idea-what label {position:relative;cursor:pointer}
 .idea-what input {position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.idea-what span {display:grid;place-items:center;min-height:44px;padding:6px 15px;border:2px solid var(--ink);font-weight:700;line-height:1.2;
-  transition:background-color 120ms,color 120ms}
-.idea-what :checked + span {background:var(--ink);color:var(--paper)}
+.idea-what span {position:relative;display:grid;place-items:center;min-height:46px;padding:6px 16px;border:2px solid var(--ink);background:var(--amber);
+  font-weight:700;line-height:1.2;overflow:hidden;transition:transform 260ms var(--ease-out),box-shadow 260ms var(--ease-out)}
+.idea-what b {position:relative}
+/* al elegir, el botón se pinta a crayón */
+.idea-what svg {position:absolute;inset:-4px;width:calc(100% + 8px);height:calc(100% + 8px);fill:none;stroke:#fffaf0;stroke-width:17;stroke-linejoin:round}
+.idea-what path {stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset 200ms var(--ease-out),opacity 60ms 160ms}
+.idea-what :checked + span {transform:translate(-2px,-2px) rotate(-1.2deg);box-shadow:4px 4px 0 var(--ink)}
+.idea-what :checked + span path {stroke-dashoffset:0;opacity:1;transition:stroke-dashoffset 620ms cubic-bezier(.45,.1,.35,1),opacity 0s}
+.idea-what label:active span {transform:scale(.95)}
 .idea-what :focus-visible + span {outline:3px solid #5b2fc4;outline-offset:3px}
 .idea-send {background:var(--plum);color:var(--paper);margin-top:24px;min-height:58px;padding-inline:26px;font-size:20px;box-shadow:5px 5px 0 #a8620c}
 .idea-send:active {box-shadow:2px 2px 0 #a8620c}
@@ -29,23 +35,47 @@
 .idea-note {font-size:16px;line-height:1.4;margin:6px 0 0;text-align:center}
 .idea-turn {font-weight:700}
 .idea-slide {display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;margin-top:12px;font-weight:700;line-height:1.15}
-.idea-slide input {appearance:none;width:100%;height:44px;margin:0;background:linear-gradient(var(--ink),var(--ink)) center/100% 6px no-repeat;cursor:grab;touch-action:pan-y}
+.idea-slide input {appearance:none;width:100%;height:44px;margin:0;background:linear-gradient(90deg,#e8348c var(--done,0%),var(--ink) 0) center/100% 8px no-repeat;cursor:grab;touch-action:pan-y}
 .idea-slide input:active {cursor:grabbing}
 .idea-slide input::-webkit-slider-thumb {appearance:none;width:28px;height:38px;background:var(--paper);border:3px solid var(--ink);border-radius:0;box-shadow:3px 3px 0 var(--ink)}
 .idea-slide input::-moz-range-thumb {width:22px;height:32px;background:var(--paper);border:3px solid var(--ink);border-radius:0;box-shadow:3px 3px 0 var(--ink)}
 .idea-slide input:focus-visible {outline:3px solid #5b2fc4;outline-offset:3px}
-.idea-picks {display:flex;gap:12px;margin-top:10px;justify-content:center}
-.idea-picks button {width:76px;height:76px;border:2px solid var(--ink);background:#fcf9f0;transition:transform 120ms var(--ease-out)}
-.idea-picks img {width:100%;height:100%;object-fit:cover}
-.idea-picks [aria-pressed=true] {outline:4px solid var(--ink)}
-.idea-picks button:focus-visible {outline:3px solid #5b2fc4;outline-offset:4px}
-.idea-picks button:active {transform:translate(2px,2px)}
+/* cada ejemplo hace en chico lo mismo que la escena: la hoja se acuesta y la pieza se para */
+.idea-picks {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin-top:14px}
+.idea-picks button {position:relative;aspect-ratio:1/1.12;border:0;background:none;padding:0;perspective:420px;perspective-origin:50% 0}
+.idea-picks img {position:absolute;left:10%;bottom:12%;width:80%;height:auto;aspect-ratio:1;transform-origin:50% 100%}
+.idea-picks .sheet {border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);transition:transform 420ms cubic-bezier(.3,1.3,.5,1)}
+.idea-picks .body {left:4%;width:92%;bottom:19%;transform:rotateX(-80deg) scale(.5);opacity:0;transition:transform 180ms ease-in,opacity 80ms 90ms}
+.idea-picks [aria-pressed=true] .sheet {transform:rotateX(63deg) scale(1.08)}
+.idea-picks [aria-pressed=true] .body {transform:none;opacity:1;
+  transition:transform 720ms 90ms linear(0,.32 12%,.86 26%,1.17 38%,1.2 43%,1.06 56%,.96 67%,.96 74%,1.01 88%,1),opacity 60ms 90ms}
+.idea-picks button::after {content:"";position:absolute;left:50%;bottom:0;width:0;height:5px;background:var(--ink);transition:width 260ms var(--ease-out),left 260ms var(--ease-out)}
+.idea-picks [aria-pressed=true]::after {width:56%;left:22%}
+@media(hover:hover){.idea-picks [aria-pressed=false]:hover .sheet{transform:rotateX(24deg) translateY(-5px)}.idea-what label:hover span{transform:translate(-1px,-2px)}}
+.idea-picks button:active .sheet {transform:scale(.92)}
+.idea-picks button:focus-visible {outline:3px solid #5b2fc4;outline-offset:2px}
+
+/* fondo: garabatos que tiemblan cuadro por cuadro; con la pieza terminada, se pintan de colores */
+.idea {position:relative;isolation:isolate}
+.idea-back {position:absolute;inset:0;z-index:-1;overflow:hidden;--w:clamp(360px,34vw,560px);
+  background:radial-gradient(circle at var(--cx,70%) var(--cy,50%),#ffd58a,transparent min(46vw,560px))}
+.idea-back i {position:absolute;inset:0}
+.idea-back i:first-child {background:#dd8d1c;opacity:.5;-webkit-mask:url(assets/idea/garabatos.webp) 0 var(--boil,0)/var(--w) auto;mask:url(assets/idea/garabatos.webp) 0 var(--boil,0)/var(--w) auto}
+.idea-back i:last-child {background:url(assets/idea/garabatos.webp) 0 var(--boil,0)/var(--w) auto;clip-path:circle(var(--burst,0px) at var(--cx,70%) var(--cy,50%))}
+.idea-real {position:relative;display:inline-block}
+.idea-real svg {position:absolute;left:0;bottom:-.24em;width:100%;height:.24em;fill:none;stroke:#e8348c;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.idea-real path {stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 900ms 250ms cubic-bezier(.5,0,.3,1)}
+.idea.wait .idea-real path {stroke-dashoffset:1;transition:none}
+.idea-label {display:inline-block;perspective:300px;white-space:pre}
+.idea-label i {display:inline-block;font-style:normal;transform-origin:50% 60%;white-space:pre}
+@media(prefers-reduced-motion:reduce){.idea-what *,.idea-picks *,.idea-picks button::after,.idea-real path{transition:none!important}}
+.quiet .idea-what *,.quiet .idea-picks *,.quiet .idea-real path {transition:none!important}
 
 @media(max-width:900px){
   .idea .wrap {grid-template-columns:minmax(0,1fr);gap:0}
   .idea-copy {display:contents}
   .idea h2 {order:1}
-  .idea-copy > p {order:2;margin-top:14px}
+  .idea-copy > p {order:2;margin-top:24px}
   .idea-show {order:3;margin-top:24px;width:calc(100% - 8px);max-width:560px}
   .idea-what {order:4}
   .idea-send {order:5;justify-self:stretch;margin-right:5px}

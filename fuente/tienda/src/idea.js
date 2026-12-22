@@ -13,9 +13,24 @@
     idea: ["Contame tu idea", "Hola, tengo una idea para hacer en 3D. Te cuento:"]
   };
   const send = card.querySelector(".idea-send");
+  const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("quiet");
+  /* Las letras giran una por una. El nombre del botón queda entero para el lector de pantalla. */
+  function relabel(text) {
+    const box = send.querySelector(".idea-label");
+    if (box.dataset.text === text) return;
+    const first = !box.dataset.text; box.dataset.text = text;
+    if (first || calm() || !box.animate) { box.textContent = text; return; }
+    send.setAttribute("aria-label", text);
+    box.replaceChildren(...[...text].map((letter, i) => {
+      const el = document.createElement("i"); el.textContent = letter;
+      el.animate([{transform: "rotateX(-95deg) translateY(-6px)", opacity: 0}, {transform: "rotateX(22deg)", opacity: 1, offset: .6}, {transform: "none"}],
+        {duration: 420, delay: i * 18, easing: "cubic-bezier(.2,.8,.3,1)", fill: "backwards"});
+      return el;
+    }));
+  }
   const choose = () => {
     const [label, message] = TEXT[card.querySelector("[name=tengo]:checked").value];
-    send.querySelector("span").textContent = label;
+    relabel(label);
     send.href = "https://wa.me/59892104419?text=" + encodeURIComponent(message);
   };
   card.querySelector(".idea-what").addEventListener("change", choose);
@@ -25,17 +40,31 @@
   const stage = card.querySelector(".idea-stage"), canvas = stage.querySelector("canvas"), crayon = stage.querySelector(".idea-crayon");
   const range = card.querySelector("input[type=range]"), picks = [...card.querySelectorAll(".idea-picks button")];
   const slide = card.querySelector(".idea-slide"), pickBox = card.querySelector(".idea-picks");
-  const still = matchMedia("(prefers-reduced-motion: reduce)");
-  const quiet = () => still.matches || document.documentElement.classList.contains("quiet");
-  const gl = canvas.getContext("webgl2", {alpha: true, antialias: true, premultipliedAlpha: true});
-  const plain = () => { card.classList.remove("live"); slide.hidden = pickBox.hidden = true; slide.style.display = pickBox.style.display = "none"; };
-  if (!gl) return plain();
-  card.classList.add("live");
-
-  const TIME = 6800, GRID = 150, BITS = 54;
+  const quiet = calm, back = card.querySelector(".idea-back");
+  let value = 0, ready = false;
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
   const part = (v, a, b) => clamp((v - a) / (b - a));
   const ease = x => x * x * (3 - 2 * x);
+
+  /* El fondo tiembla sólo mientras la tarjeta está a la vista. */
+  let boil = 0, onView = false;
+  setInterval(() => { if (onView && !document.hidden && !calm()) back.style.setProperty("--boil", `calc(var(--w) * ${boil = (boil + 1) % 3})`); }, 190);
+  new IntersectionObserver(e => { onView = e.at(-1).isIntersecting; }).observe(card);
+  let side = 0;
+  function place() {
+    const a = card.getBoundingClientRect(), b = stage.getBoundingClientRect(); side = b.width;
+    back.style.setProperty("--cx", b.left - a.left + b.width / 2 + "px"); back.style.setProperty("--cy", b.top - a.top + b.height * .44 + "px");
+  }
+  const burst = k => back.style.setProperty("--burst", k * side * .6 + "px");
+  place(); new ResizeObserver(() => { place(); burst(ready ? ease(part(value, .7, .9)) : card.classList.contains("live") ? 0 : 1); }).observe(card);
+
+  const gl = canvas.getContext("webgl2", {alpha: true, antialias: true, premultipliedAlpha: true});
+  const plain = () => { card.classList.remove("live"); slide.hidden = pickBox.hidden = true; slide.style.display = pickBox.style.display = "none"; card.classList.remove("wait"); burst(1); };
+  if (!gl) return plain();
+  card.classList.add("live");
+  if (!calm()) card.classList.add("wait");
+
+  const TIME = 6800, GRID = 150, BITS = 54;
   const spring = x => x <= 0 ? 0 : x >= 1 ? 1 : 1 - Math.exp(-5.2 * x) * Math.cos(9.5 * x) * (1 - x);
 
   /* matrices 4×4 por columnas */
@@ -96,7 +125,7 @@
       c = i == 0 ? vec3(.91,.2,.55) : i == 1 ? vec3(.07,.54,.46) : i == 2 ? vec3(.98,.96,.91) : i == 3 ? vec3(.36,.18,.77) : vec3(.13,.08,.21); }`,
     HEAD + `in vec3 c; out vec4 o; void main(){ o = vec4(c, 1.); }`];
 
-  let programs, meshes, paper, item, value = 0, turn = 0, speed = 0, frame = 0, started = false, held = null, ready = false, wanted = 0, slow = 0, sharp = 2;
+  let programs, meshes, paper, item, turn = 0, speed = 0, frame = 0, started = false, held = null, wanted = 0, slow = 0, sharp = 2;
   const sets = new Map();
 
   function program([vs, fs]) {
@@ -206,7 +235,7 @@
     if (busy) {
       const f = draw * 249, a = item.path[Math.floor(f)], b = item.path[Math.min(249, Math.ceil(f))], k = f % 1, out = ease(part(v, .44, .47));
       const x = a[0] + (b[0] - a[0]) * k - .5, y = .5 - a[1] - (b[1] - a[1]) * k, q = i => world[i] * x + world[4 + i] * y + world[12 + i];
-      const side = stage.clientWidth, X = (.5 + q(0) / q(3) * .59 + out * .5) * side, Y = (.5 - q(1) / q(3) * .59 + out * .4) * side;
+      const X = (.5 + q(0) / q(3) * .59 + out * .5) * side, Y = (.5 - q(1) / q(3) * .59 + out * .4) * side;
       crayon.style.color = a[2];
       crayon.style.transform = `translate(-52%,-3%) translate(${X}px,${Y}px) rotate(${-38 + x * 16}deg)`;
     }
@@ -215,11 +244,17 @@
   function show(v) {
     value = clamp(v);
     range.value = Math.round(value * 1000);
+    range.style.setProperty("--done", value * 100 + "%");
+    burst(ease(part(value, .7, .9)));
     range.setAttribute("aria-valuetext", value < .02 ? "Hoja en blanco" : value < .5 ? "Dibujo" : value < .86 ? "El dibujo sale de la hoja" : "Pieza impresa");
     paint();
   }
   function stop() { cancelAnimationFrame(frame); frame = 0; }
+  /* Cuando la pieza aterriza, el botón de WhatsApp acusa el golpe. */
+  const nudge = () => send.animate?.([{transform: "none"}, {transform: "scale(1.05,.9)", offset: .18}, {transform: "translateY(-9px) scale(.98,1.05) rotate(-1deg)", offset: .45},
+    {transform: "translateY(0) scale(1.02,.96)", offset: .72}, {transform: "none"}], {duration: 620, easing: "ease-out"});
   function play() {
+    card.classList.remove("wait");
     stop(); started = true; turn = speed = 0;
     if (quiet()) return show(1);
     let last;
@@ -227,7 +262,10 @@
     const step = now => {
       const gap = now - (last ?? now); last = now;
       if (gap > 45 && ++slow === 8) sharp = 1;            // equipo lento: menos resolución, mismo ritmo
-      show(value + Math.min(120, gap) / TIME);            // si la pestaña se frena, no salta
+      const before = value;
+      show(value + Math.min(120, gap) / TIME);
+      if (before < .72 && value >= .72) nudge();
+               // si la pestaña se frena, no salta
       frame = value < 1 ? requestAnimationFrame(step) : 0;
     };
     frame = requestAnimationFrame(step);
@@ -245,7 +283,7 @@
     frame = requestAnimationFrame(step);
   }
 
-  range.addEventListener("input", () => { stop(); started = true; turn = speed = 0; show(range.value / 1000); });
+  range.addEventListener("input", () => { stop(); card.classList.remove("wait"); started = true; turn = speed = 0; show(range.value / 1000); });
   canvas.addEventListener("pointerdown", e => {
     if (!ready || e.button) return;
     held = {x: e.clientX, from: turn, at: e.timeStamp, moved: false, last: e.clientX};
@@ -256,9 +294,9 @@
     const dx = e.clientX - held.x;
     if (!held.moved && Math.abs(dx) < 6) return;
     if (!held.moved) { held.moved = true; stop(); started = true; held.from = turn; if (value < 1) show(1); }
-    const side = canvas.clientWidth, dt = Math.max(1, e.timeStamp - held.at) / 1000;
-    speed = clamp((e.clientX - held.last) / side * 2.6 / dt, -6, 6); held.last = e.clientX; held.at = e.timeStamp;
-    turn = .6 * Math.tanh((held.from + dx / side * 2.6) / .6); paint();
+    const wide = canvas.clientWidth, dt = Math.max(1, e.timeStamp - held.at) / 1000;
+    speed = clamp((e.clientX - held.last) / wide * 2.6 / dt, -6, 6); held.last = e.clientX; held.at = e.timeStamp;
+    turn = .6 * Math.tanh((held.from + dx / wide * 2.6) / .6); paint();
   });
   canvas.addEventListener("pointerup", () => { const h = held; held = null; if (h) h.moved ? settle() : play(); });
   canvas.addEventListener("pointercancel", () => { const h = held; held = null; if (h?.moved) settle(); });
@@ -269,6 +307,7 @@
     const next = await load(picks[i].dataset.id);
     if (mine !== wanted) return;
     stop(); item = next; ready = true; turn = speed = 0;
+    if (quiet()) card.classList.remove("wait");
     run ? play() : show(quiet() ? 1 : value);
   }
   picks.forEach((button, i) => button.addEventListener("click", () => { started = true; begin().then(() => pick(i, true)).catch(plain); }));

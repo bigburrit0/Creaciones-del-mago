@@ -6,9 +6,11 @@ Escribe en assets/idea/:
   papel.webp          la hoja vacía
   <id>-dibujo.webp    el dibujo terminado, sobre la hoja
   <id>-pieza.webp     la pieza real recortada, con fondo transparente
+  <id>-mini-*.webp    lo mismo, chico, para los botones
+  garabatos.webp      tres cuadros del fondo: alternados, los garabatos tiemblan
   <id>-datos.webp     para la animación: rojo = en qué momento se dibuja cada punto,
                       verde = cuánto sobresale al inflarse, azul = qué parte sale de la hoja
-Uso: python3 -I fuente/tools/dibujo.py     Necesita lo mismo que fondo.py.
+Uso: python3 -I fuente/tools/dibujo.py [ids]     Necesita lo mismo que fondo.py.
 """
 import sys
 from pathlib import Path
@@ -23,6 +25,7 @@ N, K = 900, 1.5
 PAPEL = np.array([252, 249, 240], np.float32)
 TINTA = np.array([38, 32, 58], np.float32)
 ROSA, AMARILLO, VERDE, NEGRO, LILA, BLANCO = (232, 52, 140), (250, 200, 30), (18, 138, 118), (40, 36, 58), (186, 158, 236), None
+PAJA, OSCURO, LIMA = (206, 164, 92), (112, 62, 34), (128, 200, 40)
 PIEL, MARRON, GRIS, AZUL, ROJO = (226, 176, 116), (146, 86, 44), (132, 134, 148), (52, 98, 200), (226, 48, 44)
 
 
@@ -86,11 +89,48 @@ DIBUJOS = {
   (NEGRO, curva([(352, 374), (370, 382), (362, 402), (350, 392), (338, 402), (332, 384)])),
   ('linea', curva([(236, 436), (262, 462), (350, 472), (440, 462), (464, 434)], False)),
   *[('linea', curva([(x, 456), (x + 2, 486)], False)) for x in (280, 312, 346, 380, 414)],
+ ],
+ 'osito': [
+  (PAJA, curva([(62, 350), (68, 290), (98, 262), (106, 232), (170, 215), (300, 200), (440, 205), (500, 222), (532, 268), (543, 340), (530, 420), (478, 478), (400, 512), (300, 524), (210, 512), (140, 476), (90, 420)])),
+  (NEGRO, ovalo(300, 345, 185, 92)),
+  (MARRON, ovalo(172, 176, 58, 54, -20)), (OSCURO, ovalo(180, 190, 33, 30, -20)), (MARRON, ovalo(412, 154, 60, 54, 20)), (OSCURO, ovalo(406, 166, 34, 30, 20)),
+  (MARRON, curva([(150, 260), (190, 180), (245, 115), (300, 100), (352, 112), (420, 180), (462, 262), (464, 330), (430, 390), (370, 412), (300, 416), (220, 408), (166, 380), (146, 320)])),
+  (NEGRO, ovalo(240, 296, 34, 35)), (BLANCO, ovalo(245, 295, 16, 18)), (BLANCO, ovalo(225, 317, 6, 6)),
+  (NEGRO, ovalo(380, 283, 32, 33)), (BLANCO, ovalo(376, 283, 15, 17)), (BLANCO, ovalo(397, 301, 6, 6)),
+  (PIEL, ovalo(318, 350, 56, 33)), (NEGRO, ovalo(321, 328, 21, 12)),
+  ('linea', curva([(321, 340), (320, 354), (304, 364), (292, 358)], False)), ('linea', curva([(320, 354), (336, 364), (350, 356)], False)),
+  (PAJA, curva([(62, 352), (96, 340), (120, 380), (168, 396), (212, 428), (276, 446), (340, 434), (400, 432), (452, 396), (486, 336), (543, 330), (530, 420), (478, 478), (400, 512), (300, 524), (210, 512), (140, 476), (90, 420)])),
+  *[('linea', curva(p, False)) for p in [[(92, 412), (112, 396), (122, 376)], [(134, 470), (160, 436), (168, 398)], [(200, 508), (232, 470), (238, 438)], [(284, 520), (316, 484), (322, 442)], [(372, 516), (404, 474), (402, 434)], [(456, 490), (480, 440), (458, 398)], [(516, 440), (528, 394), (490, 350)]]],
+ ],
+ 'rana': [
+  (ROSA, curva([(436, 400), (440, 260), (452, 190), (476, 155), (508, 170), (528, 230), (530, 310), (510, 380)])),
+  (ROSA, curva([(170, 420), (100, 400), (68, 350), (55, 280), (72, 244), (106, 242), (150, 280), (200, 330)])),
+  (ROJO, ovalo(312, 345, 142, 62)),
+  (LIMA, curva([(230, 330), (224, 400), (270, 416), (330, 418), (394, 400), (424, 340), (400, 300)])),
+  (LIMA, curva([(138, 250), (140, 200), (170, 140), (230, 95), (300, 78), (362, 82), (400, 70), (446, 92), (464, 150), (468, 200), (446, 250), (418, 288), (340, 326), (280, 340), (220, 328), (164, 300)])),
+  (NEGRO, ovalo(212, 200, 39, 36)), (BLANCO, ovalo(200, 188, 9, 9)), (NEGRO, ovalo(431, 141, 30, 38, 15)), (BLANCO, ovalo(423, 127, 7, 8)),
+  ('linea', curva([(170, 266), (220, 292), (300, 296), (380, 278), (436, 240)], False)),
+  (ROSA, ovalo(196, 258, 16, 10)), (ROSA, ovalo(424, 212, 14, 10, -20)),
+  ('linea', curva([(236, 338), (242, 384)], False)), ('linea', curva([(356, 336), (362, 396)], False)),
+  (ROSA, curva([(156, 430), (190, 388), (250, 378), (310, 404), (350, 414), (400, 390), (450, 330), (510, 310), (544, 334), (536, 390), (490, 440), (464, 490), (400, 532), (300, 545), (210, 530), (164, 484)])),
+  ('linea', curva([(158, 440), (200, 484), (300, 508), (400, 492), (490, 440)], False)),
+ ],
+ 'hongo': [
+  (PIEL, curva([(152, 370), (220, 350), (300, 346), (400, 350), (446, 372), (448, 430), (420, 490), (370, 520), (300, 530), (230, 520), (178, 486), (150, 430)])),
+  (MARRON, curva([(106, 250), (120, 180), (170, 126), (240, 98), (300, 92), (370, 100), (440, 134), (484, 190), (495, 250), (478, 316), (430, 364), (360, 392), (300, 398), (230, 390), (164, 360), (122, 316)])),
+  (PIEL, curva([(300, 94), (330, 122), (380, 134), (436, 156), (376, 158), (336, 162), (322, 200), (302, 232), (284, 200), (270, 162), (226, 158), (164, 160), (220, 134), (272, 120)])),
+  (NEGRO, ovalo(253, 448, 15, 15)), (BLANCO, ovalo(249, 443, 4, 4)), (NEGRO, ovalo(334, 448, 15, 15)), (BLANCO, ovalo(330, 443, 4, 4)),
+  (ROSA, ovalo(222, 474, 15, 9)), (ROSA, ovalo(366, 474, 15, 9)),
+  (NEGRO, curva([(256, 484), (276, 496), (296, 500), (318, 496), (334, 484), (332, 498), (312, 512), (282, 512), (260, 500)])),
+  ('linea', curva([(60, 536), (72, 508), (80, 536), (94, 500), (102, 536)], False)), ('linea', curva([(486, 536), (496, 504), (508, 536), (522, 510), (534, 536)], False)),
  ]}
 # Bultos y huecos al inflarse: (cuánto, contornos). None es la silueta entera.
 RELIEVE = {
  'ovni': [(.62, None), (.42, [DIBUJOS['ovni'][7][1]])],
  'hamster': [(.62, None), (.34, [DIBUJOS['hamster'][4][1]]), (.1, [ovalo(312, 150, 105, 80)]), (.06, [DIBUJOS['hamster'][11][1], DIBUJOS['hamster'][12][1]])],
+ 'osito': [(.42, None), (.44, [DIBUJOS['osito'][6][1]]), (.14, [DIBUJOS['osito'][2][1], DIBUJOS['osito'][4][1]]), (.09, [DIBUJOS['osito'][13][1]]), (.12, [DIBUJOS['osito'][17][1]])],
+ 'rana': [(.46, None), (.44, [DIBUJOS['rana'][4][1]]), (.08, [DIBUJOS['rana'][5][1], DIBUJOS['rana'][7][1]]), (.14, [DIBUJOS['rana'][14][1]])],
+ 'hongo': [(.5, None), (.42, [DIBUJOS['hongo'][1][1]])],
  'calavera': [(.86, None), (.16, [DIBUJOS['calavera'][4][1]]), (-.13, [ovalo(260, 342, 44, 45), ovalo(441, 342, 42, 45)])],
 }
 
@@ -184,10 +224,57 @@ def dibujar(ident):
     datos = np.dstack([tiempo * 250, alto * 255, nd.gaussian_filter(sale.astype(np.float32), .8) * 255]).clip(0, 255).astype('uint8')
     Image.fromarray(datos).resize((512, 512), Image.BILINEAR).save(OUT / f'{ident}-datos.webp', 'WEBP', lossless=True, method=6)
 
+    for k in ('dibujo', 'pieza'):
+        Image.open(OUT / f'{ident}-{k}.webp').resize((200, 200), Image.LANCZOS).save(OUT / f'{ident}-mini-{k}.webp', 'WEBP', quality=80, method=6)
+
+
+# Garabatos del fondo, en un cuadro de 100 × 100 cada uno.
+sol = [[(50 + 30*np.cos(a), 50 + 30*np.sin(a)), (50 + 45*np.cos(a), 50 + 45*np.sin(a))] for a in np.linspace(0, 2*np.pi, 9)[:-1]]
+GARABATOS = [
+ [ovalo(50, 50, 22, 22) + [(72, 50)], *sol, curva([(41, 54), (50, 61), (59, 54)], False)],
+ [estrella(50, 50, 44, 8) + [estrella(50, 50, 44, 8)[0]]],
+ [curva([(50, 84), (16, 50), (14, 28), (30, 16), (50, 32), (70, 16), (86, 28), (84, 50)]) + [(50, 84)]],
+ [curva([(50, 4), (68, 28), (68, 68), (32, 68), (32, 28)]) + [(50, 4)], ovalo(50, 36, 9, 9), [(32, 52), (14, 78), (34, 70)], [(68, 52), (86, 78), (66, 70)], curva([(40, 74), (44, 96), (50, 82), (56, 96), (60, 74)], False)],
+ [[(14, 90), (14, 44), (50, 10), (86, 44), (86, 90), (14, 90)], [(40, 90), (40, 62), (60, 62), (60, 90)], [(4, 53), (50, 10), (96, 53)]],
+ [[(12, 82), (6, 26), (32, 52), (50, 14), (68, 52), (94, 26), (88, 82), (12, 82)], [(14, 70), (86, 70)]],
+ [curva([(22, 74), (6, 58), (22, 42), (34, 24), (58, 26), (70, 42), (92, 48), (88, 72)]) + [(22, 74)]],
+ [[(56, 4), (22, 56), (48, 56), (38, 96), (78, 38), (50, 40), (56, 4)]],
+ [curva([(50, 50), (58, 46), (54, 36), (40, 40), (38, 58), (56, 68), (74, 54), (70, 28), (44, 18), (18, 38), (20, 70), (48, 90), (82, 80)], False)],
+ [ovalo(50, 50, 26, 26) + [(76, 50)], curva([(26, 60), (4, 70), (22, 74), (60, 60), (94, 34), (78, 30), (72, 36)], False)],
+ [curva([(24, 44), (20, 12), (40, 26), (60, 26), (80, 12), (76, 44), (80, 66), (50, 86), (20, 66)]) + [(24, 44)], ovalo(38, 50, 3, 5), ovalo(62, 50, 3, 5), [(46, 62), (50, 66), (54, 62)], [(4, 54), (24, 58)], [(4, 70), (24, 66)], [(76, 58), (96, 54)], [(76, 66), (96, 70)]],
+ [curva([(10, 50), (34, 26), (66, 32), (78, 48), (96, 28), (94, 74), (78, 54), (60, 72), (30, 72)]) + [(10, 50)], ovalo(28, 46, 3, 3), curva([(44, 36), (52, 50), (44, 64)], False)],
+]
+
+
+def garabatos():
+    """Un cuadrado que se repite, dibujado tres veces con distinto pulso."""
+    L, tonos = 720, [(232, 52, 140), (255, 252, 240), (18, 128, 112), (91, 47, 196), (255, 252, 240)]
+    sitios = [(c * 180 + (90 if f % 2 else 0) + dx, f * 180 + dy) for f in range(4) for c, (dx, dy) in enumerate([(22, 30), (38, 12), (14, 40), (30, 22)])]
+    Y, X = np.mgrid[:L, :L].astype(np.float32)
+    cuadros = []
+    for cuadro in range(3):
+        rng = np.random.default_rng(40 + cuadro)
+        r = lambda s: (lambda q: q / q.std())(nd.gaussian_filter(rng.standard_normal((L, L)).astype(np.float32), s, mode='wrap'))
+        rgb, alfa = np.zeros((L, L, 3), np.float32), np.zeros((L, L), np.float32)
+        for i, (x, y) in enumerate(sitios):
+            im = Image.new('L', (L, L)); g = np.radians((i * 47) % 50 - 25); e = .98 + (i % 3) * .1
+            for dx in (0, -L):
+                for trazo in GARABATOS[i * 5 % len(GARABATOS)]:
+                    q = (np.array(trazo, float) - 50) * e
+                    q = np.stack([q[:, 0]*np.cos(g) - q[:, 1]*np.sin(g) + x + 60 + dx, q[:, 0]*np.sin(g) + q[:, 1]*np.cos(g) + y + 60], 1)
+                    ImageDraw.Draw(im).line([tuple(v) for v in q], fill=255, width=6, joint='curve')
+            m = np.asarray(im, np.float32) / 255
+            rgb[nd.binary_dilation(m > 0, iterations=9)] = tonos[i % len(tonos)]; alfa = np.maximum(alfa, m)
+        alfa = nd.map_coordinates(alfa, [Y + r(22) * 1.7 + r(6) * .9, X + r(22) * 1.7 + r(6) * .9], order=1, mode='wrap')
+        alfa = np.clip(alfa * (1 + r(.8) * .3), 0, 1)
+        cuadros.append(np.dstack([rgb, alfa * 255]))
+    Image.fromarray(np.vstack(cuadros).clip(0, 255).astype('uint8'), 'RGBA').save(OUT / 'garabatos.webp', 'WEBP', quality=60, alpha_quality=55, method=6)
+
 
 if __name__ == '__main__':
     OUT.mkdir(exist_ok=True)
     Image.fromarray(np.clip(papel(np.random.default_rng(5)), 0, 255).astype('uint8')).save(OUT / 'papel.webp', 'WEBP', quality=72, method=6)
-    for ident in DIBUJOS:
+    garabatos()
+    for ident in sys.argv[1:] or DIBUJOS:
         dibujar(ident)
         print(ident)

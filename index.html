@@ -77,18 +77,19 @@
 
 <link rel="stylesheet" href="idea.css">
 <section id="imaginacion" class="idea" aria-labelledby="idea-title">
+  <div class="idea-back" aria-hidden="true"><i></i><i></i></div>
   <div class="wrap">
     <div class="idea-copy">
-      <h2 id="idea-title">De tu imaginación<br> a la vida real</h2>
+      <h2 id="idea-title">De tu imaginación<br> <span class="idea-real">a la vida real<svg viewBox="0 0 300 22" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 13C60 4 130 5 292 8 210 9 120 12 40 18 110 14 190 14 262 16"/></svg></span></h2>
       <p>Mandame un dibujo, una foto o una captura. Yo la diseño en 3D y la imprimo. <b>No hace falta que dibujes bien.</b></p>
       <fieldset class="idea-what js-only">
         <legend>¿Qué tenés?</legend>
-        <label><input type="radio" name="tengo" value="dibujo" checked><span>Un dibujo</span></label>
-        <label><input type="radio" name="tengo" value="foto"><span>Una foto</span></label>
-        <label><input type="radio" name="tengo" value="captura"><span>Una captura</span></label>
-        <label><input type="radio" name="tengo" value="idea"><span>Solo la idea</span></label>
+        <label><input type="radio" name="tengo" value="dibujo" checked><span><svg viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 40 16 4l4 36L34 4l4 36L52 4l4 36L70 4l4 36L88 4l4 36 14-36 2 36 8-30"/></svg><b>Un dibujo</b></span></label>
+        <label><input type="radio" name="tengo" value="foto"><span><svg viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 40 16 4l4 36L34 4l4 36L52 4l4 36L70 4l4 36L88 4l4 36 14-36 2 36 8-30"/></svg><b>Una foto</b></span></label>
+        <label><input type="radio" name="tengo" value="captura"><span><svg viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 40 16 4l4 36L34 4l4 36L52 4l4 36L70 4l4 36L88 4l4 36 14-36 2 36 8-30"/></svg><b>Una captura</b></span></label>
+        <label><input type="radio" name="tengo" value="idea"><span><svg viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 40 16 4l4 36L34 4l4 36L52 4l4 36L70 4l4 36L88 4l4 36 14-36 2 36 8-30"/></svg><b>Solo la idea</b></span></label>
       </fieldset>
-      <a class="btn idea-send" href="https://wa.me/59892104419?text=Hola%2C%20tengo%20una%20imagen%20y%20quiero%20verla%20hecha%20en%203D.%20Te%20la%20mando%20por%20ac%C3%A1." target="_blank" rel="noopener"><svg viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M3 1h6v1h-6zM2 2h1v1h-1zM9 2h1v1h-1zM1 3h1v1h-1zM4 3h1v1h-1zM10 3h1v1h-1zM1 4h1v1h-1zM3 4h2v1h-2zM10 4h1v1h-1zM1 5h1v1h-1zM4 5h2v1h-2zM7 5h1v1h-1zM10 5h1v1h-1zM1 6h1v1h-1zM5 6h4v1h-4zM10 6h1v1h-1zM1 7h1v1h-1zM6 7h2v1h-2zM10 7h1v1h-1zM2 8h1v1h-1zM9 8h1v1h-1zM1 9h1v1h-1zM3 9h6v1h-6zM1 10h2v1h-2z"/></svg><span>Mandame tu dibujo</span></a>
+      <a class="btn idea-send" href="https://wa.me/59892104419?text=Hola%2C%20tengo%20una%20imagen%20y%20quiero%20verla%20hecha%20en%203D.%20Te%20la%20mando%20por%20ac%C3%A1." target="_blank" rel="noopener"><svg viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M3 1h6v1h-6zM2 2h1v1h-1zM9 2h1v1h-1zM1 3h1v1h-1zM4 3h1v1h-1zM10 3h1v1h-1zM1 4h1v1h-1zM3 4h2v1h-2zM10 4h1v1h-1zM1 5h1v1h-1zM4 5h2v1h-2zM7 5h1v1h-1zM10 5h1v1h-1zM1 6h1v1h-1zM5 6h4v1h-4zM10 6h1v1h-1zM1 7h1v1h-1zM6 7h2v1h-2zM10 7h1v1h-1zM2 8h1v1h-1zM9 8h1v1h-1zM1 9h1v1h-1zM3 9h6v1h-6zM1 10h2v1h-2z"/></svg><span class="idea-label">Mandame tu dibujo</span></a>
       <small>Te paso precio y fecha antes de empezar, sin compromiso. Si no se puede imprimir, también te aviso antes.</small>
     </div>
     <div class="idea-show">
@@ -103,7 +104,7 @@
         <input type="range" min="0" max="1000" value="0" aria-label="Pasar del dibujo a la pieza impresa">
         <span aria-hidden="true">La vida real</span>
       </div>
-      <div class="idea-picks js-only" role="group" aria-label="Elegir un ejemplo"><button type="button" data-id="ovni" aria-pressed="true" aria-label="Platillo volador"><img src="assets/idea/ovni-dibujo.webp" width="900" height="900" loading="lazy" alt=""></button><button type="button" data-id="hamster" aria-pressed="false" aria-label="Hámster"><img src="assets/idea/hamster-dibujo.webp" width="900" height="900" loading="lazy" alt=""></button><button type="button" data-id="calavera" aria-pressed="false" aria-label="Calavera"><img src="assets/idea/calavera-dibujo.webp" width="900" height="900" loading="lazy" alt=""></button></div>
+      <div class="idea-picks js-only" role="group" aria-label="Elegir un ejemplo"><button type="button" data-id="ovni" aria-pressed="true" aria-label="Platillo volador"><img class="sheet" src="assets/idea/ovni-mini-dibujo.webp" width="200" height="200" loading="lazy" alt=""><img class="body" src="assets/idea/ovni-mini-pieza.webp" width="200" height="200" loading="lazy" alt=""></button><button type="button" data-id="hamster" aria-pressed="false" aria-label="Hámster"><img class="sheet" src="assets/idea/hamster-mini-dibujo.webp" width="200" height="200" loading="lazy" alt=""><img class="body" src="assets/idea/hamster-mini-pieza.webp" width="200" height="200" loading="lazy" alt=""></button><button type="button" data-id="calavera" aria-pressed="false" aria-label="Calavera"><img class="sheet" src="assets/idea/calavera-mini-dibujo.webp" width="200" height="200" loading="lazy" alt=""><img class="body" src="assets/idea/calavera-mini-pieza.webp" width="200" height="200" loading="lazy" alt=""></button><button type="button" data-id="rana" aria-pressed="false" aria-label="Ranita en flor"><img class="sheet" src="assets/idea/rana-mini-dibujo.webp" width="200" height="200" loading="lazy" alt=""><img class="body" src="assets/idea/rana-mini-pieza.webp" width="200" height="200" loading="lazy" alt=""></button><button type="button" data-id="osito" aria-pressed="false" aria-label="Osito en canasta"><img class="sheet" src="assets/idea/osito-mini-dibujo.webp" width="200" height="200" loading="lazy" alt=""><img class="body" src="assets/idea/osito-mini-pieza.webp" width="200" height="200" loading="lazy" alt=""></button><button type="button" data-id="hongo" aria-pressed="false" aria-label="Hongo"><img class="sheet" src="assets/idea/hongo-mini-dibujo.webp" width="200" height="200" loading="lazy" alt=""><img class="body" src="assets/idea/hongo-mini-pieza.webp" width="200" height="200" loading="lazy" alt=""></button></div>
     </div>
   </div>
 </section>

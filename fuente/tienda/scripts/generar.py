@@ -102,13 +102,15 @@ def render(family):
 
 # Ejemplos de «De tu imaginación a la vida real». Los dibujos salen de fuente/tools/dibujo.py.
 EJEMPLOS = [('ovni','un platillo volador con un marciano verde','Platillo volador'), ('hamster','un hámster sentado en un huevo','Hámster'),
-            ('calavera','una calavera con el cerebro rojo a la vista','Calavera')]
+            ('calavera','una calavera con el cerebro rojo a la vista','Calavera'), ('rana','una rana sentada en una flor','Ranita en flor'),
+            ('osito','un osito en su canasta','Osito en canasta'), ('hongo','un hongo contento','Hongo')]
 
 def idea(params):
     muestras = ''
     for i, (key, _, name) in enumerate(EJEMPLOS):
         muestras += (f'<button type="button" data-id="{key}" aria-pressed="{str(i==0).lower()}" aria-label="{name}">'
-                     f'<img src="assets/idea/{key}-dibujo.webp" width="900" height="900" loading="lazy" alt=""></button>')
+                     f'<img class="sheet" src="assets/idea/{key}-mini-dibujo.webp" width="200" height="200" loading="lazy" alt="">'
+                     f'<img class="body" src="assets/idea/{key}-mini-pieza.webp" width="200" height="200" loading="lazy" alt=""></button>')
     key, alt, _ = EJEMPLOS[0]
     fija = (f'<div class="idea-fixed"><img src="assets/idea/{key}-dibujo.webp" width="900" height="900" loading="lazy" alt="Dibujo a crayón de {alt}">'
             f'<img src="assets/idea/{key}-pieza.webp" width="600" height="600" loading="lazy" alt="La misma pieza, impresa en 3D"></div>')

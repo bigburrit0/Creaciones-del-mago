@@ -13,7 +13,7 @@
   {"id":"a2","di":"Uno: la base.","txt":"La *base*"},
   {"id":"a3","di":"Dos: los bloques blancos.","txt":"Los *bloques*|blancos"},
   {"id":"a4","di":"Tres: bajan las tribunas celestes.","txt":"Bajan las|*tribunas celestes*"},
-  {"id":"a5","di":"Cuatro: la cancha. Pista: mil novecientos treinta.","txt":"La *cancha*|Pista: *1930*","bl":[1,1]},
+  {"id":"a5","di":"Cuatro: la cancha. Pista: mil novecientos treinta.","txt":"La *cancha*|Pista: *1930*"},
   {"id":"a6","di":"Cinco: las líneas y las plateas.","txt":"Las *líneas*|y las *plateas*"},
   {"id":"a7","di":"Seis: el techo.","txt":"El *techo*"},
   {"id":"a8","di":"Siete: la torre. ¿Ya lo sacaste?","txt":"La *torre*|¿Ya lo sacaste?","bl":[1,1]},

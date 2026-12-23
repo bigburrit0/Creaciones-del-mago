@@ -12,7 +12,7 @@ No arranca por la maqueta. Arranca por la persona y su lugar en la cancha.
 | 2,2 a 4,0 | Giro | La cámara se aleja sin cortar y aparece la maqueta entera. El fondo pasa a ámbar. | Mirá bien: es una maqueta. | Mirá bien: es una maqueta | Entra el candombe |
 | 4,0 a 7,2 | Olímpica | Se acerca a la Olímpica, con la torre al centro. | Acá tenés la Olímpica, con la Torre de los Homenajes. | La Olímpica / con la Torre de los Homenajes | Barrido de cámara |
 | 7,2 a 8,9 | América | Media vuelta rápida hasta la América y su techo. | La América, con su techo. | La América con su techo | Barrido de cámara |
-| 8,9 a 13,6 | Las dos cabeceras | Vista desde arriba. Un cartel se clava en cada tribuna cuando se la nombra. | La Colombes, por el oro del veinticuatro. La Ámsterdam, por el del veintiocho. | La Colombes por el oro de 1924 / La Ámsterdam por el de 1928 | Un pop por cartel |
+| 8,9 a 13,6 | Las dos cabeceras | Vista desde arriba. La maqueta gira hacia cada tribuna y un cartel la señala. | La Colombes, por el oro del veinticuatro. La Ámsterdam, por el del veintiocho. | La Colombes por el oro de 1924 / La Ámsterdam por el de 1928 | Un pop por cartel |
 | 13,6 a 17,0 | El secreto | Las tribunas celestes suben, se ven los bloques blancos y vuelven a encajar. | ¿Y los cuadros blancos? Son bloques que asoman desde abajo. | ¿Y los cuadros blancos? / Son bloques que asoman desde abajo | Subida y golpe seco |
 | 17,0 a 19,7 | Quién lo hizo | La maqueta entera gira sobre violeta. | La maqueta la diseñé yo, acá en Montevideo. | La maqueta la diseñé yo acá en Montevideo | Sigue el candombe |
 | 19,7 a 23,6 | Cierre | La caja de comentario se escribe sola: «Olímpica». El último cuadro vuelve al primero. | Comentá tu tribuna, y te paso el precio. | Comentá tu tribuna y te paso el precio | Teclas y campanita |
@@ -49,11 +49,11 @@ Es una adivinanza. Se arma de a una pieza y el nombre queda escondido hasta el f
 
 | Segundos | Momento | Qué se ve | Voz | Texto en pantalla | Sonido |
 |---|---|---|---|---|---|
-| 0,0 a 2,6 | Gancho | Las piezas flotando, separadas. Contador en 0/8. La torre no se muestra. | ¿Qué estadio es? Adiviná en ocho pasos. | ¿Qué estadio es? Adiviná en 8 pasos | Arranca la música de concurso |
+| 0,0 a 2,6 | Gancho | Las piezas flotando, separadas. Contador en 0/8. La torre y el nombre grabado no se muestran. | ¿Qué estadio es? Adiviná en ocho pasos. | ¿Qué estadio es? Adiviná en 8 pasos | Arranca la música de concurso |
 | 2,6 a 3,7 | Paso 1 | Las piezas salen volando y cae la base sola. | Uno: la base. | La base | Golpe y primera nota |
 | 3,7 a 5,3 | Paso 2 | Caen los bloques blancos. | Dos: los bloques blancos. | Los bloques blancos | Golpe y nota más alta |
 | 5,3 a 7,2 | Paso 3 | Bajan las tribunas y los bloques asoman por los huecos. | Tres: bajan las tribunas celestes. | Bajan las tribunas celestes | Golpe y nota más alta |
-| 7,2 a 10,2 | Paso 4 y pista | Cae la cancha. La cámara se acerca. | Cuatro: la cancha. Pista: mil novecientos treinta. | La cancha / Pista: 1930 | Golpe y nota más alta |
+| 7,2 a 10,2 | Paso 4 y pista | Cae la cancha. La cámara se acerca. | Cuatro: la cancha. Pista: mil novecientos treinta. | La cancha Pista: 1930 | Golpe y nota más alta |
 | 10,2 a 12,3 | Paso 5 | Entran las líneas y las plateas. | Cinco: las líneas y las plateas. | Las líneas y las plateas | Dos toques cortos |
 | 12,3 a 13,4 | Paso 6 | Primer plano de la América: cabinas y techo. | Seis: el techo. | El techo | Golpe corto |
 | 13,4 a 15,6 | Paso 7 | Cae la torre, la pista más grande. | Siete: la torre. ¿Ya lo sacaste? | La torre / ¿Ya lo sacaste? | Golpe y nota casi final |
@@ -64,7 +64,7 @@ Es una adivinanza. Se arma de a una pieza y el nombre queda escondido hasta el f
 ### Por qué
 
 - **Promete ocho pasos y muestra un contador.** La gente se apura cuando ve que falta poco para llegar. Eso se midió con tarjetas de café, no con reels: acá es una apuesta. (Estudio: [Columbia, gradiente de meta](https://business.columbia.edu/sites/default/files-efs/pubfiles/1200/goalgradient.pdf))
-- **Esconde el nombre grabado hasta el paso ocho.** La cámara lo deja del otro lado a propósito. La duda sostiene la mirada, y el texto de la publicación tampoco lo cuenta. (Estudio: [27.616 titulares comparados](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11704130/))
+- **Esconde el nombre grabado hasta el paso ocho.** En la base no se lee nada hasta que llega la respuesta. La duda sostiene la mirada, y el texto de la publicación tampoco lo cuenta. (Estudio: [27.616 titulares comparados](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11704130/))
 - **Da una pista en la mitad y pregunta «¿Ya lo sacaste?».** El revisor marcó la mitad como la parte más floja: era una lista de piezas. Con la pista vuelve a ser un juego. (Criterio propio)
 - **Cada pieza cae, golpea y suena una nota más arriba.** Lo que se mueve hacia uno llama la atención sin querer. La escalera de notas anuncia que se acerca el final. (Estudio: [Franconeri y Simons, movimiento](https://visualcognition.psych.northwestern.edu/publications/FranconeriSimons_Motion.pdf), Criterio propio)
 - **Muestra el armado entero.** Cuando se ve cuánto trabajo hay detrás, la gente lo valora más. El estudio midió servicios, no maquetas. (Estudio: [Management Science, mostrar el trabajo](https://pubsonline.informs.org/doi/fpi/10.1287/mnsc.1110.1376))
@@ -98,7 +98,7 @@ Compara dos obras: la de más de mil personas y la tuya, con una impresora.
 | 5,6 a 7,9 | El trabajo | Las seis placas reales de tu laminado, con su tiempo. El contador sube hasta 20 h 08. | Unas veinte horas, en seis tandas. | Unas 20 horas en 6 tandas | Impresora trabajando |
 | 7,9 a 10,0 | Los colores | La maqueta se abre por capas y aparecen los cinco colores. | Cinco colores, en piezas separadas. | 5 colores en piezas separadas | Cinco notas que suben |
 | 10,0 a 14,9 | La torre | Una regla marca los 100 metros. Después la torre se separa en dos y se une. | La torre de verdad mide cien metros. La de la maqueta se une en dos mitades. | La torre de verdad mide 100 metros / La de la maqueta se une en 2 mitades | Subida y golpe seco |
-| 14,9 a 19,2 | El detalle | Primer plano del nombre y el año grabados en la base. | Y en la base, el año en que se inauguró: mil novecientos treinta. | Y en la base, el año en que se inauguró / 1930 | Campanita |
+| 14,9 a 19,2 | El detalle | Primer plano de la base, que se acerca al «1930» grabado cuando la voz lo dice. | Y en la base, el año en que se inauguró: mil novecientos treinta. | Y en la base, el año en que se inauguró / 1930 | Campanita |
 | 19,2 a 22,8 | Cierre | La caja escribe «TORRE». Vuelve la multitud y empalma con el principio. | Comentá torre, y te paso el precio. | Comentá TORRE y te paso el precio | Teclas y campanita |
 
 ### Por qué

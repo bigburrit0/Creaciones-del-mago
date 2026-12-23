@@ -46,12 +46,12 @@ G={
  'h2':('Giro','La cámara se aleja sin cortar y aparece la maqueta entera. El fondo pasa a ámbar.','Entra el candombe'),
  'h3':('Olímpica','Se acerca a la Olímpica, con la torre al centro.','Barrido de cámara'),
  'h4':('América','Media vuelta rápida hasta la América y su techo.','Barrido de cámara'),
- 'h5':('Las dos cabeceras','Vista desde arriba. Un cartel se clava en cada tribuna cuando se la nombra.','Un pop por cartel'),
+ 'h5':('Las dos cabeceras','Vista desde arriba. La maqueta gira hacia cada tribuna y un cartel la señala.','Un pop por cartel'),
  'h6':('El secreto','Las tribunas celestes suben, se ven los bloques blancos y vuelven a encajar.','Subida y golpe seco'),
  'h7':('Quién lo hizo','La maqueta entera gira sobre violeta.','Sigue el candombe'),
  'h8':('Cierre','La caja de comentario se escribe sola: «Olímpica». El último cuadro vuelve al primero.','Teclas y campanita')},
 'pasos':{
- 'a1':('Gancho','Las piezas flotando, separadas. Contador en 0/8. La torre no se muestra.','Arranca la música de concurso'),
+ 'a1':('Gancho','Las piezas flotando, separadas. Contador en 0/8. La torre y el nombre grabado no se muestran.','Arranca la música de concurso'),
  'a2':('Paso 1','Las piezas salen volando y cae la base sola.','Golpe y primera nota'),
  'a3':('Paso 2','Caen los bloques blancos.','Golpe y nota más alta'),
  'a4':('Paso 3','Bajan las tribunas y los bloques asoman por los huecos.','Golpe y nota más alta'),
@@ -68,7 +68,7 @@ G={
  'c3':('El trabajo','Las seis placas reales de tu laminado, con su tiempo. El contador sube hasta 20 h 08.','Impresora trabajando'),
  'c4':('Los colores','La maqueta se abre por capas y aparecen los cinco colores.','Cinco notas que suben'),
  'c5':('La torre','Una regla marca los 100 metros. Después la torre se separa en dos y se une.','Subida y golpe seco'),
- 'c6':('El detalle','Primer plano del nombre y el año grabados en la base.','Campanita'),
+ 'c6':('El detalle','Primer plano de la base, que se acerca al «1930» grabado cuando la voz lo dice.','Campanita'),
  'c7':('Cierre','La caja escribe «TORRE». Vuelve la multitud y empalma con el principio.','Teclas y campanita')}}
 R={
 'tribuna':dict(idea='No arranca por la maqueta. Arranca por la persona y su lugar en la cancha.',quien='A quien va al estadio, o iba con alguien.',queda='Esperar que aparezca su tribuna.',palabra='El nombre de su tribuna',
@@ -81,7 +81,7 @@ R={
  fijo='Empiezo yo: Olímpica. ¿Y vos?'),
 'pasos':dict(idea='Es una adivinanza. Se arma de a una pieza y el nombre queda escondido hasta el final.',quien='A quien le gusta mirar cómo se arman las cosas, aunque no siga el fútbol.',queda='Saber si adivinó.',palabra='CENTENARIO',
  por=[('Promete ocho pasos y muestra un contador.','La gente se apura cuando ve que falta poco para llegar. Eso se midió con tarjetas de café, no con reels: acá es una apuesta.',[(ES,'meta')]),
-  ('Esconde el nombre grabado hasta el paso ocho.','La cámara lo deja del otro lado a propósito. La duda sostiene la mirada, y el texto de la publicación tampoco lo cuenta.',[(ES,'cur')]),
+  ('Esconde el nombre grabado hasta el paso ocho.','En la base no se lee nada hasta que llega la respuesta. La duda sostiene la mirada, y el texto de la publicación tampoco lo cuenta.',[(ES,'cur')]),
   ('Da una pista en la mitad y pregunta «¿Ya lo sacaste?».','El revisor marcó la mitad como la parte más floja: era una lista de piezas. Con la pista vuelve a ser un juego.',[(CR,None)]),
   ('Cada pieza cae, golpea y suena una nota más arriba.','Lo que se mueve hacia uno llama la atención sin querer. La escalera de notas anuncia que se acerca el final.',[(ES,'mov'),(CR,None)]),
   ('Muestra el armado entero.','Cuando se ve cuánto trabajo hay detrás, la gente lo valora más. El estudio midió servicios, no maquetas.',[(ES,'trabajo')])],

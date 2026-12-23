@@ -2,6 +2,7 @@
 import json,wave,sys,os,re,numpy as np
 K=sys.argv[1];G=json.load(open('guion.json'))[K]['voz'];AJ=json.load(open('ajustes.json')).get(K,{})
 t=AJ.get('inicio',.05);vo=[]
+NUM={'1930':'mil novecientos treinta','1924':'veinticuatro','1928':'veintiocho','100':'cien','20':'veinte','8':'ocho','6':'seis','5':'cinco','2':'dos'}   # lo que dura decirlo, no lo que ocupa escrito
 for n,L in enumerate(G):
     f='voz/%s/%s.wav'%(K,L['id']);hay=os.path.exists(f)
     if hay:
@@ -19,6 +20,6 @@ for n,L in enumerate(G):
             if f<=b-a:return a+f
             f-=b-a
         return seg[-1][1]
-    P=L['txt'].split('|');W=[w for p in P for w in p.replace('*','').split()];c=np.concatenate([[0],np.cumsum([len(w)+1.2 for w in W])]);c=c/c[-1]
+    P=L['txt'].split('|');W=[w for p in P for w in p.replace('*','').split()];c=np.concatenate([[0],np.cumsum([len(NUM.get(w,w))+1.2 for w in W])]);c=c/c[-1]
     vo.append(dict(id=L['id'],t=round(t,3),d=round(d,3),txt=L['txt'],di=L['di'],bl=L.get('bl'),voz=hay,w=[round(t+at(c[k]),3) for k in range(len(W))]));t+=d
 D=round(t+AJ.get('cola',1.5),2);json.dump(dict(reel=K,voz=vo,dur=D),open('plan-%s.json'%K,'w'),ensure_ascii=False,indent=1);print(K,'duración',D,'con voz' if all(v['voz'] for v in vo) else 'sin voz (tiempos estimados)');print(' '.join('%s@%.1f'%(v['id'],v['t']) for v in vo))

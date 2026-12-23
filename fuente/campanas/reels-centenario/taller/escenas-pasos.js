@@ -11,7 +11,7 @@ export default ({$,E,P,s,e,w,cl,L,out,io,cam,caida,golpe,el,mover,ver,hueco,seco
  return{palabra:'CENTENARIO',fondos:[[0,C.Vi],[T0+.1,C.Cr],[a(5)-.1,C.G],[a(7)-.1,C.Az],[a(8)-.08,C.Vi],[a(9)-.1,C.Cr],[gira+.2,C.G],[h11,C.Cr],[D-.55,C.Vi]],
   marcas:[['sube',T0],...Object.entries(N).filter(([k])=>k!=='alas').map(([k,x])=>[{lineas:'toc',foso:'toc',plateas:'toc',cabinas:'toc',luz:'toc',tablero:'toc'}[k]||'golpe',x[0]]),['toc',N.luz[0]+.12],['toc',N.luz[0]+.24],['toc',N.luz[0]+.36],...pasos.map((p,i)=>['paso',p+.03,i]),['giro',gira+.25],['tada',gira+.75],['giro',h10+.1],['giro',h11+.1],['escribe',w('a11',1)-.05],['ding',w('a11',1)+.6],['vuelve',D-.62]],
   capY:t=>400,
-  escena(t){const c=cam(K,t);const m={},si=[];const cierre=t>D-.62,exp=cierre?io((t-D+.62)/.58):t<T0+.7?1:0;const mini=t>h10&&t<h11+.3?Math.sin(cl((t-h10)/(h11-h10+.05))*Math.PI)**.8:0;
+  escena(t){const c=cam(K,t);E.mats.base.uniforms.tapa.value=t<gira+.12||t>D-.3?1:0;const m={},si=[];const cierre=t>D-.62,exp=cierre?io((t-D+.62)/.58):t<T0+.7?1:0;const mini=t>h10&&t<h11+.3?Math.sin(cl((t-h10)/(h11-h10+.05))*Math.PI)**.8:0;
    for(const k of[...ARMADO,'blancos','lineas']){const q=N[mapa(k)],i=LUZ.indexOf(k),tl=q[0]+(i>0?i*.12:0);const bob=Math.sin(t*2.1+q[1]*.05)*3.2;
     if(cierre){m[k]=q[1]*exp+(['torre','alas'].includes(k)?700*exp:0);si.push(k);continue}
     if(t<tl-1&&['torre','alas'].includes(k))continue;

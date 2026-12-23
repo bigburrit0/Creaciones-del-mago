@@ -4,7 +4,7 @@ export default ({$,E,P,s,e,w,cl,L,out,io,cam,caida,golpe,el,etiqueta,mover,ver,h
  const HER={az:33,el:12.5,d:560,x:40,y:0,z:26,Y:1130},une=w('c5',11)+.12,abre=w('c5',7)-.1;
  const K=[[0,HER],[c2,{...HER,az:29,d:515}],[c2+.8,{az:203,el:36,d:930,Y:850},'io'],[c3,{az:195,el:36,d:920,Y:850}],[c4-.01,{az:195,el:36,d:920,Y:850}],
   [c4,{az:226,el:24,d:985,z:78,Y:960}],[c5,{az:196,el:27,d:965,z:82,Y:960}],[c5+.6,{az:16,el:13,d:285,f:2100,x:122,y:0,z:50,Y:990},'io'],[c6,{az:26,el:15,d:268,f:2100,x:122,y:0,z:50,Y:990}],
-  [c6+.7,{az:197,el:44,d:262,x:-108,y:0,z:6,Y:1010},'io'],[c7,{az:186,el:41,d:240,x:-110,y:0,z:6,Y:1010}],[c7+.6,{az:200,el:33,d:800,Y:1190},'io'],[D-.6,{az:188,el:33,d:800,Y:1190}],[D-.02,HER,'io'],[D,HER]];
+  [c6+.7,{az:197,el:44,d:262,x:-108,y:0,z:6,Y:1010},'io'],[w('c6',10)-.25,{az:189,el:42,d:246,x:-110,y:0,z:6,Y:1010}],[w('c6',10)+.3,{az:190,el:44,d:196,x:-120,y:-9,z:4,Y:1000},'io'],[c7,{az:187,el:44,d:184,x:-121,y:-11,z:4,Y:1000}],[c7+.6,{az:200,el:33,d:800,Y:1190},'io'],[D-.6,{az:188,el:33,d:800,Y:1190}],[D-.02,HER,'io'],[D,HER]];
  // 1.100 figuras: 44 × 25
  const cv=document.createElement('canvas');cv.width=1080;cv.height=1920;$('#capa').append(cv);const x=cv.getContext('2d');const M=['.XX.','.XX.','XXXX','XXXX','.XX.','X..X','X..X'];const fig=(X,Y,p,col)=>{x.fillStyle=col;for(let j=0;j<7;j++)for(let i=0;i<4;i++)if(M[j][i]==='X')x.fillRect(X+i*p,Y+j*p,p+.4,p+.4)};
  const azar=[...Array(1100)].map((_,i)=>{const q=Math.sin(i*127.1)*43758.5;return q-Math.floor(q)});
@@ -23,7 +23,7 @@ export default ({$,E,P,s,e,w,cl,L,out,io,cam,caida,golpe,el,etiqueta,mover,ver,h
  const NU={base:0,hueco:0,calle:0,blancos:62,oli:118,col:118,ams:118,ame:118,campo:178,foso:196,plateas:196,lineas:214,cabinas:150,techo:164,torre:190,alas:190,luz0:178,luz1:178,luz2:178,luz3:178,tablero:178};
  const t0=c3+.12,paso=.17;
  return{palabra:'TORRE',fondos:[[0,C.Vi],[c2+.1,C.G],[c3,C.Cr],[c4,C.Az],[c5,C.Vi],[c6,C.G],[c7,C.Cr],[D-.5,C.Vi]],
-  marcas:[['giro',c2+.1],['pop',w('c2',5)-.05],['pop',w('c2',7)-.05],['giro',c3+.1],...pl.map((_,i)=>['toc',t0+i*paso+.05]),['imprime',t0],['giro',c4+.1],...ch.map((_,i)=>['paso',c4+.35+i*.14,i]),['giro',c5+.1],['sube',abre],['golpe',une],['giro',c6+.1],['ding',w('c6',7)],['giro',c7+.1],['escribe',w('c7',1)-.05],['ding',w('c7',1)+.6],['vuelve',D-.6]],
+  marcas:[['giro',c2+.1],['pop',w('c2',5)-.05],['pop',w('c2',7)-.05],['giro',c3+.1],...pl.map((_,i)=>['toc',t0+i*paso+.05]),['imprime',t0],['giro',c4+.1],...ch.map((_,i)=>['paso',c4+.35+i*.14,i]),['giro',c5+.1],['sube',abre],['golpe',une],['giro',c6+.1],['ding',w('c6',10)],['giro',c7+.1],['escribe',w('c7',1)-.05],['ding',w('c7',1)+.6],['vuelve',D-.6]],
   escena(t){const q=cam(K,t);gente(t);const pla=t>c3+.12&&t<c4;const ex=t>=c4&&t<c5+.3?(t<c5?out((t-c4+.12)/.7):1-io((t-c5)/.3)):0;const si=[...ARMADO],m={};
    if(ex>0){si.push('blancos','lineas');for(const k in NU)m[k]=NU[k]*ex+(ex>.9&&NU[k]?Math.sin(t*2.4+NU[k]*.05)*2.6:0)}
    const mit=t>c5+.3&&t<c6+.35;if(mit){si.splice(si.indexOf('torre'),1);si.push('mitadA','mitadB');const a=io((t-abre)/.45)*(1-cl((t-une+.16)/.16)**2);m.mitadA=[0,17*a,0];m.mitadB=[0,-17*a,0]}

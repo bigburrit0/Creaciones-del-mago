@@ -26,7 +26,7 @@ def guardar(K,x,sr,frases,ids,dst=None):
     for i,f,S in zip(ids,frases,R):
         y=[]
         for k,(a,b) in enumerate(S):
-            if k:y.append(np.zeros(int(min(a-S[k-1][1],.2)*sr*.6)))
+            if k:y.append(np.zeros(int(min(a-S[k-1][1],.5)*sr*.72)))
             z=x[max(0,int((a-.05)*sr)):int((b+.05)*sr)].copy();n=int(.03*sr);z[:n]*=np.linspace(0,1,n);z[-n:]*=np.linspace(1,0,n);y.append(z)
         y=np.concatenate(y);w=wave.open('%s/%s.wav'%(dst,i),'wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(sr);w.writeframes((np.clip(y,-1,1)*32767).astype('<i2').tobytes());w.close();print('%5.2f-%5.2f  %.2f s  %s  %s'%(S[0][0],S[-1][1],len(y)/sr,i,f))
     return R

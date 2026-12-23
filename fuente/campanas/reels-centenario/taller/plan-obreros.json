@@ -4,150 +4,150 @@
   {
    "id": "c1",
    "t": 0.05,
-   "d": 2.265,
+   "d": 2.097,
    "txt": "*Más de mil obreros*|levantaron el Centenario",
    "di": "Más de mil obreros levantaron el Centenario.",
    "bl": null,
-   "voz": false,
+   "voz": true,
    "w": [
-    0.05,
-    0.26,
-    0.419,
-    0.629,
-    1.038,
-    1.597,
-    1.756
+    0.062,
+    0.25,
+    0.393,
+    0.582,
+    0.949,
+    1.452,
+    1.595
    ]
   },
   {
    "id": "c2",
-   "t": 2.565,
-   "d": 2.793,
+   "t": 2.397,
+   "d": 2.665,
    "txt": "Para esta maqueta|*somos dos*:|una *impresora* y *yo*",
    "di": "Para esta maqueta somos dos: una impresora y yo.",
    "bl": [
     2,
     1
    ],
-   "voz": false,
+   "voz": true,
    "w": [
-    2.565,
-    2.857,
-    3.148,
-    3.608,
-    3.956,
-    4.247,
-    4.483,
-    5.055,
-    5.178
+    2.446,
+    2.671,
+    2.896,
+    3.25,
+    3.518,
+    4.167,
+    4.349,
+    4.79,
+    4.885
    ]
   },
   {
    "id": "c3",
-   "t": 5.608,
-   "d": 1.963,
+   "t": 5.312,
+   "d": 2.257,
    "txt": "Unas *20 horas*|en *6 tandas*",
    "di": "Unas veinte horas, en seis tandas.",
    "bl": null,
-   "voz": false,
+   "voz": true,
    "w": [
-    5.608,
-    5.906,
-    6.32,
-    6.676,
-    6.859,
-    7.158
+    5.362,
+    5.676,
+    6.11,
+    6.485,
+    6.678,
+    6.992
    ]
   },
   {
    "id": "c4",
-   "t": 7.871,
-   "d": 1.852,
+   "t": 7.869,
+   "d": 2.247,
    "txt": "*5 colores*|en piezas separadas",
    "di": "Cinco colores, en piezas separadas.",
    "bl": null,
-   "voz": false,
+   "voz": true,
    "w": [
-    7.871,
-    8.199,
-    8.633,
-    8.803,
-    9.183
+    7.919,
+    8.265,
+    8.724,
+    9.001,
+    9.403
    ]
   },
   {
    "id": "c5",
-   "t": 10.023,
-   "d": 4.593,
+   "t": 10.416,
+   "d": 4.079,
    "txt": "La torre de verdad|mide *100 metros*|La de la maqueta|se une en *2 mitades*",
    "di": "La torre de verdad mide cien metros. La de la maqueta se une en dos mitades.",
    "bl": [
     2,
     2
    ],
-   "voz": false,
+   "voz": true,
    "w": [
-    10.023,
-    10.211,
-    10.575,
-    10.763,
-    11.186,
-    11.491,
-    11.797,
-    12.22,
-    12.408,
-    12.596,
-    12.783,
-    13.265,
-    13.453,
-    13.7,
-    13.888,
-    14.134
+    10.466,
+    10.599,
+    10.858,
+    10.991,
+    11.292,
+    11.509,
+    11.725,
+    12.285,
+    12.877,
+    13.011,
+    13.144,
+    13.486,
+    13.62,
+    13.795,
+    13.928,
+    14.103
    ]
   },
   {
    "id": "c6",
-   "t": 14.916,
-   "d": 3.981,
+   "t": 14.794,
+   "d": 3.618,
    "txt": "Y en la base, el año|en que se inauguró|*1930*",
    "di": "Y en la base, el año en que se inauguró: mil novecientos treinta.",
    "bl": [
     2,
     1
    ],
-   "voz": false,
+   "voz": true,
    "w": [
-    14.916,
-    15.048,
-    15.241,
-    15.433,
-    15.806,
-    15.998,
-    16.251,
-    16.443,
-    16.696,
-    16.888,
-    17.441
+    14.844,
+    14.928,
+    15.049,
+    15.17,
+    15.405,
+    15.986,
+    16.145,
+    16.266,
+    16.425,
+    16.547,
+    16.895
    ]
   },
   {
    "id": "c7",
-   "t": 19.196,
-   "d": 2.133,
+   "t": 18.713,
+   "d": 1.93,
    "txt": "Comentá *TORRE*|y te paso el precio",
    "di": "Comentá torre, y te paso el precio.",
    "bl": null,
-   "voz": false,
+   "voz": true,
    "w": [
-    19.196,
-    19.691,
-    20.064,
-    20.197,
-    20.39,
-    20.703,
-    20.896
+    18.762,
+    19.117,
+    19.385,
+    19.481,
+    19.918,
+    20.143,
+    20.281
    ]
   }
  ],
- "dur": 22.83
+ "dur": 22.14
 }

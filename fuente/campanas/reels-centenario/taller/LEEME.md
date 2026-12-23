@@ -15,6 +15,7 @@ Por eso la maqueta puede girar, abrirse y armarse.
 ## Ponerle la voz
 
     python3 voz.py tribuna               # graba una toma y la corta por frases en voz/tribuna/
+    python3 toma1.py tribuna gemini-3.8-flash-lite-tts toma.wav && python3 voz.py tribuna toma.wav   # otra versión del motor, misma voz
     bash hacer.sh tribuna
 
 La clave de Gemini va solo en los ajustes del entorno (Network secrets: `generativelanguage.googleapis.com`, encabezado
@@ -27,3 +28,6 @@ La clave de Gemini va solo en los ajustes del entorno (Network secrets: `generat
 - `escenas-*.js`: cámara y movimientos de cada reel. `motor.js` y `estadio.js`: la maqueta. `compose.html`: carteles y fondos.
 - `audio.py`, `estilos.py`, `banda.py`: música y efectos, sintetizados acá. `nivel.py`: volumen final.
 - `A.jpg` … `D4.jpg`: las imágenes 3D, mejoradas de resolución y sin fondo.
+
+Voces grabadas el 23/12/2026: `pasos` con `gemini-3.8-flash-tts` (el motor aprobado); `tribuna` y `obreros` con
+`gemini-3.8-flash-lite-tts`, porque el plan gratis da 10 pedidos por día a cada motor. Misma voz: `es-419-techagent-10`.

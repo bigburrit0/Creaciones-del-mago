@@ -38,6 +38,17 @@ L=dict(
  but=('David Perell, pero / por lo tanto','https://perell.com/note/but-therefore-rule/'),
  tol=('Meta y Toluna','https://tolunacorporate.com/what-makes-short-form-video-ads-work-meta-toluna-study/'),
  impo=('IMPO, derecho de autor','https://www.impo.com.uy/derechodeautor/'),
+ cap=('Metricool, 24,3 millones de publicaciones','https://metricool.com/press-release-instagram-study-2026/'),
+ plan=('PostPlanify, 4.408 publicaciones','https://postplanify.com/blog/instagram-caption-length'),
+ soc=('Socialinsider, largo del texto','https://www.socialinsider.io/blog/social-media-caption-length-best-practices/'),
+ larg=('Social Media Today, Mosseri sobre el largo','https://www.socialmediatoday.com/news/instagram-chief-says-longer-captions-dont-impact-post-reach/758462/'),
+ hash=('Montevideo Portal, cinco hashtags','https://www.montevideo.com.uy/Ciencia-y-Tecnologia/Instagram-limitara-a-cinco-los-hashtags-por-publicacion-uc947038'),
+ hoot=('Hootsuite, textos para reels','https://blog.hootsuite.com/captions-for-instagram-reels/'),
+ dopa=('Dopameme, el mismo reel cuatro veces','https://dopameme.co/repost-same-reel-instagram-trial-reels-2/'),
+ cta=('Social Media Today, pedir una palabra','https://www.socialmediatoday.com/news/instagram-clarifies-advice-single-word-ctas-longer-reels/718151/'),
+ vista2=('Vista Social, cómo abren los videos','https://vistasocial.com/research/social-media-content-performance/'),
+ mec=('Ministerio de Educación y Cultura, 95 años','https://www.gub.uy/ministerio-educacion-cultura/comunicacion/noticias/95-aniversario-del-estadio-centenario'),
+ cons=('IMPO, ley 17.250, artículo 15','https://impo.com.uy/bases/leyes-originales/17250-2000/15'),
  mos=('Social Media Today, Mosseri','https://www.socialmediatoday.com/news/instagram-shares-algorithm-insights-2025/738034/'))
 # por línea: momento, imagen, sonido
 G={
@@ -77,7 +88,8 @@ R={
   ('Nombra las cuatro tribunas, cada una con su plano.','Es una apuesta: quien va a una de las cuatro se queda hasta ver la suya. No encontré quien lo haya medido.',[(CR,None)]),
   ('Levanta las tribunas y muestra qué hay abajo.','Ver el trabajo que hay detrás hace que la gente lo valore más. El estudio midió servicios, no maquetas.',[(ES,'trabajo')]),
   ('Pide un comentario que contesta la pregunta del principio.','Instagram recomienda menos lo que pide comentarios porque sí. Acá hay una pregunta real y una respuesta útil: el precio.',[(OF,'faq'),(OF,'spam')])],
- post='¿Vos a cuál vas: Olímpica, América, Colombes o Ámsterdam?\n\nDiseñé una maqueta del Estadio Centenario con las cuatro tribunas y la Torre de los Homenajes. Los cuadros blancos no son un dibujo: son bloques que asoman desde abajo.\n\nLo que ves es la imagen 3D del diseño.\n\nComentá tu tribuna y te paso el precio.\n\nMontevideo. Mando a todo Uruguay.\n\n#estadiocentenario #montevideo #uruguay #futboluruguayo #impresion3d',
+ post='Olímpica, América, Colombes o Ámsterdam: ¿cuál es tu tribuna del Estadio Centenario?\n\nLa maqueta la diseñé yo, acá en Montevideo. Tiene las cuatro tribunas, la Torre de los Homenajes y el 1930 grabado en la base. Va en cinco colores y en piezas separadas.\n\nComentá tu tribuna y te paso el precio. Mando a todo Uruguay.\n\nLo que ves es la imagen 3D del diseño.\n\n#estadiocentenario #maqueta #impresion3d #montevideo #futboluruguayo',
+ ptxt=('Es el copy que pregunta. Nombra las cuatro tribunas en la primera línea para que cada hincha encuentre la suya, y suma lo que el video no cuenta: los colores y las piezas.',[(EM,'cap')]),
  fijo='Empiezo yo: Olímpica. ¿Y vos?'),
 'pasos':dict(idea='Es una adivinanza. Se arma de a una pieza y el nombre queda escondido hasta el final.',quien='A quien le gusta mirar cómo se arman las cosas, aunque no siga el fútbol.',queda='Saber si adivinó.',palabra='CENTENARIO',
  por=[('Promete ocho pasos y muestra un contador.','La gente se apura cuando ve que falta poco para llegar. Eso se midió con tarjetas de café, no con reels: acá es una apuesta.',[(ES,'meta')]),
@@ -85,7 +97,8 @@ R={
   ('Da una pista en la mitad y pregunta «¿Ya lo sacaste?».','El revisor marcó la mitad como la parte más floja: era una lista de piezas. Con la pista vuelve a ser un juego.',[(CR,None)]),
   ('Cada pieza cae, golpea y suena una nota más arriba.','Lo que se mueve hacia uno llama la atención sin querer. La escalera de notas anuncia que se acerca el final.',[(ES,'mov'),(CR,None)]),
   ('Muestra el armado entero.','Cuando se ve cuánto trabajo hay detrás, la gente lo valora más. El estudio midió servicios, no maquetas.',[(ES,'trabajo')])],
- post='¿En qué paso lo sacaste?\n\nOcho pasos, de la base a las luces. La maqueta la diseñé yo, en piezas separadas y cinco colores.\n\nLo que ves es la imagen 3D del diseño.\n\nComentá el nombre del estadio y te paso el precio.\n\nMontevideo. Mando a todo Uruguay.\n\n#impresion3d #maqueta #montevideo #uruguay #futbol',
+ post='¿En qué paso te diste cuenta de qué estadio es?\n\nEs la maqueta de un estadio de fútbol que diseñé para imprimir en 3D. Se arma en ocho pasos, de la base a las luces, y hay una pieza que lo delata.\n\nComentá el paso y el nombre del estadio, y te paso el precio. Mando a todo Uruguay.\n\nLo que ves es la imagen 3D del diseño.\n\n#maqueta #impresion3d #diseño3d #futbol #estadios',
+ ptxt=('Es el copy que desafía. No nombra el estadio ni en los hashtags, para no arruinar la sorpresa. Tiene un costo: en el buscador de Instagram va a aparecer menos que los otros dos.',[(OF,'busca')]),
  fijo='Decime la verdad: ¿lo sacaste antes de la torre?'),
 'obreros':dict(idea='Compara dos obras: la de más de mil personas y la tuya, con una impresora.',quien='A quien le gusta la historia, y a quien busca un regalo con sentido.',queda='Ver cómo termina la comparación.',palabra='TORRE',
  por=[('Abre con un dato enorme, y se ve.','Hay 1.100 figuritas en pantalla, una por obrero. Otra fuente habla de 1.600, por eso la voz dice «más de mil». Lo que asombra se comparte más.',[(OF,'fifa'),(PR,'univ'),(ES,'asombro')]),
@@ -93,11 +106,12 @@ R={
   ('Usa tus números: 6 tandas, 20 h 08, 5 colores.','Salen de las placas que mandaste. Un dato convence más que un adjetivo, y mostrar el trabajo suma valor. Dice «unas» y «estimadas» porque todavía es un cálculo.',[(ES,'trabajo')]),
   ('Compara la torre de cien metros con la tuya.','La altura está en la página de la Intendencia. No digo cuánto mide la maqueta porque no lo sé.',[(OF,'torre')]),
   ('Termina en el año grabado en la base.','La nostalgia vuelve a la gente más dispuesta a gastar. Es el cierre más emotivo de los tres.',[(ES,'nost')])],
- post='Más de mil obreros levantaron el Estadio Centenario. Se inauguró el 18 de julio de 1930.\n\nPara mi maqueta somos dos: una impresora 3D y yo. Son unas 20 horas de impresión estimadas, en 6 tandas y 5 colores.\n\nLo que ves es la imagen 3D del diseño.\n\nComentá TORRE y te paso el precio.\n\nMontevideo. Mando a todo Uruguay.\n\n#estadiocentenario #montevideo #uruguay #historiauruguaya #impresion3d',
+ post='Más de mil obreros levantaron el Estadio Centenario. Para esta maqueta somos dos.\n\nUna impresora 3D y yo: unas 20 horas de impresión estimadas, en seis tandas.\n\nEl estadio se inauguró el 18 de julio de 1930, a cien años de la jura de la Constitución. De ahí viene el nombre.\n\nComentá TORRE y te paso el precio. Mando a todo Uruguay.\n\nLo que ves es la imagen 3D del diseño.\n\n#estadiocentenario #historiauruguaya #maqueta #impresion3d #montevideo',
+ ptxt=('Es el copy que cuenta una historia. Agrega de dónde sale el nombre del estadio, un dato para compartir. La pregunta queda para el comentario fijado, así el texto pide una sola cosa.',[(OF,'mec')]),
  fijo='¿Quién de tu familia te llevó por primera vez al Centenario?')}
 PRIV='¡Hola! Gracias por comentar. La maqueta del Centenario sale $ ____ y la tengo lista en ____ días. ¿Para qué barrio o ciudad sería?'
 OFI=[('Que se vayan antes de los tres segundos es una métrica propia de Instagram.','Los tres abren con el cartel completo y algo en movimiento desde el primer cuadro.','skip'),
- ('Para recomendar un reel mira si lo van a compartir y si lo van a ver hasta el final.','Duran menos de 24 segundos y el final empalma con el principio.','rank'),
+ ('Para recomendar un reel mira si lo van a compartir y si lo van a ver hasta el final.','Duran menos de 27 segundos y el final empalma con el principio.','rank'),
  ('Pide video vertical, sin bordes y sin texto que tape casi todo.','Un cartel por vez, arriba. La maqueta queda siempre a la vista.','cre'),
  ('No recomienda reels sin sonido, borrosos o con marcas de agua.','Cada uno tiene su música y sus golpes, sin logos ajenos.','norec'),
  ('Busca palabras clave en el texto de la publicación.','Los textos nombran el estadio, salvo en la adivinanza.','busca')]
@@ -110,7 +124,15 @@ REV=[('¿En qué tribuna te sentás vos?','¿A qué tribuna del Centenario vas v
  ('El damero no está pintado.','Los cuadros blancos son bloques que asoman desde abajo.','«Damero» no se usa en la tribuna, y una imagen 3D no prueba que no haya pintura.'),
  ('Son veinte horas, en seis placas.','Unas veinte horas, en seis tandas.','Es un cálculo, y «placas» es palabra de taller.'),
  ('Te paso precio y fecha.','Te paso el precio.','En el fútbol, «fecha» es un partido.')]
-FMT=[('Una fila por momento, con su tiempo.','Es el guion de dos columnas de la televisión y la publicidad: a un lado lo que se ve, al otro lo que se oye. En un reel de 23 segundos, cada segundo tiene que ganarse el lugar.',[(GU,'av'),(GU,'pcc')]),
+FMT=[('Una fila por momento, con su tiempo.','Es el guion de dos columnas de la televisión y la publicidad: a un lado lo que se ve, al otro lo que se oye. En un reel de menos de 27 segundos, cada segundo tiene que ganarse el lugar.',[(GU,'av'),(GU,'pcc')]),
  ('Gancho, desarrollo y cierre.','TikTok lo recomienda para sus videos y Google pide algo parecido: atención, marca, conexión y pedido. Es oficial, pero de ellos y pensado para anuncios.',[(OF,'tk'),(OF,'abcd')]),
  ('Entre 60 y 66 palabras dichas.','Sale del ritmo de tu voz de siempre: unas tres palabras y media por segundo.',[(CR,None)]),
  ('Un solo pedido al final.','En un estudio de anuncios, los que pedían una acción clara rindieron casi el doble. Lo hizo Meta con una consultora.',[(EM,'tol')])]
+
+COPY=[('La primera línea se entiende sola.','Instagram corta el texto cerca de los 125 caracteres y el resto queda detrás de «más». Las tres primeras líneas entran enteras: miden %s, %s y %s.'%tuple(len(R[k]['post'].split('\n')[0]) for k in('tribuna','pasos','obreros')),[(EM,'hoot')]),
+ ('Piden una sola cosa: un comentario.','En la medición más grande que encontré, las publicaciones que pedían comentar recibieron 203 % más comentarios. Las que hacían una pregunta, 37 % más. Las que pedían «me gusta» recibieron 5 % menos. Es una coincidencia medida, no una causa probada.',[(EM,'cap')]),
+ ('La palabra clave tiene un motivo.','Instagram aclaró que pedir una palabra no es trampa si después hay una conversación de verdad. Acá la hay: contestás con el precio.',[(PR,'cta')]),
+ ('Son cortos: menos de 500 caracteres.','En los reels, el largo del texto casi no cambia cuánta gente interactúa. Los de más de 500 caracteres llegaron a menos gente en una muestra chica, y el jefe de Instagram dijo que escribir más no da más alcance.',[(EM,'plan'),(EM,'soc'),(PR,'larg')]),
+ ('Usan las palabras que alguien buscaría.','«Maqueta», «Estadio Centenario» e «imprimir en 3D», dentro de frases normales. El buscador de Instagram lee el texto de la publicación, no los comentarios.',[(OF,'busca')]),
+ ('Llevan cinco hashtags, que es el máximo.','Instagram bajó el límite de treinta a cinco en diciembre de 2025.',[(PR,'hash')]),
+ ('Se pueden comparar.','Alguien publicó el mismo reel cuatro veces con textos distintos. El peor multiplicó por 9 su alcance habitual y el mejor, por 116. El propio artículo aclara que no prueba que haya sido por el texto.',[(AN,'dopa')])]

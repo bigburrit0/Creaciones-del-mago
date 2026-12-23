@@ -12,6 +12,7 @@ def pon(y,a,g):
     if i<0:y=y[-i:];i=0
     q=min(len(y),S.n-i);s[i:i+q]+=y[:q]*g
 def fx(n,a,g,p=1.,**kw):
+    if HAY and n=='whoosh':g*=.55   # con voz, los barridos no tapan la primera palabra
     y=banda.FX[n](p,**kw);pon(y/(abs(y).max()+1e-9),a,g);log.append((round(a,2),n))
 def hinchada(a,b,g,sube=.4,baja=.5):   # murmullo de tribuna, sintetizado: muchas "voces" de ruido que respiran a destiempo
     d=b-a;n=int(d*SR);tt=np.arange(n)/SR;y=np.zeros(n)
@@ -27,7 +28,7 @@ if V=='tribuna':
         for e in(.5,1.5,2.5,3.5):
             if bt+e*b<fin:
                 for j,m in enumerate(chord(ch,4)[:3]):S.put(k,ukulele(hz(m),b*.45),bt+e*b+j*.011,.3)
-    hinchada(0,h2+1.0,.34,.05,.8);hinchada(t('h5')-.2,t('h6')+.1,.13);hinchada(fin-.25,S.dur,.3,.4,.02)
+    hinchada(0,h2+1.0,.34 if not HAY else .09,.05,.8);hinchada(t('h5')-.2,t('h6')+.1,.13);hinchada(fin-.25,S.dur,.3,.4,.02 if not HAY else .6)
 if V=='pasos':
     S.bpm=122;G=['C6','A7','Dm7','G7']
     J=[[(0,'E5',.5),(.67,'G5',.4),(1,'A5',.6),(2.67,'G5',.4),(3,'E5',.8)],[(0,'C#5',.5),(1,'E5',.5),(1.67,'G5',1)],[(0,'F5',.5),(.67,'A5',.4),(1,'C6',.6),(2.67,'A5',.4),(3,'F5',.8)],[(0,'D5',.5),(1,'F5',.5),(1.67,'B5',.5),(2.5,'G5',1)]]

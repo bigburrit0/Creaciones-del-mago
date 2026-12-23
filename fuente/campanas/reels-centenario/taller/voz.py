@@ -22,14 +22,19 @@ def cortar(x,sr,frases):
     for k in range(m,0,-1):i=D[k,j];o.append(T[i:j]);j=i
     return o[::-1]
 def guardar(K,x,sr,frases,ids,dst=None):
-    dst=dst or 'voz/'+K;os.makedirs(dst,exist_ok=True);R=cortar(x,sr,frases)
-    for i,f,S in zip(ids,frases,R):
-        y=[]
+    dst=dst or 'voz/'+K;os.makedirs(dst,exist_ok=True);R=cortar(x,sr,frases);colas={}
+    for n_f,(i,f,S) in enumerate(zip(ids,frases,R)):
+        y=[];fin=S[-1][1]+.05;tope=min(len(x)/sr,(R[n_f+1][0][0]-.08) if n_f+1<len(R) else 1e9,S[-1][1]+.3);q=fin   # la cola: la «s» final suena bajito y se sigue hasta que se apaga
+        u=fin
+        while q+.02<=tope and q-u<.07:
+            q+=.02
+            if np.sqrt((x[int((q-.02)*sr):int(q*sr)]**2).mean())>.0032:u=q
+        colas[i]=round(float(max(0,u-fin)),3)
         for k,(a,b) in enumerate(S):
             if k:y.append(np.zeros(int(min(a-S[k-1][1],.5)*sr*.72)))
-            z=x[max(0,int((a-.05)*sr)):int((b+.05)*sr)].copy();n=int(.03*sr);z[:n]*=np.linspace(0,1,n);z[-n:]*=np.linspace(1,0,n);y.append(z)
+            z=x[max(0,int((a-.05)*sr)):int((b+.05+(colas[i] if k==len(S)-1 else 0))*sr)].copy();n=int(.03*sr);z[:n]*=np.linspace(0,1,n);z[-n:]*=np.linspace(1,0,n);y.append(z)
         y=np.concatenate(y);w=wave.open('%s/%s.wav'%(dst,i),'wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(sr);w.writeframes((np.clip(y,-1,1)*32767).astype('<i2').tobytes());w.close();print('%5.2f-%5.2f  %.2f s  %s  %s'%(S[0][0],S[-1][1],len(y)/sr,i,f))
-    return R
+    json.dump(colas,open(dst+'/colas.json','w'));print('colas',colas);return R
 if __name__=='__main__':
     K=sys.argv[1];G=json.load(open('guion.json'))[K]['voz'];di=[v['di'] for v in G]
     toma=sys.argv[2] if len(sys.argv)>2 else 'toma-%s.wav'%K

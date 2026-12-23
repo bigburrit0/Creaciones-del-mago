@@ -1,7 +1,7 @@
 # arma pagina/index.html y GUIONES.md con los tiempos reales de cada plan
 import json,html,re,os;os.makedirs('pagina',exist_ok=True)
 from contenido import *
-g=json.load(open('guion.json'));P={k:json.load(open('plan-%s.json'%k)) for k in g};e=html.escape
+g=json.load(open('guion.json'));P={k:json.load(open('plan-%s.json'%k)) for k in g};e=lambda s:html.escape(s).replace(' %','\u00a0%')
 HAY=all(v['voz'] for p in P.values() for v in p['voz']);n1=lambda x:('%.1f'%x).replace('.',',')
 def chips(l):return ' '.join('<a class="c %s" href="%s">%s · %s</a>'%(t.split()[0].lower().replace('é','e'),L[k][1],t,e(L[k][0])) if k else '<span class="c criterio">%s</span>'%t for t,k in l)
 def filas(k):
@@ -19,7 +19,7 @@ nom={k:g[k]['nombre'] for k in g}
 reel=lambda k:f'''<section class="band r {k}" id="{k}"><header><h2>{e(nom[k])}</h2><p class="mir">{e(g[k]['mirada'])}</p><p class="idea">{e(R[k]['idea'])}</p></header>
 <h3>El guion</h3>{tabla(k)}
 <h3>Por qué está hecho así</h3>{pq(R[k]['por'])}
-<h3>Para publicarlo</h3><p>{e(R[k]['ptxt'][0])} <span class="cs" style="margin-top:8px">{chips(R[k]['ptxt'][1])}</span></p><div class="cops">{copia('Copy del reel',R[k]['post'],'post-'+k)}{copia('Comentario fijado',R[k]['fijo'],'fijo-'+k)}</div></section>'''
+<h3>Para publicarlo</h3><p>{e(R[k]['ptxt'][0])} <span class="cs" style="margin:8px 0 18px">{chips(R[k]['ptxt'][1])}</span></p><div class="cops">{copia('Copy del reel',R[k]['post'],'post-'+k)}{copia('Comentario fijado',R[k]['fijo'],'fijo-'+k)}</div></section>'''
 aviso='' if HAY else '<p class="aviso"><span><b>Todavía no tienen la voz.</b> Los tiempos están calculados con el ritmo de tu voz de siempre. <a href="#publicar">Cómo habilitarla</a></span></p>'
 voz='' if HAY else '''<li><h4>Habilitar la voz</h4><p>Es la misma de tus otros reels, pero necesita tu clave de Google y no la tengo en esta sesión. En claude.ai abrí el menú del entorno, en la barra de título de la sesión, y elegí <b>Edit</b> y después <b>Network secrets</b>. Agregá una con estos datos:</p><p><code>generativelanguage.googleapis.com</code> como sitio y <code>x-goog-api-key</code> como encabezado. La clave se pega solo ahí, nunca en el chat.</p><p>Con eso grabo la voz y vuelvo a sacar los tres videos: imagen y texto se acomodan solos a lo que dura cada frase.</p></li>'''
 H=f'''<!DOCTYPE html><html lang="es-UY"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reels del Centenario</title>

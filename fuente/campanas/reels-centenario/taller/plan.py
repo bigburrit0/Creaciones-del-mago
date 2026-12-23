@@ -6,7 +6,8 @@ NUM={'1930':'mil novecientos treinta','1924':'veinticuatro','1928':'veintiocho',
 for n,L in enumerate(G):
     f='voz/%s/%s.wav'%(K,L['id']);hay=os.path.exists(f)
     if hay:
-        w=wave.open(f);sr=w.getframerate();x=np.frombuffer(w.readframes(w.getnframes()),'<i2')/32768;d=len(x)/sr;e=np.convolve(abs(x),np.ones(int(.02*sr))/(.02*sr),'same')>.012;q=np.where(e)[0];cut=[q[0]]
+        w=wave.open(f);sr=w.getframerate();x=np.frombuffer(w.readframes(w.getnframes()),'<i2')/32768;cj='voz/%s/colas.json'%K;x=x[:len(x)-int((json.load(open(cj)).get(L['id'],0) if os.path.exists(cj) else 0)*sr)];d=len(x)/sr;   # la cola suena sobre la pausa, no corre la imagen
+        e=np.convolve(abs(x),np.ones(int(.02*sr))/(.02*sr),'same')>.012;q=np.where(e)[0];cut=[q[0]]
         for a,b in zip(q[:-1],q[1:]):
             if b-a>.09*sr:cut+=[a,b]
         cut.append(q[-1]);seg=[(cut[k]/sr,cut[k+1]/sr) for k in range(0,len(cut),2)]

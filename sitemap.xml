@@ -4,7 +4,7 @@
   <url><loc>https://creacionesdelmago.com/lampara/</loc></url>
   <url>
     <loc>https://creacionesdelmago.com/guias/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -257,6 +257,12 @@
   <url>
     <loc>https://creacionesdelmago.com/guias/imprimir-en-3d-un-cartel-de-mas-de-25-cm/</loc>
     <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://creacionesdelmago.com/guias/soporte-de-escritorio-para-celular-con-funda/</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

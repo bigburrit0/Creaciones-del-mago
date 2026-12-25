@@ -4,7 +4,7 @@
   <url><loc>https://creacionesdelmago.com/lampara/</loc></url>
   <url>
     <loc>https://creacionesdelmago.com/guias/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -263,6 +263,12 @@
   <url>
     <loc>https://creacionesdelmago.com/guias/soporte-de-escritorio-para-celular-con-funda/</loc>
     <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://creacionesdelmago.com/guias/pasacables-para-agujero-de-escritorio/</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
